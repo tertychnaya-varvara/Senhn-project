@@ -1,0 +1,262 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- МЕТА-ИНФОРМАЦИЯ СТРАНИЦЫ -->
+    <meta charset="UTF-8">
+    <meta name="description" content="Лаборатория цитрусовых ароматов Senshn: состав, ноты и история свежих парфюмов с бергамотом и лимоном.">
+ <!-- Кодировка для корректного отображения кириллицы -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#c4a484"> <!-- Настройки адаптивности для мобильных устройств -->
+    <title>Senshn — Цитрусовые ароматы</title> <!-- Заголовок вкладки браузера -->
+    
+    <!-- ПОДКЛЮЧЕНИЕ СТИЛЕЙ -->
+    <link rel="stylesheet" href="../../css/style.css"> <!-- Основной файл стилей сайта -->
+    <!-- Шрифты Google Fonts: антиквенный Cormorant для заголовков, современный Inter для текста, рукописный Caveat для акцентов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:opsz,wght@14..32,300;400;500;600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ==================== ШАПКА САЙТА (HEADER) ==================== -->
+    <header>
+        <div class="header-content">
+            <!-- Круглая кнопка-логотип: при клике переключает светлую/тёмную тему -->
+            <button class="logo-circle" id="themeToggleLogo" aria-label="Переключить тему"><img src="../../images/logo.png" alt="Senshn" class="logo-image"></button>
+            <!-- Кнопка бургер-меню для мобильных устройств -->
+            <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Переключить тему"><div class="theme-icon-wrapper"><span class="theme-icon"></span></div></button>
+            <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню">
+                <div class="burger-icon-wrapper">
+                    <div class="burger-lines">
+                        <div class="burger-line"></div>
+                        <div class="burger-line"></div>
+                        <div class="burger-line"></div>
+                    </div>
+                </div>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== МОБИЛЬНОЕ МЕНЮ ==================== -->
+    <!-- Выдвижная панель, появляется при клике на бургер-кнопку -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="menu-items">
+            <!-- Основные разделы сайта для навигации -->
+            <a href="../../../index.html" class="menu-item">главная</a>
+            <a href="lab-main.html" class="menu-item">лаборатория</a>
+            <a href="../auth/login.html" class="menu-item">регистрация</a>
+            <a href="../cart.html" class="menu-item">корзина<span class="cart-badge"></span></a>
+            <a href="../blog/blog-main.html" class="menu-item">блог</a>
+            <a href="../quiz/quiz-main.html" class="menu-item">квиз</a>
+            <a href="#" class="menu-item" id="profileLink">профиль</a> <!-- Ссылка на профиль (динамическая) -->
+        </div>
+    </div>
+    <!-- Затемняющий фон, перекрывающий основной контент при открытом меню -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ==================== ОСНОВНОЕ СОДЕРЖИМОЕ СТРАНИЦЫ ==================== -->
+    <main>
+        <div class="container">
+            
+            <!-- БЛОК ЗАГОЛОВКА КАТЕГОРИИ -->
+            <div class="lab-category-header">
+                <h1 class="lab-category-title">Цитрусовые ароматы</h1> <!-- Главный заголовок с эмодзи апельсина -->
+                <p class="lab-category-subtitle">Свежие и энергичные композиции для ярких дней</p> <!-- Подзаголовок с описанием категории -->
+            </div>
+            
+            <!-- ПРОМО-БЛОК С ОПИСАНИЕМ КАТЕГОРИИ -->
+            <div class="category-promo">
+                <p class="category-promo-text">Цитрусовые ароматы — это глоток свежести и бодрости. Бергамот, лимон, апельсин и грейпфрут дарят заряд энергии на целый день. Идеальны для утра, летней жары и активного образа жизни.</p>
+                <!-- Кнопка-ссылка на соответствующий раздел блога для подробного чтения -->
+                <a href="../blog/category-citrus.html" class="category-promo-btn">Читать подробнее в блоге →</a>
+            </div>
+            
+            <!-- ==================== СПИСОК ТОВАРОВ (ГОРИЗОНТАЛЬНЫЕ КАРТОЧКИ) ==================== -->
+            <div class="lab-products-horizontal">
+                
+                <!-- КАРТОЧКА 1: Bergamot Sunrise (Бергамотный рассвет) -->
+                <div class="lab-product-card-horizontal">
+                    <div class="lab-product-image-horizontal">
+                        <img src="../../images/products/bergamot_sunrise.jpg" alt="Bergamot Sunrise" class="lab-product-photo-horizontal" loading="lazy">
+                        <!-- Фотография товара: загружается из папки images/products/, обрезается по размеру карточки -->
+                    </div>
+                    <div class="lab-product-info-horizontal">
+                        <h3 class="lab-product-title-horizontal">Bergamot Sunrise</h3> <!-- Название аромата -->
+                        <div class="lab-product-price-horizontal">2 890 ₽</div> <!-- Цена -->
+                        <p class="lab-product-desc-horizontal">Бергамот, грейпфрут, апельсин. Энергичный старт дня.</p> <!-- Краткое описание -->
+                        <div class="lab-product-buttons-horizontal">
+                            <!-- Кнопка "Купить": data-name хранит название для уведомления -->
+                            <button class="lab-product-btn-horizontal lab-btn-buy-horizontal" data-name="Bergamot Sunrise">Купить</button>
+                            <!-- Кнопка "Подробнее": data-id хранит ID товара для перехода -->
+                            <button class="lab-product-btn-horizontal lab-btn-details-horizontal" data-id="201" data-name="Bergamot Sunrise">Подробнее</button>
+                        </div>
+                        <!-- Дополнительные характеристики товара -->
+                        <div class="product-card-footer">
+                            <span>Свежесть</span> <!-- Ключевая характеристика -->
+                            <span>Стойкость 6+ часов</span> <!-- Длительность звучания аромата -->
+                            <span>4.9 (отзывы)</span> <!-- Рейтинг на основе отзывов -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- КАРТОЧКА 2: Lemon Zest (Лимонная цедра) -->
+                <div class="lab-product-card-horizontal">
+                    <div class="lab-product-image-horizontal">
+                        <img src="../../images/products/lemon_zest.jpg" alt="Lemon Zest" class="lab-product-photo-horizontal" loading="lazy">
+                        <!-- Фотография товара: загружается из папки images/products/, обрезается по размеру карточки -->
+                    </div>
+                    <div class="lab-product-info-horizontal">
+                        <h3 class="lab-product-title-horizontal">Lemon Zest</h3>
+                        <div class="lab-product-price-horizontal">2 590 ₽</div>
+                        <p class="lab-product-desc-horizontal">Лимон, вербена, цедра. Чистота и свежесть.</p>
+                        <div class="lab-product-buttons-horizontal">
+                            <button class="lab-product-btn-horizontal lab-btn-buy-horizontal" data-name="Lemon Zest">Купить</button>
+                            <button class="lab-product-btn-horizontal lab-btn-details-horizontal" data-id="202" data-name="Lemon Zest">Подробнее</button>
+                        </div>
+                        <div class="product-card-footer">
+                            <span>Чистота</span>
+                            <span>Стойкость 5+ часов</span>
+                            <span>4.7 (отзывы)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- КАРТОЧКА 3: Mandarin Dream (Мандариновая мечта) -->
+                <div class="lab-product-card-horizontal">
+                    <div class="lab-product-image-horizontal">
+                        <img src="../../images/products/mandarin_dream.jpg" alt="Mandarin Dream" class="lab-product-photo-horizontal" loading="lazy">
+                        <!-- Фотография товара: загружается из папки images/products/, обрезается по размеру карточки -->
+                    </div>
+                    <div class="lab-product-info-horizontal">
+                        <h3 class="lab-product-title-horizontal">Mandarin Dream</h3>
+                        <div class="lab-product-price-horizontal">2 990 ₽</div>
+                        <p class="lab-product-desc-horizontal">Мандарин, персик, нектарин. Сладкий и сочный.</p>
+                        <div class="lab-product-buttons-horizontal">
+                            <button class="lab-product-btn-horizontal lab-btn-buy-horizontal" data-name="Mandarin Dream">Купить</button>
+                            <button class="lab-product-btn-horizontal lab-btn-details-horizontal" data-id="203" data-name="Mandarin Dream">Подробнее</button>
+                        </div>
+                        <div class="product-card-footer">
+                            <span>Сочный</span>
+                            <span>Стойкость 7+ часов</span>
+                            <span>4.8 (отзывы)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- КАРТОЧКА 4: Grapefruit Splash (Грейпфрутовый всплеск) -->
+                <div class="lab-product-card-horizontal">
+                    <div class="lab-product-image-horizontal">
+                        <img src="../../images/products/grapefruit_splash.jpg" alt="Grapefruit Splash" class="lab-product-photo-horizontal" loading="lazy">
+                        <!-- Фотография товара: загружается из папки images/products/, обрезается по размеру карточки -->
+                    </div>
+                    <div class="lab-product-info-horizontal">
+                        <h3 class="lab-product-title-horizontal">Grapefruit Splash</h3>
+                        <div class="lab-product-price-horizontal">2 790 ₽</div>
+                        <p class="lab-product-desc-horizontal">Грейпфрут, морская соль, водоросли. Свежий морской бриз.</p>
+                        <div class="lab-product-buttons-horizontal">
+                            <button class="lab-product-btn-horizontal lab-btn-buy-horizontal" data-name="Grapefruit Splash">Купить</button>
+                            <button class="lab-product-btn-horizontal lab-btn-details-horizontal" data-id="204" data-name="Grapefruit Splash">Подробнее</button>
+                        </div>
+                        <div class="product-card-footer">
+                            <span>Морской</span>
+                            <span>Стойкость 6+ часов</span>
+                            <span>4.8 (отзывы)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- КАРТОЧКА 5: Lime & Mint (Лайм и мята) -->
+                <div class="lab-product-card-horizontal">
+                    <div class="lab-product-image-horizontal">
+                        <img src="../../images/products/lime_mint.jpg" alt="Lime & Mint" class="lab-product-photo-horizontal" loading="lazy">
+                        <!-- Фотография товара: загружается из папки images/products/, обрезается по размеру карточки -->
+                    </div>
+                    <div class="lab-product-info-horizontal">
+                        <h3 class="lab-product-title-horizontal">Lime & Mint</h3>
+                        <div class="lab-product-price-horizontal">2 690 ₽</div>
+                        <p class="lab-product-desc-horizontal">Лайм, мята, базилик. Прохладный коктейль.</p>
+                        <div class="lab-product-buttons-horizontal">
+                            <button class="lab-product-btn-horizontal lab-btn-buy-horizontal" data-name="Lime & Mint">Купить</button>
+                            <button class="lab-product-btn-horizontal lab-btn-details-horizontal" data-id="205" data-name="Lime & Mint">Подробнее</button>
+                        </div>
+                        <div class="product-card-footer">
+                            <span>Прохлада</span>
+                            <span>Стойкость 5+ часов</span>
+                            <span>4.6 (отзывы)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- КАРТОЧКА 6: Yuzu Garden (Юдзу-сад) -->
+                <div class="lab-product-card-horizontal">
+                    <div class="lab-product-image-horizontal">
+                        <img src="../../images/products/yuzu_garden.jpg" alt="Yuzu Garden" class="lab-product-photo-horizontal" loading="lazy">
+                        <!-- Фотография товара: загружается из папки images/products/, обрезается по размеру карточки -->
+                    </div>
+                    <div class="lab-product-info-horizontal">
+                        <h3 class="lab-product-title-horizontal">Yuzu Garden</h3>
+                        <div class="lab-product-price-horizontal">3 290 ₽</div>
+                        <p class="lab-product-desc-horizontal">Юдзу, зелёный чай, имбирь. Азиатский шик.</p>
+                        <div class="lab-product-buttons-horizontal">
+                            <button class="lab-product-btn-horizontal lab-btn-buy-horizontal" data-name="Yuzu Garden">Купить</button>
+                            <button class="lab-product-btn-horizontal lab-btn-details-horizontal" data-id="206" data-name="Yuzu Garden">Подробнее</button>
+                        </div>
+                        <div class="product-card-footer">
+                            <span>Азиатский</span>
+                            <span>Стойкость 7+ часов</span>
+                            <span>4.9 (отзывы)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- КНОПКА ВОЗВРАТА НА ГЛАВНУЮ СТРАНИЦУ ЛАБОРАТОРИИ -->
+            <div style="text-align: center; margin: 20px 0;">
+                <button class="lab-back-btn" id="backToLabBtn">← Назад в лабораторию</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== ПОДВАЛ САЙТА (FOOTER) ==================== -->
+    <footer>
+        <div class="footer-logo-mini">Senshn</div> <!-- Мини-логотип бренда -->
+        <div class="contacts-grid">
+            <!-- Контактные иконки с подписями для связи с компанией -->
+            <a class="contact-icon-wrapper" href="tel:+78005553535"><div class="contact-circle"><span class="contact-icon contact-icon-phone" aria-hidden="true"></span></div><div class="contact-label">телефон</div></a>
+            <a class="contact-icon-wrapper" href="mailto:hello@senshn.ru"><div class="contact-circle"><span class="contact-icon contact-icon-email" aria-hidden="true"></span></div><div class="contact-label">email</div></a>
+            <a class="contact-icon-wrapper" href="https://yandex.ru/maps/?text=%D0%90%D0%BB%D1%8C%D0%BC%D0%B5%D1%82%D1%8C%D0%B5%D0%B2%D1%81%D0%BA%2C+%D1%83%D0%BB.+%D0%9C%D0%B8%D1%80%D0%B0%2C+10" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-address" aria-hidden="true"></span></div><div class="contact-label">адрес</div></a>
+            <a class="contact-icon-wrapper" href="https://wa.me/78005553535" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-whatsapp" aria-hidden="true"></span></div><div class="contact-label">whatsapp</div></a>
+            <a class="contact-icon-wrapper" href="https://www.instagram.com/zxc_fghj_qwerty?igsh=MXhkeHdmMDN2NnYyYQ%3D%3D&utm_source=qr" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-instagram" aria-hidden="true"></span></div><div class="contact-label">instagram</div></a>
+            <a class="contact-icon-wrapper" href="https://t.me/senhn" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-telegram" aria-hidden="true"></span></div><div class="contact-label">telegram</div></a>
+        </div>
+        <div class="email-footer">hello@senshn.ru</div> <!-- Email для обращений -->
+        <div class="footer-bottom">© 2026 Senshn — осознанный выбор ароматов</div> <!-- Авторские права -->
+    </footer>
+
+    <!-- ==================== ПОДКЛЮЧЕНИЕ СКРИПТОВ ==================== -->
+    <script src="../../js/main.js"></script> <!-- Основной JS файл (бургер-меню, тема, корзина, showToast) -->
+    
+    <!-- ЛОКАЛЬНЫЕ СКРИПТЫ ДЛЯ СТРАНИЦЫ ЦИТРУСОВЫХ АРОМАТОВ -->
+    <script>
+        // Обработчик для всех кнопок "Купить"
+        // При клике вызывает showToast с уведомлением об оформлении заказа
+        document.querySelectorAll('.lab-btn-buy-horizontal').forEach(btn => {
+            btn.onclick = () => showToast(`Заказ на "${btn.dataset.name}" оформлен!`);
+        });
+        
+        // Обработчик для всех кнопок "Подробнее"
+        // Сначала показывает уведомление, затем через 0.5 секунды переходит на страницу товара
+        document.querySelectorAll('.lab-btn-details-horizontal').forEach(btn => {
+            btn.onclick = () => {
+                showToast(`Карточка "${btn.dataset.name}"`); // Всплывающее уведомление
+                // Перенаправление на страницу детальной карточки с передачей ID товара в URL
+                setTimeout(() => location.href = `product-card.html?id=${btn.dataset.id}`, 500);
+            };
+        });
+        
+        // Обработчик кнопки "Назад в лабораторию"
+        // Возвращает пользователя на главную страницу раздела "Лаборатория"
+        document.getElementById('backToLabBtn').onclick = () => location.href = 'lab-main.html';
+    </script>
+</body>
+</html>

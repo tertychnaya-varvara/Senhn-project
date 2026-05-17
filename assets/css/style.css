@@ -1,0 +1,3462 @@
+/**
+ * Senshn — Платформа-агрегатор парфюмерии
+ * Файл стилей (style.css)
+ * Версия: 6.1 (исправлена: убраны перекрывающие плашки)
+ * 
+ * Формат: мобильный (max-width: 400px)
+ * Тёмная тема: поддерживается через класс .dark на body
+ */
+
+/* ========== 1. RESET И ГЛОБАЛЬНЫЕ СТИЛИ ========== */
+
+* {
+    margin: 0; /* Убираем внешние отступы у всех элементов */
+    padding: 0; /* Убираем внутренние отступы у всех элементов */
+    box-sizing: border-box; /* Включаем границы и отступы в общую ширину/высоту элемента */
+}
+
+/* ========== 2. ПЕРЕМЕННЫЕ (CSS VARIABLES) ========== */
+
+:root {
+    --accent: #c4a484; /* Основной акцентный цвет (песочный/золотистый) */
+    --accent-dark: #b08e6b; /* Тёмный вариант акцентного цвета для наведений */
+    --light-bg: #faf7f2; /* Светлый фон для светлой темы */
+    --card-bg: #ffffff; /* Фон карточек и блоков */
+    --text-dark: #2c2c2c; /* Основной цвет текста */
+    --text-muted: #5a5a5a; /* Приглушённый цвет текста */
+    --border-light: #e5d9ce; /* Цвет рамок */
+    --footer-light-bg: #efe6db; /* Фон подвала */
+    --avatar-bg: #e8e0d5; /* Фон для аватарок */
+    --map-bg: #e8e0d5; /* Фон для карты */
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.05); /* Маленькая тень */
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08); /* Средняя тень */
+    --transition: all 0.2s ease; /* Стандартная анимация переходов */
+    --success: #27ae60; /* Цвет успеха (зелёный) */
+    --warning: #f39c12; /* Цвет предупреждения (оранжевый) */
+    --danger: #e74c3c; /* Цвет ошибки/опасности (красный) */
+    --info: #3498db; /* Информационный цвет (синий) */
+}
+
+/* ========== 3. ТЁМНАЯ ТЕМА ========== */
+
+body.dark {
+    --light-bg: #1a1a1a; /* Тёмный фон для body в тёмной теме */
+    --card-bg: #252525; /* Тёмный фон карточек */
+    --text-dark: #f0f0f0; /* Светлый текст для тёмной темы */
+    --text-muted: #b0b0b0; /* Приглушённый светлый текст */
+    --border-light: #3a3a3a; /* Тёмные рамки */
+    --footer-light-bg: #0f0f0f; /* Тёмный фон подвала */
+    --avatar-bg: #2c2c2c; /* Тёмный фон аватарок */
+    --map-bg: #2c2c2c; /* Тёмный фон карты */
+}
+
+body {
+    background-color: var(--light-bg); /* Устанавливаем фоновый цвет из переменной */
+    color: var(--text-dark); /* Устанавливаем цвет текста из переменной */
+    font-family: 'Inter', system-ui, sans-serif; /* Шрифт Inter с запасными вариантами */
+    line-height: 1.4; /* Межстрочный интервал */
+    max-width: 400px; /* Ограничиваем максимальную ширину для мобильного вида */
+    margin: 0 auto; /* Центрируем контент по горизонтали */
+    transition: background-color 0.2s ease, color 0.2s ease; /* Плавный переход для смены темы */
+    overflow-x: hidden; /* Скрываем горизонтальную прокрутку */
+}
+
+.container {
+    padding-left: 16px; /* Левый отступ контейнера */
+    padding-right: 16px; /* Правый отступ контейнера */
+}
+
+/* ========== 4. ХЕДЕР И БУРГЕР-МЕНЮ ========== */
+
+header {
+    background-color: var(--light-bg); /* Фон шапки из переменной */
+    padding: 12px 16px; /* Внутренние отступы: сверху/снизу 12px, слева/справа 16px */
+    border-bottom: 2px solid var(--accent); /* Нижняя граница акцентного цвета */
+    transition: background-color 0.2s ease; /* Плавная смена фона при теме */
+    position: relative; /* Относительное позиционирование для дочерних абсолютных элементов */
+}
+
+.header-content {
+    display: flex; /* Flexbox для выравнивания элементов */
+    align-items: center; /* Центрируем по вертикали */
+    justify-content: space-between; /* Распределяем пространство между элементами */
+    gap: 12px; /* Расстояние между элементами */
+}
+
+.logo-circle {
+    width: 48px; /* Фиксированная ширина */
+    height: 48px; /* Фиксированная высота */
+    background-color: transparent; /* Прозрачный фон, чтобы был виден реальный логотип */
+    border-radius: 50%; /* Скругление до круга */
+    display: flex; /* Flexbox для центрирования содержимого */
+    align-items: center; /* Центрирование по вертикали */
+    justify-content: center; /* Центрирование по горизонтали */
+    cursor: pointer; /* Курсор-указатель при наведении */
+    transition: var(--transition); /* Плавный переход для всех свойств */
+    flex-shrink: 0; /* Запрещаем сжатие элемента */
+    box-shadow: 0 3px 10px rgba(0,0,0,0.18); /* Лёгкая тёмная тень отделяет логотип от фона */
+    border: 1px solid rgba(44,44,44,0.42); /* Тёмная обводка, чтобы логотип не сливался со светлым фоном */
+    padding: 0; /* Картинка занимает всю кнопку */
+    overflow: hidden; /* Обрезаем логотип по круглой форме кнопки */
+}
+
+.logo-circle:hover {
+    transform: scale(0.96); /* Небольшое уменьшение при наведении */
+    background-color: transparent; /* При наведении фон остаётся прозрачным */
+    border-color: rgba(44,44,44,0.62); /* На наведении обводка становится чуть заметнее */
+}
+
+body.dark .logo-circle {
+    border-color: rgba(255,255,255,0.48); /* Светлая обводка на тёмной теме */
+    box-shadow: 0 3px 12px rgba(0,0,0,0.35); /* Более заметная тень на тёмном фоне */
+}
+
+.logo-image {
+    width: 100%; /* Логотип занимает всю ширину кнопки */
+    height: 100%; /* Логотип занимает всю высоту кнопки */
+    display: block; /* Убираем нижний зазор изображения */
+    object-fit: contain; /* Вписываем логотип целиком без обрезания */
+    pointer-events: none; /* Клик проходит на кнопку, чтобы переключение темы работало */
+}
+
+.theme-toggle-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.theme-toggle-btn .theme-icon-wrapper {
+    width: 44px;
+    height: 44px;
+    background-color: var(--card-bg);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+}
+
+.theme-icon {
+    display: block;
+    width: 22px;
+    height: 22px;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%238c7355' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'/%3E%3C/svg%3E");
+}
+
+body.dark .theme-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23c4a484' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41'/%3E%3C/svg%3E");
+}
+
+.theme-toggle-btn:hover .theme-icon-wrapper {
+    transform: scale(0.93);
+    background-color: var(--accent-light, #e8ddd0);
+}
+
+body.dark .theme-toggle-btn:hover .theme-icon-wrapper {
+    background-color: var(--card-hover, #2a2a2a);
+}
+
+.burger-btn {
+    background: transparent; /* Прозрачный фон */
+    border: none; /* Убираем границу */
+    cursor: pointer; /* Курсор-указатель */
+    padding: 8px; /* Внутренние отступы */
+    display: flex; /* Flexbox для центрирования */
+    align-items: center; /* Центрирование по вертикали */
+    justify-content: center; /* Центрирование по горизонтали */
+    z-index: 100; /* Высокий z-index для перекрытия */
+    transition: var(--transition); /* Плавный переход */
+}
+
+.burger-icon-wrapper {
+    width: 44px; /* Фиксированная ширина */
+    height: 44px; /* Фиксированная высота */
+    background-color: var(--card-bg); /* Фон как у карточек */
+    border-radius: 16px; /* Скругление углов */
+    display: flex; /* Flexbox для центрирования */
+    align-items: center; /* Центрирование по вертикали */
+    justify-content: center; /* Центрирование по горизонтали */
+    transition: var(--transition); /* Плавный переход */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08); /* Лёгкая тень */
+    border: 1px solid var(--accent); /* Граница акцентного цвета */
+}
+
+.burger-icon-wrapper:hover {
+    background-color: var(--accent); /* Акцентный фон при наведении */
+    transform: scale(0.96); /* Уменьшение при наведении */
+    box-shadow: 0 4px 10px rgba(196, 164, 132, 0.3); /* Тень с акцентным оттенком */
+}
+
+.burger-icon-wrapper:hover .burger-line {
+    background-color: #2c2c2c; /* Затемнение линий бургера при наведении */
+}
+
+.burger-lines {
+    display: flex; /* Flexbox для вертикального расположения */
+    flex-direction: column; /* Колонка (вертикаль) */
+    gap: 5px; /* Расстояние между линиями */
+    width: 22px; /* Ширина контейнера линий */
+}
+
+.burger-line {
+    width: 22px; /* Ширина линии */
+    height: 2px; /* Высота линии */
+    background-color: var(--accent); /* Акцентный цвет линий */
+    transition: var(--transition); /* Плавный переход */
+    border-radius: 4px; /* Скругление концов */
+}
+
+body.dark .burger-icon-wrapper:hover .burger-line {
+    background-color: #1a1a1a; /* Цвет линий в тёмной теме при наведении */
+}
+
+.mobile-menu {
+    position: fixed; /* Фиксированное позиционирование */
+    top: 0; /* Прилегаем к верху */
+    left: 0; /* Прилегаем к левому краю */
+    right: 0; /* Растягиваем на всю ширину */
+    max-width: 400px; /* Максимальная ширина, как у body */
+    margin: 0 auto; /* Центрирование */
+    background-color: var(--card-bg); /* Фон как у карточек */
+    transform: translateY(-100%); /* Прячем меню, сдвигая вверх */
+    transition: transform 0.3s ease; /* Анимация появления */
+    z-index: 99; /* Z-index ниже, чем у бургера (100) */
+    border-bottom: 2px solid var(--accent); /* Акцентная граница снизу */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* Тень под меню */
+    padding: 70px 20px 24px; /* Отступы: сверху 70px (место под хедер), по бокам 20px, снизу 24px */
+    border-radius: 0 0 24px 24px; /* Скругление нижних углов */
+}
+
+.mobile-menu.open {
+    transform: translateY(0); /* Показываем меню, возвращая на место */
+}
+
+.menu-items {
+    display: flex; /* Flexbox для вертикального расположения */
+    flex-direction: column; /* Колонка */
+    gap: 16px; /* Расстояние между пунктами меню */
+}
+
+.menu-item {
+    display: block; /* Блочный элемент на всю ширину */
+    font-size: 18px; /* Размер шрифта */
+    font-weight: 500; /* Средняя жирность */
+    color: var(--text-dark); /* Цвет текста из переменной */
+    padding: 12px 16px; /* Внутренние отступы */
+    text-align: left; /* Текст по левому краю */
+    border-radius: 60px; /* Сильное скругление (овал) */
+    transition: var(--transition); /* Плавный переход */
+    font-family: inherit; /* Наследуем шрифт от родителя */
+    cursor: pointer; /* Курсор-указатель */
+    text-decoration: none; /* Убираем подчёркивание у ссылок */
+}
+
+.menu-item:hover {
+    background-color: var(--accent); /* Акцентный фон при наведении */
+    color: #2c2c2c; /* Тёмный текст при наведении */
+}
+
+.overlay {
+    position: fixed; /* Фиксированное позиционирование */
+    top: 0; /* От верхнего края */
+    left: 0; /* От левого края */
+    right: 0; /* До правого края */
+    bottom: 0; /* До нижнего края */
+    background: rgba(0,0,0,0.4); /* Полупрозрачный чёрный фон */
+    z-index: 98; /* Z-index ниже, чем у меню (99) */
+    display: none; /* Скрыт по умолчанию */
+    max-width: 400px; /* Максимальная ширина, как у body */
+    margin: 0 auto; /* Центрирование */
+}
+
+.overlay.show {
+    display: block; /* Показываем оверлей при добавлении класса show */
+}
+
+/* ========== 5. ФУТЕР ========== */
+
+footer {
+    background-color: var(--footer-light-bg); /* Фон подвала из переменной */
+    padding: 32px 20px 28px; /* Отступы: сверху 32px, по бокам 20px, снизу 28px */
+    margin-top: 16px; /* Отступ сверху */
+    border-radius: 28px 28px 0 0; /* Скругление только верхних углов */
+    transition: background-color 0.2s ease, color 0.2s ease; /* Плавная смена при теме */
+    border-top: 2px solid var(--accent); /* Акцентная граница сверху */
+}
+
+.contacts-grid {
+    display: grid; /* CSS Grid для расположения контактов */
+    grid-template-columns: repeat(3, 1fr); /* 3 колонки равной ширины */
+    gap: 20px; /* Расстояние между колонками */
+    justify-items: center; /* Центрируем содержимое по горизонтали */
+    align-items: center; /* Центрируем по вертикали */
+    margin-bottom: 28px; /* Отступ снизу */
+}
+
+.contact-icon-wrapper {
+    display: flex; /* Flexbox для вертикального расположения */
+    flex-direction: column; /* Колонка */
+    align-items: center; /* Центрирование по горизонтали */
+    width: 100%; /* На всю ширину */
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.contact-icon-wrapper:hover .contact-circle {
+    transform: scale(0.93);
+}
+
+.contact-circle {
+    width: 70px; /* Ширина круга */
+    height: 70px; /* Высота круга */
+    border-radius: 50%; /* Скругление до круга */
+    display: flex; /* Flexbox для центрирования */
+    align-items: center; /* Центрирование по вертикали */
+    justify-content: center; /* Центрирование по горизонтали */
+    border: 1.5px solid var(--accent); /* Акцентная граница */
+    transition: var(--transition); /* Плавный переход */
+    background-color: #e8e0d5; /* Фоновый цвет по умолчанию */
+}
+
+body.dark .contact-circle {
+    background-color: #2c2c2c; /* Фон круга в тёмной теме */
+}
+
+.contact-icon {
+    width: 32px; /* Ширина SVG-иконки */
+    height: 32px; /* Высота SVG-иконки */
+    display: block; /* Блочный элемент без текстового зазора */
+    background-color: var(--accent); /* Цвет иконки по умолчанию */
+    -webkit-mask-repeat: no-repeat; /* Запрещаем повторение маски в Safari/Chrome */
+    mask-repeat: no-repeat; /* Запрещаем повторение маски */
+    -webkit-mask-position: center; /* Центрируем SVG-маску в Safari/Chrome */
+    mask-position: center; /* Центрируем SVG-маску */
+    -webkit-mask-size: contain; /* Сохраняем пропорции SVG-маски в Safari/Chrome */
+    mask-size: contain; /* Сохраняем пропорции SVG-маски */
+}
+
+.contact-icon-phone {
+    -webkit-mask-image: url('../icons/phone-call.svg'); /* Скачанная SVG-иконка телефона из Lucide */
+    mask-image: url('../icons/phone-call.svg'); /* Скачанная SVG-иконка телефона из Lucide */
+}
+
+.contact-icon-email {
+    -webkit-mask-image: url('../icons/email-envelope.svg'); /* Скачанная SVG-иконка email из Lucide */
+    mask-image: url('../icons/email-envelope.svg'); /* Скачанная SVG-иконка email из Lucide */
+}
+
+.contact-icon-address {
+    -webkit-mask-image: url('../icons/location-pin.svg'); /* Скачанная SVG-иконка адреса из Lucide */
+    mask-image: url('../icons/location-pin.svg'); /* Скачанная SVG-иконка адреса из Lucide */
+}
+
+.contact-icon-whatsapp {
+    background-color: #25D366; /* Фирменный зелёный цвет WhatsApp */
+    -webkit-mask-image: url('../icons/whatsapp-logo.svg'); /* Скачанная брендовая SVG-иконка WhatsApp из Simple Icons */
+    mask-image: url('../icons/whatsapp-logo.svg'); /* Скачанная брендовая SVG-иконка WhatsApp из Simple Icons */
+}
+
+.contact-icon-instagram {
+    background-color: #E4405F; /* Фирменный розово-красный цвет Instagram */
+    -webkit-mask-image: url('../icons/instagram-logo.svg'); /* Скачанная брендовая SVG-иконка Instagram из Simple Icons */
+    mask-image: url('../icons/instagram-logo.svg'); /* Скачанная брендовая SVG-иконка Instagram из Simple Icons */
+}
+
+.contact-icon-telegram {
+    background-color: #26A5E4; /* Фирменный голубой цвет Telegram */
+    -webkit-mask-image: url('../icons/telegram-logo.svg'); /* Скачанная брендовая SVG-иконка Telegram из Simple Icons */
+    mask-image: url('../icons/telegram-logo.svg'); /* Скачанная брендовая SVG-иконка Telegram из Simple Icons */
+}
+
+/* Универсальная локальная SVG-иконка. Используется вместо emoji, чтобы интерфейс выглядел аккуратнее. */
+.ui-icon {
+    width: 1em; /* Размер иконки привязан к размеру текста */
+    height: 1em; /* Высота равна ширине */
+    display: inline-block; /* Иконка встраивается в строку рядом с текстом */
+    flex-shrink: 0; /* Не сжимается внутри flex-контейнеров */
+    background-color: currentColor; /* Цвет берётся от текста родителя */
+    vertical-align: -0.12em; /* Лёгкое выравнивание по базовой линии текста */
+    -webkit-mask-repeat: no-repeat; /* Не повторяем SVG-маску */
+    mask-repeat: no-repeat; /* Не повторяем SVG-маску */
+    -webkit-mask-position: center; /* Центрируем SVG-маску */
+    mask-position: center; /* Центрируем SVG-маску */
+    -webkit-mask-size: contain; /* SVG вписывается целиком */
+    mask-size: contain; /* SVG вписывается целиком */
+}
+
+.icon-heart { -webkit-mask-image: url('../icons/heart.svg'); mask-image: url('../icons/heart.svg'); } /* Сердце для избранного */
+.icon-gift { -webkit-mask-image: url('../icons/gift.svg'); mask-image: url('../icons/gift.svg'); } /* Подарок для рекомендаций */
+.icon-user { -webkit-mask-image: url('../icons/user.svg'); mask-image: url('../icons/user.svg'); } /* Пользователь */
+.icon-package { -webkit-mask-image: url('../icons/package.svg'); mask-image: url('../icons/package.svg'); } /* Посылка/заказ */
+.icon-logout { -webkit-mask-image: url('../icons/log-out.svg'); mask-image: url('../icons/log-out.svg'); } /* Выход из аккаунта */
+.icon-refresh { -webkit-mask-image: url('../icons/refresh-cw.svg'); mask-image: url('../icons/refresh-cw.svg'); } /* Смена аккаунта */
+.icon-shopping-bag { -webkit-mask-image: url('../icons/shopping-bag.svg'); mask-image: url('../icons/shopping-bag.svg'); } /* Покупка */
+.icon-shopping-cart { -webkit-mask-image: url('../icons/shopping-cart.svg'); mask-image: url('../icons/shopping-cart.svg'); } /* Корзина */
+.icon-map { -webkit-mask-image: url('../icons/map-pinned.svg'); mask-image: url('../icons/map-pinned.svg'); } /* Карта */
+.icon-home { -webkit-mask-image: url('../icons/home.svg'); mask-image: url('../icons/home.svg'); } /* Адрес */
+.icon-truck { -webkit-mask-image: url('../icons/truck.svg'); mask-image: url('../icons/truck.svg'); } /* Доставка */
+.icon-clock { -webkit-mask-image: url('../icons/clock.svg'); mask-image: url('../icons/clock.svg'); } /* Время */
+.icon-card { -webkit-mask-image: url('../icons/credit-card.svg'); mask-image: url('../icons/credit-card.svg'); } /* Оплата */
+.icon-check { -webkit-mask-image: url('../icons/check-circle.svg'); mask-image: url('../icons/check-circle.svg'); } /* Подтверждение */
+.icon-book { -webkit-mask-image: url('../icons/book-open.svg'); mask-image: url('../icons/book-open.svg'); } /* Блог */
+.icon-message { -webkit-mask-image: url('../icons/message-circle.svg'); mask-image: url('../icons/message-circle.svg'); } /* Отзывы */
+.icon-send { -webkit-mask-image: url('../icons/send.svg'); mask-image: url('../icons/send.svg'); } /* Отправка */
+.icon-pencil { -webkit-mask-image: url('../icons/pencil.svg'); mask-image: url('../icons/pencil.svg'); } /* Подсказка к отзыву */
+.icon-sparkles { -webkit-mask-image: url('../icons/sparkles.svg'); mask-image: url('../icons/sparkles.svg'); } /* Акцент */
+.icon-leaf { -webkit-mask-image: url('../icons/leaf.svg'); mask-image: url('../icons/leaf.svg'); } /* Ингредиенты */
+.icon-flask { -webkit-mask-image: url('../icons/flask.svg'); mask-image: url('../icons/flask.svg'); } /* Лаборатория */
+.icon-crown { -webkit-mask-image: url('../icons/crown.svg'); mask-image: url('../icons/crown.svg'); } /* Администратор */
+.icon-bell { -webkit-mask-image: url('../icons/bell.svg'); mask-image: url('../icons/bell.svg'); } /* Уведомления */
+.icon-plus { -webkit-mask-image: url('../icons/plus.svg'); mask-image: url('../icons/plus.svg'); } /* Добавление */
+.icon-chart { -webkit-mask-image: url('../icons/chart-column.svg'); mask-image: url('../icons/chart-column.svg'); } /* Отчёт */
+.icon-sale { -webkit-mask-image: url('../icons/badge-percent.svg'); mask-image: url('../icons/badge-percent.svg'); } /* Акция */
+.icon-mail { -webkit-mask-image: url('../icons/mail.svg'); mask-image: url('../icons/mail.svg'); } /* Рассылка */
+.icon-alert { -webkit-mask-image: url('../icons/alert-triangle.svg'); mask-image: url('../icons/alert-triangle.svg'); } /* Предупреждение */
+.icon-clipboard { -webkit-mask-image: url('../icons/clipboard-list.svg'); mask-image: url('../icons/clipboard-list.svg'); } /* Список */
+.icon-lightbulb { -webkit-mask-image: url('../icons/lightbulb.svg'); mask-image: url('../icons/lightbulb.svg'); } /* Подсказка */
+
+.title-with-icon {
+    display: flex; /* Выравниваем иконку и текст в одну линию */
+    align-items: center; /* Центрируем по вертикали */
+    gap: 9px; /* Расстояние между иконкой и текстом */
+}
+
+.button-with-icon {
+    display: inline-flex; /* Иконка и текст идут в одной строке внутри кнопки */
+    align-items: center; /* Центрируем элементы кнопки */
+    justify-content: center; /* Центрируем содержимое по ширине */
+    gap: 7px; /* Расстояние между иконкой и подписью */
+}
+
+.contact-label {
+    text-align: center; /* Текст по центру */
+    font-size: 11px; /* Маленький размер шрифта */
+    margin-top: 8px; /* Отступ сверху */
+    opacity: 0.8; /* Небольшая прозрачность */
+}
+
+.email-footer {
+    text-align: center; /* Текст по центру */
+    font-size: 12px; /* Размер шрифта */
+    margin: 20px 0 16px; /* Отступы: сверху 20px, снизу 16px */
+    word-break: break-all; /* Перенос длинных слов/email */
+    opacity: 0.7; /* Прозрачность */
+}
+
+.footer-bottom {
+    text-align: center; /* Текст по центру */
+    font-size: 11px; /* Маленький размер шрифта */
+    opacity: 0.6; /* Прозрачность */
+    border-top: 1px solid rgba(255,255,255,0.1); /* Едва заметная верхняя граница */
+    padding-top: 16px; /* Отступ сверху */
+    margin-top: 8px; /* Отступ сверху */
+}
+
+.footer-logo-mini {
+    font-family: 'Cormorant Garamond', serif; /* Шрифт с засечками */
+    font-size: 18px; /* Размер шрифта */
+    color: var(--accent); /* Акцентный цвет */
+    margin-bottom: 16px; /* Отступ снизу */
+    text-align: center; /* Текст по центру */
+}
+
+/* ========== 6. СЛАЙДЕРЫ ========== */
+
+.slider-section {
+    margin-top: 20px; /* Отступ сверху */
+    margin-bottom: 24px; /* Отступ снизу */
+    position: relative; /* Относительное позиционирование для кнопок */
+    padding: 0 16px; /* Горизонтальные отступы */
+}
+
+.slider-wrapper {
+    position: relative; /* Относительное позиционирование */
+    overflow: hidden; /* Скрываем выходящее за пределы содержимое */
+    border-radius: 24px; /* Скругление углов */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+    box-shadow: var(--shadow-sm); /* Маленькая тень */
+    background-color: var(--card-bg); /* Резервный фон до загрузки фотографии */
+}
+
+.slider-track {
+    display: flex; /* Flexbox для горизонтального расположения слайдов */
+    transition: transform 0.4s ease; /* Плавный переход при переключении */
+}
+
+.slide {
+    flex: 0 0 100%; /* Каждый слайд занимает 100% ширины контейнера */
+    min-height: 230px; /* Увеличенная высота, чтобы фотография товара лучше помещалась */
+    border-radius: 22px; /* Скругление углов */
+    padding: 0; /* Фото занимает всю площадь слайда */
+    text-align: center; /* Текст по центру */
+    position: relative; /* Нужно для абсолютного позиционирования фото и текста */
+    overflow: hidden; /* Обрезаем фото по скруглению слайда */
+    display: flex; /* Центрируем текстовый блок */
+    align-items: center; /* Центрирование по вертикали */
+    justify-content: center; /* Центрирование по горизонтали */
+}
+
+.slide::after {
+    content: ''; /* Декоративный слой затемнения поверх фото */
+    position: absolute; /* Растягиваем слой на весь слайд */
+    inset: 0; /* Все стороны равны 0 */
+    background: linear-gradient(90deg, rgba(32, 24, 20, 0.64), rgba(32, 24, 20, 0.22)); /* Затемнение для читаемости текста */
+    z-index: 1; /* Слой находится над фото, но под текстом */
+}
+
+.slide-image {
+    position: absolute; /* Фото является фоном слайда */
+    inset: 0; /* Растягиваем на весь слайд */
+    width: 100%; /* Ширина на весь слайд */
+    height: 100%; /* Высота на весь слайд */
+    object-fit: cover; /* Заполняем баннер без пустых полей */
+    object-position: center; /* Центрируем флакон в кадре */
+}
+
+.slide-content {
+    position: relative; /* Текст лежит поверх фото */
+    z-index: 2; /* Поднимаем текст над затемнением */
+    width: 100%; /* Текстовый блок занимает ширину слайда */
+    padding: 38px 58px; /* Отступы учитывают круглые кнопки по бокам и новую высоту слайда */
+    color: #fff; /* Светлый текст на фотографии */
+}
+
+.slide p {
+    font-size: 16px; /* Размер шрифта */
+    font-weight: 500; /* Средняя жирность */
+    color: inherit; /* Цвет берётся от текстового блока слайда */
+}
+
+.slide-placeholder {
+    font-family: 'Inter', sans-serif; /* Шрифт без засечек */
+    color: rgba(255,255,255,0.84); /* Приглушённый светлый цвет текста */
+    font-size: 14px; /* Размер шрифта */
+    display: inline-flex; /* Иконка и текст в одной строке */
+    align-items: center; /* Центрируем SVG-иконку по вертикали */
+    gap: 6px; /* Отступ между иконкой и текстом */
+    margin-bottom: 6px; /* Отступ до названия аромата */
+}
+
+.slide-title {
+    font-family: 'Cormorant Garamond', serif; /* Шрифт с засечками для названия */
+    font-size: 27px; /* Крупное название товара */
+    font-weight: 700; /* Жирное начертание */
+    line-height: 1.1; /* Компактная высота строки */
+    text-shadow: 0 2px 12px rgba(0,0,0,0.35); /* Лёгкая тень для читаемости */
+}
+
+.slide-subtitle {
+    max-width: 260px; /* Ограничиваем ширину подписи */
+    margin: 8px auto 0; /* Центрируем подпись под названием */
+    font-size: 13px; /* Небольшой размер для описания */
+    line-height: 1.35; /* Удобная высота строки */
+    color: rgba(255,255,255,0.88); /* Светлый приглушённый текст */
+    text-shadow: 0 2px 10px rgba(0,0,0,0.35); /* Тень повышает читаемость на фото */
+}
+
+.slider-btn {
+    position: absolute; /* Абсолютное позиционирование относительно .slider-section */
+    top: 50%; /* Смещаем на 50% от высоты родителя */
+    transform: translateY(-50%); /* Центрируем по вертикали */
+    background-color: var(--accent); /* Акцентный фон */
+    border: none; /* Убираем границу */
+    width: 36px; /* Фиксированная ширина */
+    height: 36px; /* Фиксированная высота */
+    border-radius: 50%; /* Круглая форма */
+    cursor: pointer; /* Курсор-указатель */
+    font-size: 20px; /* Размер шрифта (стрелка) */
+    font-weight: bold; /* Жирное начертание */
+    color: #2c2c2c; /* Тёмный цвет стрелки */
+    display: flex; /* Flexbox для центрирования стрелки */
+    align-items: center; /* Центрирование по вертикали */
+    justify-content: center; /* Центрирование по горизонтали */
+    transition: var(--transition); /* Плавный переход */
+    z-index: 5; /* Выше фотографии и текстового затемнения */
+    box-shadow: 0 6px 18px rgba(0,0,0,0.18); /* Тень отделяет кнопку от фотографии */
+}
+
+.slider-btn:hover {
+    background-color: var(--accent-dark); /* Затемнение при наведении */
+}
+
+.slider-btn.prev {
+    left: 12px; /* Отступ слева */
+}
+
+.slider-btn.next {
+    right: 12px; /* Отступ справа */
+}
+
+.slider-dots {
+    display: flex; /* Flexbox для горизонтального расположения точек */
+    justify-content: center; /* Центрирование точек */
+    gap: 10px; /* Расстояние между точками */
+    margin-top: 16px; /* Отступ сверху */
+}
+
+.dot {
+    width: 8px; /* Ширина точки */
+    height: 8px; /* Высота точки */
+    border-radius: 50%; /* Круглая форма */
+    background-color: var(--text-muted); /* Цвет как у приглушённого текста */
+    opacity: 0.4; /* Прозрачность */
+    transition: var(--transition); /* Плавный переход */
+    cursor: pointer; /* Курсор-указатель */
+}
+
+.dot.active {
+    opacity: 1; /* Убираем прозрачность у активной точки */
+    background-color: var(--accent); /* Акцентный цвет */
+    width: 20px; /* Увеличиваем ширину */
+    border-radius: 10px; /* Овальная форма */
+}
+
+/* ========== 7. СЕКЦИИ НА ГЛАВНОЙ ========== */
+
+.about-section {
+    margin: 32px 0 24px; /* Отступы: сверху 32px, снизу 24px */
+    text-align: center; /* Текст по центру */
+}
+
+.about-title {
+    font-family: 'Cormorant Garamond', serif; /* Шрифт с засечками */
+    font-size: 28px; /* Размер шрифта */
+    font-weight: 600; /* Полужирное начертание */
+    color: var(--accent); /* Акцентный цвет */
+    margin-bottom: 16px; /* Отступ снизу */
+}
+
+.about-text {
+    font-size: 15px; /* Размер шрифта */
+    line-height: 1.5; /* Межстрочный интервал */
+    color: var(--text-muted); /* Приглушённый цвет */
+    margin-bottom: 24px; /* Отступ снизу */
+    text-align: center; /* Текст по центру */
+}
+
+.blog-btn {
+    background-color: transparent; /* Прозрачный фон */
+    border: 2px solid var(--accent); /* Акцентная граница */
+    border-radius: 60px; /* Сильное скругление */
+    padding: 12px 24px; /* Внутренние отступы */
+    font-size: 14px; /* Размер шрифта */
+    font-weight: 600; /* Полужирное начертание */
+    color: var(--accent); /* Акцентный цвет текста */
+    cursor: pointer; /* Курсор-указатель */
+    transition: var(--transition); /* Плавный переход */
+    font-family: 'Inter', sans-serif; /* Шрифт без засечек */
+    width: 100%; /* На всю ширину родителя */
+    margin-bottom: 12px; /* Отступ снизу */
+}
+
+.blog-btn:hover {
+    background-color: var(--accent); /* Акцентный фон при наведении */
+    color: #2c2c2c; /* Тёмный текст */
+    transform: scale(0.98); /* Небольшое уменьшение */
+}
+
+.lab-back-btn {
+    display: inline-block; /* Строчно-блочный элемент */
+    background-color: transparent; /* Прозрачный фон */
+    border: 2px solid var(--accent); /* Акцентная граница */
+    border-radius: 60px; /* Сильное скругление */
+    padding: 12px 28px; /* Внутренние отступы */
+    font-size: 14px; /* Размер шрифта */
+    font-weight: 600; /* Полужирное начертание */
+    color: var(--accent); /* Акцентный цвет текста */
+    cursor: pointer; /* Курсор-указатель */
+    transition: var(--transition); /* Плавный переход */
+    font-family: 'Inter', sans-serif; /* Шрифт без засечек */
+    text-decoration: none; /* Убираем подчёркивание у ссылок */
+    margin: 20px 0; /* Отступы сверху и снизу */
+    text-align: center; /* Текст по центру */
+}
+
+.lab-back-btn:hover {
+    background-color: var(--accent); /* Акцентный фон при наведении */
+    color: #2c2c2c; /* Тёмный текст */
+    transform: scale(0.98); /* Небольшое уменьшение */
+}
+
+.team-section {
+    margin: 32px 0; /* Отступы сверху и снизу */
+}
+
+.team-grid {
+    display: grid; /* CSS Grid */
+    grid-template-columns: repeat(2, 1fr); /* 2 колонки равной ширины */
+    gap: 16px; /* Расстояние между карточками */
+}
+
+.team-card {
+    background-color: var(--card-bg); /* Фон как у карточек */
+    border-radius: 20px; /* Скругление углов */
+    padding: 16px; /* Внутренние отступы */
+    text-align: center; /* Текст по центру */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+    transition: var(--transition); /* Плавный переход */
+}
+
+.team-card:hover {
+    transform: translateY(-2px); /* Лёгкий подъём при наведении */
+    box-shadow: var(--shadow-md); /* Средняя тень */
+}
+
+.avatar-photo {
+    width: 70px; /* Ширина аватарки */
+    height: 70px; /* Высота аватарки */
+    background-color: var(--card-bg); /* Резервный фон, если фото ещё загружается */
+    border-radius: 50%; /* Круглая форма */
+    overflow: hidden; /* Обрезаем фото по кругу */
+    border: 2px solid rgba(184, 137, 99, 0.35); /* Мягкая рамка в цвет сайта */
+    margin: 0 auto 12px; /* Отступы: автоматически по бокам (центрирование), снизу 12px */
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08); /* Лёгкая тень для живого объёма */
+}
+
+.avatar-photo img {
+    width: 100%; /* Фото занимает всю ширину круга */
+    height: 100%; /* Фото занимает всю высоту круга */
+    display: block; /* Убираем нижний зазор у изображения */
+    object-fit: cover; /* Обрезаем фото без искажения пропорций */
+    object-position: center; /* Центрируем лицо в круге */
+}
+
+.team-name {
+    font-weight: 700; /* Жирное начертание */
+    font-size: 14px; /* Размер шрифта */
+    color: var(--text-dark); /* Цвет текста из переменной */
+    margin-bottom: 4px; /* Отступ снизу */
+}
+
+.team-role {
+    font-size: 11px; /* Маленький размер шрифта */
+    color: var(--accent); /* Акцентный цвет */
+    margin-bottom: 8px; /* Отступ снизу */
+}
+
+.team-desc {
+    font-size: 11px; /* Маленький размер шрифта */
+    color: var(--text-muted); /* Приглушённый цвет */
+    line-height: 1.3; /* Межстрочный интервал */
+}
+
+.map-block {
+    background-color: var(--card-bg); /* Фон как у карточек */
+    border-radius: 24px; /* Скругление углов */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+    overflow: hidden; /* Скрываем выходящее за пределы содержимое */
+    margin: 32px 0; /* Отступы сверху и снизу */
+}
+
+.map-placeholder {
+    background: var(--map-bg); /* Фон на случай, если iframe ещё не загрузился */
+    height: 220px; /* Высота блока карты */
+    overflow: hidden; /* Скрываем края карты за скруглённой карточкой */
+}
+
+.map-placeholder span {
+    font-size: 48px; /* Размер иконки/эмодзи */
+}
+
+.map-frame {
+    width: 100%; /* Карта занимает всю ширину родительского блока */
+    height: 100%; /* Карта занимает всю высоту родительского блока */
+    border: 0; /* Убираем стандартную рамку iframe */
+    display: block; /* Убираем нижний зазор, который бывает у inline-элементов */
+}
+
+.map-info {
+    padding: 20px; /* Внутренние отступы */
+    text-align: center; /* Текст по центру */
+}
+
+.map-info p {
+    font-size: 13px; /* Размер шрифта */
+    color: var(--text-muted); /* Приглушённый цвет */
+    margin-bottom: 12px; /* Отступ снизу */
+}
+
+.map-link {
+    color: var(--accent); /* Акцентный цвет */
+    font-size: 13px; /* Размер шрифта */
+    text-decoration: none; /* Убираем подчёркивание */
+}
+
+/* ========== 8. КАРТОЧКИ ТОВАРОВ (ЛАБОРАТОРИЯ) ========== */
+
+.lab-products-horizontal {
+    display: flex; /* Flexbox для вертикального расположения */
+    flex-direction: column; /* Колонка */
+    gap: 20px; /* Расстояние между карточками */
+    margin-bottom: 40px; /* Отступ снизу */
+}
+
+.lab-product-card-horizontal {
+    display: flex; /* Flexbox для горизонтального расположения внутри */
+    flex-direction: row; /* Строка */
+    background-color: var(--card-bg); /* Фон как у карточек */
+    border-radius: 28px; /* Скругление углов */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+    overflow: hidden; /* Скрываем выходящее за пределы содержимое */
+    transition: var(--transition); /* Плавный переход */
+    align-items: stretch; /* Растягиваем дочерние элементы на всю высоту */
+}
+
+.lab-product-card-horizontal:hover {
+    transform: translateY(-4px); /* Подъём при наведении */
+    box-shadow: var(--shadow-md); /* Средняя тень */
+    border-color: var(--accent); /* Акцентная граница */
+}
+
+.lab-product-image-horizontal {
+    width: 140px; /* Фиксированная ширина блока с изображением */
+    flex-shrink: 0; /* Запрещаем сжатие */
+    background: var(--avatar-bg); /* Резервный фон, если фотография ещё загружается */
+    display: flex; /* Flexbox для центрирования */
+    align-items: center; /* Центрирование по вертикали */
+    justify-content: center; /* Центрирование по горизонтали */
+    position: relative; /* Относительное позиционирование */
+    overflow: hidden; /* Обрезаем фотографию по форме блока */
+}
+
+.lab-product-photo-horizontal {
+    width: 100%; /* Фото занимает всю ширину блока */
+    height: 100%; /* Фото занимает всю высоту блока */
+    display: block; /* Убираем нижний зазор изображения */
+    object-fit: cover; /* Заполняем блок без искажения пропорций */
+    object-position: center; /* Центрируем флакон в кадре */
+}
+
+.lab-product-info-horizontal {
+    flex: 1; /* Занимаем оставшееся пространство */
+    min-width: 0; /* Разрешаем правой колонке сжиматься внутри узкой карточки */
+    padding: 18px 14px 18px 18px; /* Более компактные отступы, чтобы кнопки помещались */
+    display: flex; /* Flexbox для вертикального расположения */
+    flex-direction: column; /* Колонка */
+}
+
+.lab-product-title-horizontal {
+    font-family: 'Cormorant Garamond', serif; /* Шрифт с засечками */
+    font-size: 18px; /* Размер шрифта */
+    font-weight: 700; /* Жирное начертание */
+    color: var(--text-dark); /* Цвет текста из переменной */
+    margin-bottom: 6px; /* Отступ снизу */
+}
+
+.lab-product-price-horizontal {
+    font-size: 18px; /* Размер шрифта */
+    font-weight: 700; /* Жирное начертание */
+    color: var(--accent); /* Акцентный цвет */
+    margin-bottom: 8px; /* Отступ снизу */
+}
+
+.lab-product-desc-horizontal {
+    font-size: 13px; /* Размер шрифта */
+    line-height: 1.5; /* Межстрочный интервал */
+    color: var(--text-muted); /* Приглушённый цвет */
+    margin-bottom: 16px; /* Отступ снизу */
+    flex: 1; /* Занимаем оставшееся пространство */
+    overflow-wrap: anywhere; /* Длинные фразы не выталкивают карточку за пределы */
+}
+
+.lab-product-buttons-horizontal {
+    display: grid; /* Grid точнее распределяет узкое место между кнопками */
+    grid-template-columns: minmax(68px, 0.9fr) minmax(86px, 1.1fr); /* "Подробнее" получает чуть больше ширины */
+    gap: 8px; /* Компактное расстояние между кнопками */
+    margin-top: auto; /* Прижимаем к нижнему краю */
+}
+
+.lab-product-btn-horizontal {
+    min-width: 0; /* Кнопка не расширяет карточку сверх доступной ширины */
+    padding: 10px 8px; /* Компактные отступы, чтобы текст помещался */
+    border-radius: 40px; /* Сильное скругление */
+    font-size: 12px; /* Размер шрифта */
+    font-weight: 500; /* Средняя жирность */
+    cursor: pointer; /* Курсор-указатель */
+    transition: var(--transition); /* Плавный переход */
+    text-align: center; /* Текст по центру */
+    border: none; /* Убираем границу */
+    white-space: nowrap; /* Не переносим короткие подписи кнопок */
+}
+
+.lab-btn-buy-horizontal {
+    background-color: var(--accent); /* Акцентный фон */
+    color: #2c2c2c; /* Тёмный текст */
+}
+
+.lab-btn-buy-horizontal:hover {
+    background-color: var(--accent-dark); /* Затемнение при наведении */
+    transform: scale(0.96); /* Уменьшение */
+}
+
+.lab-btn-details-horizontal {
+    background-color: transparent; /* Прозрачный фон */
+    border: 1px solid var(--accent); /* Акцентная граница */
+    color: var(--accent); /* Акцентный цвет текста */
+}
+
+.lab-btn-details-horizontal:hover {
+    background-color: rgba(196, 164, 132, 0.1); /* Полупрозрачный фон при наведении */
+    transform: scale(0.96); /* Уменьшение */
+}
+
+.product-card-footer {
+    margin-top: 20px; /* Отступ сверху */
+    padding-top: 16px; /* Внутренний отступ сверху */
+    border-top: 1px solid var(--border-light); /* Верхняя граница */
+    display: grid; /* Grid делает характеристики устойчивыми на узкой карточке */
+    grid-template-columns: 1fr; /* Каждый пункт занимает отдельную строку */
+    align-items: start; /* Выравниваем пункты по левому краю */
+    gap: 10px; /* Расстояние между характеристиками */
+    font-size: 12px; /* Размер шрифта */
+    color: var(--text-muted); /* Приглушённый цвет */
+}
+
+.product-card-footer span {
+    display: inline-flex; /* Встроенный flexbox */
+    align-items: center; /* Центрирование по вертикали */
+    gap: 6px; /* Расстояние между иконкой и текстом */
+    min-width: 0; /* Текст характеристики не расширяет карточку */
+    overflow-wrap: anywhere; /* Длинная характеристика переносится внутри карточки */
+}
+
+/* ========== 9. КОРЗИНА ========== */
+
+.cart-section {
+    margin: 20px 0 32px; /* Отступы: сверху 20px, снизу 32px */
+}
+
+.cart-items {
+    display: flex; /* Flexbox для вертикального расположения */
+    flex-direction: column; /* Колонка */
+    gap: 20px; /* Расстояние между товарами */
+    margin-bottom: 24px; /* Отступ снизу */
+}
+
+.cart-item {
+    background-color: var(--card-bg); /* Фон как у карточек */
+    border-radius: 24px; /* Скругление углов */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+    padding: 16px; /* Внутренние отступы */
+    transition: var(--transition); /* Плавный переход */
+}
+
+.item-main {
+    display: flex; /* Flexbox для горизонтального расположения */
+    gap: 16px; /* Расстояние между изображением и информацией */
+    margin-bottom: 16px; /* Отступ снизу */
+}
+
+.item-image {
+    width: 80px; /* Ширина блока с изображением */
+    height: 80px; /* Высота блока с изображением */
+    background: linear-gradient(145deg, rgba(255,255,255,0.65), rgba(222,205,184,0.7)); /* Мягкая подложка под фото товара */
+    border-radius: 16px; /* Скругление углов */
+    display: flex; /* Flexbox для центрирования */
+    align-items: center; /* Центрирование по вертикали */
+    justify-content: center; /* Центрирование по горизонтали */
+    flex-shrink: 0; /* Запрещаем сжатие */
+    overflow: hidden; /* Обрезаем фотографию по скруглению */
+    padding: 6px; /* Даём миниатюре место, чтобы фото не резалось */
+}
+
+.cart-product-photo {
+    width: 100%; /* Фото занимает всю ширину миниатюры */
+    height: 100%; /* Фото занимает всю высоту миниатюры */
+    display: block; /* Убираем нижний зазор изображения */
+    object-fit: contain; /* Вписываем фото целиком без обрезания */
+    object-position: center; /* Центрируем флакон */
+    border-radius: 12px; /* Мягкое скругление изображения */
+}
+
+.item-details {
+    flex: 1; /* Занимаем оставшееся пространство */
+}
+
+.item-title {
+    font-weight: 700; /* Жирное начертание */
+    font-size: 16px; /* Размер шрифта */
+    color: var(--text-dark); /* Цвет текста из переменной */
+    margin-bottom: 8px; /* Отступ снизу */
+}
+
+.item-delivery {
+    font-size: 12px; /* Размер шрифта */
+    color: var(--accent); /* Акцентный цвет */
+    margin-bottom: 8px; /* Отступ снизу */
+    display: flex; /* Flexbox для выравнивания */
+    align-items: center; /* Центрирование по вертикали */
+    gap: 6px; /* Расстояние между иконкой и текстом */
+}
+
+.item-price {
+    font-weight: 700; /* Жирное начертание */
+    font-size: 18px; /* Размер шрифта */
+    color: var(--text-dark); /* Цвет текста из переменной */
+}
+
+.item-actions {
+    display: flex; /* Flexbox для кнопок */
+    gap: 12px; /* Расстояние между кнопками */
+    padding-top: 12px; /* Внутренний отступ сверху */
+    border-top: 1px solid var(--border-light); /* Верхняя граница */
+}
+
+.cart-btn {
+    flex: 1; /* Кнопки равной ширины */
+    padding: 10px 16px; /* Внутренние отступы */
+    border-radius: 40px; /* Сильное скругление */
+    font-size: 14px; /* Размер шрифта */
+    font-weight: 500; /* Средняя жирность */
+    cursor: pointer; /* Курсор-указатель */
+    transition: var(--transition); /* Плавный переход */
+    font-family: 'Inter', sans-serif; /* Шрифт без засечек */
+    border: none; /* Убираем границу */
+}
+
+.btn-oneclick {
+    background-color: var(--accent); /* Акцентный фон */
+    color: #2c2c2c; /* Тёмный текст */
+}
+
+.btn-oneclick:hover {
+    background-color: var(--accent-dark); /* Затемнение при наведении */
+    transform: scale(0.98); /* Уменьшение */
+}
+
+.btn-remove {
+    background-color: transparent; /* Прозрачный фон */
+    border: 1px solid var(--danger); /* Красная граница */
+    color: var(--danger); /* Красный текст */
+}
+
+.btn-remove:hover {
+    background-color: var(--danger); /* Красный фон при наведении */
+    color: white; /* Белый текст */
+    transform: scale(0.98); /* Уменьшение */
+}
+
+.cart-total {
+    background-color: var(--card-bg); /* Фон как у карточек */
+    border-radius: 24px; /* Скругление углов */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+    padding: 20px; /* Внутренние отступы */
+    margin-bottom: 24px; /* Отступ снизу */
+    text-align: center; /* Текст по центру */
+}
+
+.total-label {
+    font-size: 14px; /* Размер шрифта */
+    color: var(--text-muted); /* Приглушённый цвет */
+    margin-bottom: 8px; /* Отступ снизу */
+    letter-spacing: 0.5px; /* Межбуквенный интервал */
+}
+
+.total-amount {
+    font-size: 28px; /* Размер шрифта */
+    font-weight: 700; /* Жирное начертание */
+    color: var(--accent); /* Акцентный цвет */
+    font-family: 'Cormorant Garamond', serif; /* Шрифт с засечками */
+}
+
+.delivery-payment {
+    background-color: var(--card-bg); /* Фон как у карточек */
+    border-radius: 24px; /* Скругление углов */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+    overflow: hidden; /* Скрываем выходящее за пределы содержимое */
+    margin-bottom: 20px; /* Отступ снизу */
+}
+
+@media (min-width: 500px) {
+    .delivery-payment {
+        display: flex; /* При ширине от 500px делаем блоки в строку */
+    }
+    .delivery-left {
+        flex: 1; /* Левая часть занимает 1 часть пространства */
+    }
+    .delivery-right {
+        flex: 1.5; /* Правая часть занимает 1.5 части пространства */
+    }
+}
+
+.delivery-left {
+    background: var(--map-bg); /* Резервный фон, если карта ещё загружается */
+    padding: 0; /* Карта занимает весь левый блок */
+    min-height: 180px; /* Минимальная высота */
+    overflow: hidden; /* Обрезаем края iframe по форме блока */
+}
+
+.delivery-map-frame {
+    width: 100%; /* Карта занимает всю ширину блока доставки */
+    height: 100%; /* Карта занимает всю высоту блока */
+    min-height: 180px; /* Минимальная высота на узких экранах */
+    border: 0; /* Убираем стандартную рамку iframe */
+    display: block; /* Убираем нижний зазор iframe */
+}
+
+.map-image span {
+    font-size: 48px; /* Размер иконки/эмодзи */
+    display: block; /* Блочный элемент */
+    margin-bottom: 12px; /* Отступ снизу */
+    color: var(--text-dark); /* Цвет локальной SVG-иконки */
+}
+
+.map-image p {
+    font-size: 13px; /* Размер шрифта */
+    color: var(--text-dark); /* Цвет текста из переменной */
+    opacity: 0.8; /* Прозрачность */
+}
+
+.delivery-right {
+    padding: 20px; /* Внутренние отступы */
+}
+
+.delivery-info {
+    margin-bottom: 20px; /* Отступ снизу */
+}
+
+.delivery-title {
+    font-family: 'Cormorant Garamond', serif; /* Шрифт с засечками */
+    font-size: 18px; /* Размер шрифта */
+    font-weight: 600; /* Полужирное начертание */
+    margin-bottom: 16px; /* Отступ снизу */
+    color: var(--text-dark); /* Цвет текста из переменной */
+    border-left: 3px solid var(--accent); /* Левая акцентная граница */
+    padding-left: 12px; /* Отступ слева */
+}
+
+.delivery-address,
+.delivery-method,
+.delivery-time,
+.payment-method {
+    font-size: 13px; /* Размер шрифта */
+    color: var(--text-muted); /* Приглушённый цвет */
+    margin-bottom: 12px; /* Отступ снизу */
+    display: flex; /* Flexbox для выравнивания */
+    align-items: center; /* Центрирование по вертикали */
+    gap: 10px; /* Расстояние между иконкой и текстом */
+    line-height: 1.4; /* Межстрочный интервал */
+}
+
+.delivery-address span,
+.delivery-method span,
+.delivery-time span,
+.payment-method span {
+    font-size: 16px; /* Размер иконки */
+    min-width: 24px; /* Минимальная ширина для иконки */
+}
+
+.confirm-btn {
+    width: 100%; /* На всю ширину */
+    background-color: var(--accent); /* Акцентный фон */
+    border: none; /* Убираем границу */
+    padding: 14px 20px; /* Внутренние отступы */
+    border-radius: 60px; /* Сильное скругление */
+    font-size: 16px; /* Размер шрифта */
+    font-weight: 600; /* Полужирное начертание */
+    color: #2c2c2c; /* Тёмный текст */
+    cursor: pointer; /* Курсор-указатель */
+    transition: var(--transition); /* Плавный переход */
+    font-family: 'Inter', sans-serif; /* Шрифт без засечек */
+}
+
+.confirm-btn:hover {
+    background-color: var(--accent-dark); /* Затемнение при наведении */
+    transform: scale(0.98); /* Уменьшение */
+}
+
+.cart-empty {
+    text-align: center; /* Текст по центру */
+    padding: 48px 20px; /* Внутренние отступы */
+    background-color: var(--card-bg); /* Фон как у карточек */
+    border-radius: 24px; /* Скругление углов */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+}
+
+.cart-empty p {
+    font-size: 16px; /* Размер шрифта */
+    color: var(--text-muted); /* Приглушённый цвет */
+    margin-bottom: 20px; /* Отступ снизу */
+}
+
+.cart-empty .continue-shopping {
+    background-color: var(--accent); /* Акцентный фон */
+    color: #2c2c2c; /* Тёмный текст */
+    padding: 12px 24px; /* Внутренние отступы */
+    border-radius: 60px; /* Сильное скругление */
+    text-decoration: none; /* Убираем подчёркивание */
+    font-weight: 500; /* Средняя жирность */
+    display: inline-block; /* Строчно-блочный элемент */
+    transition: var(--transition); /* Плавный переход */
+}
+
+.cart-empty .continue-shopping:hover {
+    background-color: var(--accent-dark); /* Затемнение при наведении */
+    transform: scale(0.98); /* Уменьшение */
+}
+
+/* ========== 10. ФОРМЫ АВТОРИЗАЦИИ ========== */
+
+.auth-section {
+    margin: 20px 0 32px; /* Отступы: сверху 20px, снизу 32px */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+    border-radius: 28px; /* Скругление углов */
+    padding: 24px 20px; /* Внутренние отступы */
+    background-color: var(--card-bg); /* Фон как у карточек */
+    transition: var(--transition); /* Плавный переход */
+}
+
+.auth-title {
+    font-family: 'Cormorant Garamond', serif; /* Шрифт с засечками */
+    font-size: 28px; /* Размер шрифта */
+    font-weight: 700; /* Жирное начертание */
+    text-align: center; /* Текст по центру */
+    margin-bottom: 28px; /* Отступ снизу */
+    color: var(--text-dark); /* Цвет текста из переменной */
+}
+
+.auth-form {
+    display: flex; /* Flexbox для вертикального расположения */
+    flex-direction: column; /* Колонка */
+    gap: 20px; /* Расстояние между группами полей */
+}
+
+.form-group {
+    display: flex; /* Flexbox для вертикального расположения */
+    flex-direction: column; /* Колонка */
+    gap: 8px; /* Расстояние между меткой и полем */
+}
+
+.form-label {
+    font-size: 14px; /* Размер шрифта */
+    font-weight: 500; /* Средняя жирность */
+    color: var(--text-dark); /* Цвет текста из переменной */
+}
+
+.form-input {
+    padding: 14px 16px; /* Внутренние отступы */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+    border-radius: 16px; /* Скругление углов */
+    background-color: var(--light-bg); /* Фон из переменной */
+    color: var(--text-dark); /* Цвет текста из переменной */
+    font-size: 15px; /* Размер шрифта */
+    font-family: 'Inter', sans-serif; /* Шрифт без засечек */
+    transition: var(--transition); /* Плавный переход */
+}
+
+.form-input:focus {
+    outline: none; /* Убираем стандартный outline */
+    border-color: var(--accent); /* Акцентная граница при фокусе */
+    box-shadow: 0 0 0 2px rgba(196, 164, 132, 0.2); /* Акцентная тень при фокусе */
+}
+
+.checkbox-group {
+    flex-direction: row; /* Строка для чекбокса */
+    align-items: center; /* Центрирование по вертикали */
+}
+
+.checkbox-label {
+    display: flex; /* Flexbox для выравнивания */
+    align-items: center; /* Центрирование по вертикали */
+    gap: 10px; /* Расстояние между чекбоксом и текстом */
+    cursor: pointer; /* Курсор-указатель */
+    font-size: 14px; /* Размер шрифта */
+    color: var(--text-muted); /* Приглушённый цвет */
+}
+
+.checkbox-input {
+    display: none; /* Скрываем стандартный чекбокс */
+}
+
+.checkbox-custom {
+    width: 20px; /* Ширина кастомного чекбокса */
+    height: 20px; /* Высота кастомного чекбокса */
+    border: 2px solid var(--border-light); /* Граница цвета рамок */
+    border-radius: 6px; /* Скругление углов */
+    display: inline-block; /* Строчно-блочный элемент */
+    position: relative; /* Относительное позиционирование для псевдоэлемента */
+    transition: var(--transition); /* Плавный переход */
+    background-color: var(--light-bg); /* Фон из переменной */
+}
+
+.checkbox-input:checked + .checkbox-custom {
+    background-color: var(--accent); /* Акцентный фон при выборе */
+    border-color: var(--accent); /* Акцентная граница при выборе */
+}
+
+.checkbox-input:checked + .checkbox-custom::after {
+    content: '✓'; /* Галочка */
+    position: absolute; /* Абсолютное позиционирование */
+    top: 50%; /* Смещаем на 50% */
+    left: 50%; /* Смещаем на 50% */
+    transform: translate(-50%, -50%); /* Центрируем */
+    color: #2c2c2c; /* Тёмный цвет галочки */
+    font-size: 12px; /* Размер галочки */
+    font-weight: bold; /* Жирная галочка */
+}
+
+.auth-submit-btn {
+    background-color: var(--accent); /* Акцентный фон */
+    border: none; /* Убираем границу */
+    padding: 14px 20px; /* Внутренние отступы */
+    border-radius: 60px; /* Сильное скругление */
+    font-size: 16px; /* Размер шрифта */
+    font-weight: 600; /* Полужирное начертание */
+    color: #2c2c2c; /* Тёмный текст */
+    text-align: center; /* Текст по центру */
+    cursor: pointer; /* Курсор-указатель */
+    transition: var(--transition); /* Плавный переход */
+    font-family: inherit; /* Наследуем шрифт */
+    margin-top: 8px; /* Отступ сверху */
+}
+
+.auth-submit-btn:hover {
+    background-color: var(--accent-dark); /* Затемнение при наведении */
+    transform: scale(0.98); /* Уменьшение */
+}
+
+.test-credentials {
+    margin-top: 28px; /* Отступ сверху */
+    padding-top: 20px; /* Внутренний отступ сверху */
+    border-top: 1px solid var(--border-light); /* Верхняя граница */
+}
+
+.credentials-title {
+    font-size: 14px; /* Размер шрифта */
+    font-weight: 600; /* Полужирное начертание */
+    color: var(--text-dark); /* Цвет текста из переменной */
+    margin-bottom: 12px; /* Отступ снизу */
+}
+
+.credentials-title .ui-icon,
+.cred-role .ui-icon,
+.credentials-hint .ui-icon,
+.admin-name .ui-icon,
+.card-title .ui-icon,
+.action-btn .ui-icon {
+    color: var(--accent); /* Единый акцентный цвет служебных SVG-иконок */
+}
+
+.credentials-hint.title-with-icon {
+    justify-content: center; /* Центрируем подсказку вместе с иконкой */
+}
+
+.credentials-list {
+    display: flex; /* Flexbox для вертикального расположения */
+    flex-direction: column; /* Колонка */
+    gap: 12px; /* Расстояние между элементами */
+    margin-bottom: 12px; /* Отступ снизу */
+}
+
+.credential-item {
+    background-color: var(--light-bg); /* Фон из переменной */
+    border-radius: 16px; /* Скругление углов */
+    padding: 12px 16px; /* Внутренние отступы */
+    display: flex; /* Flexbox для расположения */
+    flex-wrap: wrap; /* Перенос при нехватке места */
+    align-items: baseline; /* Выравнивание по базовой линии */
+    gap: 8px; /* Расстояние между элементами */
+    cursor: pointer; /* Курсор-указатель */
+    transition: var(--transition); /* Плавный переход */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+}
+
+.credential-item:hover {
+    border-color: var(--accent); /* Акцентная граница при наведении */
+    background-color: rgba(196, 164, 132, 0.1); /* Полупрозрачный фон */
+    transform: translateX(4px); /* Сдвиг вправо */
+}
+
+.cred-role {
+    font-weight: 600; /* Полужирное начертание */
+    color: var(--accent); /* Акцентный цвет */
+    font-size: 13px; /* Размер шрифта */
+}
+
+.cred-email {
+    font-family: monospace; /* Моноширинный шрифт */
+    font-size: 13px; /* Размер шрифта */
+    color: var(--text-dark); /* Цвет текста из переменной */
+    background-color: rgba(196, 164, 132, 0.15); /* Полупрозрачный фон */
+    padding: 2px 8px; /* Внутренние отступы */
+    border-radius: 20px; /* Скругление углов */
+}
+
+.cred-pass {
+    font-family: monospace; /* Моноширинный шрифт */
+    font-size: 12px; /* Размер шрифта */
+    color: var(--text-muted); /* Приглушённый цвет */
+}
+
+.credentials-hint {
+    font-size: 12px; /* Размер шрифта */
+    color: var(--text-muted); /* Приглушённый цвет */
+    text-align: center; /* Текст по центру */
+    margin-top: 12px; /* Отступ сверху */
+    font-style: italic; /* Курсив */
+}
+
+/* ========== 11. АДМИН-ПАНЕЛЬ ========== */
+
+.admin-header-info {
+    display: flex; /* Flexbox для расположения */
+    justify-content: space-between; /* Распределение пространства между элементами */
+    align-items: center; /* Центрирование по вертикали */
+    margin-bottom: 20px; /* Отступ снизу */
+    padding: 16px; /* Внутренние отступы */
+    background-color: var(--card-bg); /* Фон как у карточек */
+    border-radius: 24px; /* Скругление углов */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+}
+
+.admin-name {
+    font-size: 16px; /* Размер шрифта */
+    font-weight: 600; /* Полужирное начертание */
+    color: var(--text-dark); /* Цвет текста из переменной */
+}
+
+.admin-name span {
+    color: var(--accent); /* Акцентный цвет для имени */
+    font-weight: 700; /* Жирное начертание */
+}
+
+.admin-notifications {
+    display: flex; /* Flexbox для уведомлений */
+    gap: 12px; /* Расстояние между иконками уведомлений */
+}
+
+.notification-icon {
+    position: relative; /* Относительное позиционирование для бейджа */
+    cursor: pointer; /* Курсор-указатель */
+    color: var(--accent); /* Цвет локальной SVG-иконки уведомления */
+    font-size: 20px; /* Размер SVG-иконки уведомления */
+    line-height: 1; /* Убираем лишнюю высоту строки */
+}
+
+.notification-badge {
+    position: absolute; /* Абсолютное позиционирование относительно .notification-icon */
+    top: -8px; /* Сдвиг вверх */
+    right: -12px; /* Сдвиг вправо */
+    background-color: var(--danger); /* Красный фон */
+    color: white; /* Белый текст */
+    font-size: 10px; /* Размер шрифта */
+    font-weight: bold; /* Жирное начертание */
+    padding: 2px 6px; /* Внутренние отступы */
+    border-radius: 10px; /* Скругление углов */
+    min-width: 18px; /* Минимальная ширина */
+    text-align: center; /* Текст по центру */
+}
+
+.admin-grid {
+    display: flex; /* Flexbox для вертикального расположения карточек */
+    flex-direction: column; /* Колонка */
+    gap: 20px; /* Расстояние между карточками */
+    margin-bottom: 20px; /* Отступ снизу */
+}
+
+.admin-card {
+    background-color: var(--card-bg); /* Фон как у карточек */
+    border-radius: 20px; /* Скругление углов */
+    padding: 20px; /* Внутренние отступы */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+    transition: var(--transition); /* Плавный переход */
+}
+
+.card-title {
+    font-family: 'Cormorant Garamond', serif; /* Шрифт с засечками */
+    font-size: 20px; /* Размер шрифта */
+    font-weight: 600; /* Полужирное начертание */
+    margin-bottom: 16px; /* Отступ снизу */
+    color: var(--text-dark); /* Цвет текста из переменной */
+    border-left: 3px solid var(--accent); /* Левая акцентная граница */
+    padding-left: 12px; /* Отступ слева */
+}
+
+.quick-actions-grid {
+    display: grid; /* CSS Grid */
+    grid-template-columns: repeat(2, 1fr); /* 2 колонки равной ширины */
+    gap: 12px; /* Расстояние между кнопками */
+}
+
+.action-btn {
+    background-color: var(--light-bg); /* Фон из переменной */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+    padding: 12px; /* Внутренние отступы */
+    border-radius: 16px; /* Скругление углов */
+    font-size: 14px; /* Размер шрифта */
+    font-weight: 500; /* Средняя жирность */
+    color: var(--text-dark); /* Цвет текста из переменной */
+    cursor: pointer; /* Курсор-указатель */
+    transition: var(--transition); /* Плавный переход */
+    font-family: 'Inter', sans-serif; /* Шрифт без засечек */
+}
+
+.action-btn:hover {
+    background-color: var(--accent); /* Акцентный фон при наведении */
+    color: #2c2c2c; /* Тёмный текст */
+    transform: translateY(-2px); /* Лёгкий подъём */
+}
+
+.items-list {
+    display: flex; /* Flexbox для вертикального расположения */
+    flex-direction: column; /* Колонка */
+    gap: 12px; /* Расстояние между элементами */
+}
+
+.list-item {
+    display: flex; /* Flexbox для расположения */
+    justify-content: space-between; /* Распределение пространства */
+    align-items: center; /* Центрирование по вертикали */
+    padding: 12px; /* Внутренние отступы */
+    background-color: var(--light-bg); /* Фон из переменной */
+    border-radius: 12px; /* Скругление углов */
+    font-size: 13px; /* Размер шрифта */
+}
+
+.item-info {
+    flex: 1; /* Занимаем оставшееся пространство */
+}
+
+.item-title {
+    font-weight: 600; /* Полужирное начертание */
+    margin-bottom: 4px; /* Отступ снизу */
+}
+
+.item-desc {
+    font-size: 11px; /* Размер шрифта */
+    color: var(--text-muted); /* Приглушённый цвет */
+}
+
+.item-time {
+    font-size: 10px; /* Размер шрифта */
+    color: var(--text-muted); /* Приглушённый цвет */
+    margin-top: 4px; /* Отступ сверху */
+}
+
+.item-stock {
+    font-weight: 700; /* Жирное начертание */
+    color: var(--warning); /* Жёлтый цвет */
+}
+
+.low-stock {
+    color: var(--danger); /* Красный цвет для малого остатка */
+}
+
+.item-action {
+    margin-left: 12px; /* Отступ слева */
+}
+
+.small-btn {
+    background-color: var(--accent); /* Акцентный фон */
+    border: none; /* Убираем границу */
+    padding: 6px 12px; /* Внутренние отступы */
+    border-radius: 20px; /* Скругление углов */
+    font-size: 11px; /* Размер шрифта */
+    font-weight: 500; /* Средняя жирность */
+    cursor: pointer; /* Курсор-указатель */
+    transition: var(--transition); /* Плавный переход */
+    font-family: 'Inter', sans-serif; /* Шрифт без засечек */
+}
+
+.small-btn:hover {
+    background-color: var(--accent-dark); /* Затемнение при наведении */
+    transform: scale(0.95); /* Уменьшение */
+}
+
+.rating {
+    display: inline-flex; /* Встроенный flexbox */
+    gap: 2px; /* Расстояние между звёздами */
+    margin-bottom: 6px; /* Отступ снизу */
+}
+
+.star {
+    color: var(--warning); /* Жёлтый цвет для звёзд */
+    font-size: 12px; /* Размер звёзд */
+}
+
+.star.empty {
+    color: var(--text-muted); /* Приглушённый цвет для пустых звёзд */
+    opacity: 0.3; /* Прозрачность */
+}
+
+.task-controls {
+    display: flex; /* Flexbox для кнопок управления */
+    gap: 8px; /* Расстояние между кнопками */
+}
+
+.task-btn {
+    background: transparent; /* Прозрачный фон */
+    border: 1px solid var(--accent); /* Акцентная граница */
+    padding: 4px 8px; /* Внутренние отступы */
+    border-radius: 12px; /* Скругление углов */
+    cursor: pointer; /* Курсор-указатель */
+    font-size: 12px; /* Размер шрифта */
+    transition: var(--transition); /* Плавный переход */
+}
+
+.task-btn:hover {
+    background-color: var(--accent); /* Акцентный фон при наведении */
+    color: #2c2c2c; /* Тёмный текст */
+}
+
+.logout-section {
+    margin: 32px 0 20px; /* Отступы: сверху 32px, снизу 20px */
+}
+
+.logout-btn {
+    width: 100%; /* На всю ширину */
+    background-color: transparent; /* Прозрачный фон */
+    border: 1px solid #e74c3c; /* Красная граница */
+    color: #e74c3c; /* Красный текст */
+    padding: 14px 20px; /* Внутренние отступы */
+    border-radius: 60px; /* Сильное скругление */
+    font-size: 16px; /* Размер шрифта */
+    font-weight: 600; /* Полужирное начертание */
+    cursor: pointer; /* Курсор-указатель */
+    transition: var(--transition); /* Плавный переход */
+    font-family: 'Inter', sans-serif; /* Шрифт без засечек */
+}
+
+.logout-btn:hover {
+    background-color: #e74c3c; /* Красный фон при наведении */
+    color: white; /* Белый текст */
+    transform: scale(0.98); /* Уменьшение */
+}
+
+/* ========== 12. ЛИЧНЫЙ КАБИНЕТ ПОЛЬЗОВАТЕЛЯ ========== */
+
+.profile-header {
+    display: flex; /* Flexbox для расположения */
+    align-items: center; /* Центрирование по вертикали */
+    gap: 20px; /* Расстояние между аватаркой и информацией */
+    margin: 20px 0 28px; /* Отступы: сверху 20px, снизу 28px */
+    padding: 20px; /* Внутренние отступы */
+    background-color: var(--card-bg); /* Фон как у карточек */
+    border-radius: 28px; /* Скругление углов */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+    transition: var(--transition); /* Плавный переход */
+}
+
+.profile-avatar {
+    width: 80px; /* Ширина аватарки */
+    height: 80px; /* Высота аватарки */
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%); /* Градиентный фон */
+    border-radius: 50%; /* Круглая форма */
+    display: flex; /* Flexbox для центрирования */
+    align-items: center; /* Центрирование по вертикали */
+    justify-content: center; /* Центрирование по горизонтали */
+    border: 3px solid var(--accent); /* Акцентная граница */
+}
+
+.profile-avatar span {
+    font-size: 40px; /* Размер SVG-иконки пользователя */
+    color: #fff; /* Белая иконка на акцентном фоне */
+}
+
+.profile-info {
+    flex: 1; /* Занимаем оставшееся пространство */
+}
+
+.profile-name {
+    font-family: 'Cormorant Garamond', serif; /* Шрифт с засечками */
+    font-size: 22px; /* Размер шрифта */
+    font-weight: 700; /* Жирное начертание */
+    color: var(--text-dark); /* Цвет текста из переменной */
+    margin-bottom: 4px; /* Отступ снизу */
+}
+
+.profile-email {
+    font-size: 13px; /* Размер шрифта */
+    color: var(--accent); /* Акцентный цвет */
+    margin-bottom: 4px; /* Отступ снизу */
+}
+
+.profile-id {
+    font-size: 11px; /* Размер шрифта */
+    color: var(--text-muted); /* Приглушённый цвет */
+}
+
+.orders-path-section {
+    margin-bottom: 32px; /* Отступ снизу */
+    padding: 20px; /* Внутренние отступы */
+    background-color: var(--card-bg); /* Фон как у карточек */
+    border-radius: 28px; /* Скругление углов */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+    transition: var(--transition); /* Плавный переход */
+}
+
+.orders-path-horizontal {
+    display: flex; /* Flexbox для горизонтального расположения шагов */
+    align-items: center; /* Центрирование по вертикали */
+    justify-content: space-between; /* Распределение пространства */
+    margin-bottom: 16px; /* Отступ снизу */
+    padding: 0 8px; /* Горизонтальные отступы */
+}
+
+.order-step {
+    display: flex; /* Flexbox для вертикального расположения */
+    flex-direction: column; /* Колонка */
+    align-items: center; /* Центрирование по горизонтали */
+    gap: 8px; /* Расстояние между кругом и текстом */
+    flex: 1; /* Шаги равной ширины */
+    position: relative; /* Относительное позиционирование */
+}
+
+.step-circle {
+    width: 32px; /* Ширина круга */
+    height: 32px; /* Высота круга */
+    border-radius: 50%; /* Круглая форма */
+    background-color: var(--text-muted); /* Цвет как у приглушённого текста */
+    opacity: 0.4; /* Прозрачность */
+    display: flex; /* Flexbox для центрирования */
+    align-items: center; /* Центрирование по вертикали */
+    justify-content: center; /* Центрирование по горизонтали */
+    transition: var(--transition); /* Плавный переход */
+    position: relative; /* Относительное позиционирование */
+    z-index: 2; /* Выше соединительной линии */
+}
+
+.order-step.completed .step-circle {
+    background-color: var(--accent); /* Акцентный фон для завершённых шагов */
+    opacity: 1; /* Убираем прозрачность */
+}
+
+.order-step.active .step-circle {
+    background-color: var(--accent); /* Акцентный фон для активного шага */
+    opacity: 1; /* Убираем прозрачность */
+    box-shadow: 0 0 0 3px rgba(196, 164, 132, 0.3); /* Акцентная тень */
+}
+
+.step-circle span {
+    font-size: 14px; /* Размер цифры/иконки */
+    color: var(--card-bg); /* Цвет как у фона карточек */
+}
+
+.step-label {
+    font-size: 10px; /* Маленький размер шрифта */
+    color: var(--text-muted); /* Приглушённый цвет */
+    text-align: center; /* Текст по центру */
+    font-weight: 500; /* Средняя жирность */
+}
+
+.order-step.completed .step-label,
+.order-step.active .step-label {
+    color: var(--accent); /* Акцентный цвет для завершённых/активных шагов */
+    font-weight: 600; /* Полужирное начертание */
+}
+
+.step-connector {
+    flex: 1; /* Соединительная линия занимает доступное пространство */
+    height: 2px; /* Высота линии */
+    background-color: var(--border-light); /* Цвет рамок */
+    margin: 0 4px; /* Горизонтальные отступы */
+    position: relative; /* Относительное позиционирование */
+    top: -16px; /* Сдвиг вверх для выравнивания с кругами */
+}
+
+@media (max-width: 400px) {
+    .step-circle {
+        width: 28px; /* Меньший размер круга на узких экранах */
+        height: 28px; /* Меньшая высота круга */
+    }
+    .step-circle span {
+        font-size: 12px; /* Меньший размер текста */
+    }
+    .step-label {
+        font-size: 9px; /* Меньший размер текста */
+    }
+}
+
+.orders-count {
+    text-align: center; /* Текст по центру */
+    font-size: 13px; /* Размер шрифта */
+    color: var(--text-muted); /* Приглушённый цвет */
+    margin-top: 12px; /* Отступ сверху */
+    padding-top: 12px; /* Внутренний отступ сверху */
+    border-top: 1px solid var(--border-light); /* Верхняя граница */
+}
+
+.orders-count span {
+    color: var(--accent); /* Акцентный цвет для числа */
+    font-weight: 700; /* Жирное начертание */
+    font-size: 16px; /* Размер шрифта */
+}
+
+.favorites-section,
+.recommendations-section {
+    margin-bottom: 32px; /* Отступ снизу для обеих секций */
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif; /* Шрифт с засечками */
+    font-size: 24px; /* Размер шрифта */
+    font-weight: 600; /* Полужирное начертание */
+    margin-bottom: 16px; /* Отступ снизу */
+    color: var(--text-dark); /* Цвет текста из переменной */
+    border-left: 3px solid var(--accent); /* Левая акцентная граница */
+    padding-left: 12px; /* Отступ слева */
+}
+
+.card-title.title-with-icon {
+    align-items: center; /* Выравниваем SVG-иконку и текст карточки */
+}
+
+.delivery-title .ui-icon {
+    width: 18px; /* Размер иконки в заголовке доставки */
+    height: 18px; /* Высота иконки */
+    color: var(--accent); /* Акцентный цвет иконки */
+}
+
+.section-title .ui-icon {
+    width: 22px; /* Размер SVG-иконки в заголовке секции */
+    height: 22px; /* Высота SVG-иконки */
+    color: var(--accent); /* Акцентный цвет иконки */
+}
+
+.user-products-grid {
+    display: grid; /* CSS Grid */
+    grid-template-columns: repeat(2, 1fr); /* 2 колонки равной ширины */
+    gap: 16px; /* Расстояние между карточками */
+    margin-bottom: 20px; /* Отступ снизу */
+}
+
+.user-product-card {
+    background-color: var(--card-bg); /* Фон как у карточек */
+    border-radius: 20px; /* Скругление углов */
+    padding: 12px; /* Внутренние отступы */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+    transition: var(--transition); /* Плавный переход */
+    text-align: center; /* Текст по центру */
+}
+
+.user-product-card:hover {
+    transform: translateY(-2px); /* Лёгкий подъём при наведении */
+    box-shadow: var(--shadow-md); /* Средняя тень */
+    border-color: var(--accent); /* Акцентная граница */
+}
+
+.user-product-icon {
+    height: 88px; /* Высота блока фотографии товара */
+    margin-bottom: 8px; /* Отступ снизу */
+    border-radius: 16px; /* Скругление фотографии */
+    overflow: hidden; /* Обрезаем изображение по скруглению */
+    background: var(--avatar-bg); /* Резервный фон до загрузки фото */
+}
+
+.user-product-photo {
+    width: 100%; /* Фото занимает всю ширину блока */
+    height: 100%; /* Фото занимает всю высоту блока */
+    display: block; /* Убираем нижний зазор */
+    object-fit: cover; /* Заполняем блок без искажений */
+    object-position: center; /* Центрируем флакон */
+}
+
+.user-product-name {
+    font-weight: 600; /* Полужирное начертание */
+    font-size: 14px; /* Размер шрифта */
+    color: var(--text-dark); /* Цвет текста из переменной */
+    margin-bottom: 4px; /* Отступ снизу */
+}
+
+.user-product-price {
+    font-size: 13px; /* Размер шрифта */
+    font-weight: 700; /* Жирное начертание */
+    color: var(--accent); /* Акцентный цвет */
+    margin-bottom: 8px; /* Отступ снизу */
+}
+
+.user-product-btn {
+    width: 100%; /* На всю ширину карточки */
+    background-color: var(--accent); /* Акцентный фон */
+    border: none; /* Убираем границу */
+    padding: 8px 12px; /* Внутренние отступы */
+    border-radius: 40px; /* Сильное скругление */
+    font-size: 12px; /* Размер шрифта */
+    font-weight: 500; /* Средняя жирность */
+    color: #2c2c2c; /* Тёмный текст */
+    cursor: pointer; /* Курсор-указатель */
+    transition: var(--transition); /* Плавный переход */
+    display: inline-flex; /* Иконка и текст кнопки идут в одну линию */
+    align-items: center; /* Центрируем содержимое по вертикали */
+    justify-content: center; /* Центрируем содержимое по горизонтали */
+    gap: 6px; /* Расстояние между иконкой и текстом */
+}
+
+.user-product-btn:hover {
+    background-color: var(--accent-dark); /* Затемнение при наведении */
+    transform: scale(0.96); /* Уменьшение */
+}
+
+/* ========== 13. БЛОГ И КАТЕГОРИИ ========== */
+
+.blog-description {
+    margin: 20px 0 32px; /* Отступы: сверху 20px, снизу 32px */
+    padding: 0 4px; /* Горизонтальные отступы */
+}
+
+.blog-main-title {
+    font-family: 'Cormorant Garamond', serif; /* Шрифт с засечками */
+    font-size: 32px; /* Размер шрифта */
+    font-weight: 700; /* Жирное начертание */
+    text-align: center; /* Текст по центру */
+    margin-bottom: 20px; /* Отступ снизу */
+    color: var(--text-dark); /* Цвет текста из переменной */
+}
+
+.auth-title.title-with-icon {
+    justify-content: center; /* Центрируем заголовок формы вместе с SVG-иконкой */
+}
+
+.blog-main-title.title-with-icon {
+    justify-content: center; /* Центрируем заголовок вместе с SVG-иконкой */
+}
+
+.blog-main-title .ui-icon {
+    width: 28px; /* Размер иконки блога */
+    height: 28px; /* Высота иконки */
+    color: var(--accent); /* Акцентный цвет */
+}
+
+.blog-intro {
+    background-color: var(--card-bg); /* Фон как у карточек */
+    border-radius: 24px; /* Скругление углов */
+    padding: 20px; /* Внутренние отступы */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+    transition: var(--transition); /* Плавный переход */
+}
+
+.blog-intro p {
+    font-size: 14px; /* Размер шрифта */
+    line-height: 1.5; /* Межстрочный интервал */
+    color: var(--text-muted); /* Приглушённый цвет */
+    margin-bottom: 12px; /* Отступ снизу */
+}
+
+.blog-intro p:last-child {
+    margin-bottom: 0; /* Убираем отступ у последнего абзаца */
+}
+
+.blog-cards-horizontal {
+    display: flex; /* Flexbox для вертикального расположения */
+    flex-direction: column; /* Колонка */
+    gap: 20px; /* Расстояние между карточками */
+    margin-bottom: 40px; /* Отступ снизу */
+}
+
+.blog-card-horizontal {
+    background-color: var(--card-bg); /* Фон как у карточек */
+    border-radius: 24px; /* Скругление углов */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+    overflow: hidden; /* Скрываем выходящее за пределы содержимое */
+    transition: var(--transition); /* Плавный переход */
+    display: flex; /* Flexbox для вертикального расположения внутри */
+    flex-direction: column; /* Колонка (на мобильных) */
+}
+
+.blog-card-horizontal:hover {
+    transform: translateY(-2px); /* Лёгкий подъём при наведении */
+    box-shadow: var(--shadow-md); /* Средняя тень */
+    border-color: var(--accent); /* Акцентная граница */
+}
+
+@media (min-width: 500px) {
+    .blog-card-horizontal {
+        flex-direction: row; /* На экранах шире 500px располагаем в строку */
+        align-items: stretch; /* Растягиваем дочерние элементы */
+    }
+    .blog-card-horizontal .card-image {
+        width: 140px; /* Фиксированная ширина блока с изображением */
+        flex-shrink: 0; /* Запрещаем сжатие */
+        display: flex; /* Flexbox для центрирования */
+        align-items: center; /* Центрирование по вертикали */
+        justify-content: center; /* Центрирование по горизонтали */
+    }
+    .blog-card-horizontal .card-content {
+        flex: 1; /* Контент занимает оставшееся пространство */
+    }
+}
+
+.card-image {
+    background: var(--avatar-bg); /* Резервный фон, если фотография ещё загружается */
+    min-height: 120px; /* Минимальная высота */
+    display: flex; /* Flexbox для центрирования */
+    align-items: center; /* Центрирование по вертикали */
+    justify-content: center; /* Центрирование по горизонтали */
+    overflow: hidden; /* Обрезаем фото по форме карточки */
+}
+
+.card-image img {
+    width: 100%; /* Фото занимает всю ширину блока */
+    height: 100%; /* Фото занимает всю высоту блока */
+    min-height: 120px; /* Сохраняем высоту карточки при загрузке */
+    display: block; /* Убираем нижний зазор изображения */
+    object-fit: cover; /* Заполняем блок фото без пустых полей */
+    object-position: center; /* Центрируем важную часть изображения */
+}
+
+.card-content {
+    padding: 20px; /* Внутренние отступы */
+}
+
+.card-category-badge {
+    display: inline-block; /* Строчно-блочный элемент */
+    background-color: var(--accent); /* Акцентный фон */
+    color: #2c2c2c; /* Тёмный текст */
+    font-size: 11px; /* Размер шрифта */
+    font-weight: 600; /* Полужирное начертание */
+    padding: 4px 12px; /* Внутренние отступы */
+    border-radius: 60px; /* Сильное скругление */
+    margin-bottom: 12px; /* Отступ снизу */
+    letter-spacing: 0.5px; /* Межбуквенный интервал */
+}
+
+.card-title {
+    font-family: 'Cormorant Garamond', serif; /* Шрифт с засечками */
+    font-size: 20px; /* Размер шрифта */
+    font-weight: 700; /* Жирное начертание */
+    margin-bottom: 10px; /* Отступ снизу */
+    color: var(--text-dark); /* Цвет текста из переменной */
+    line-height: 1.3; /* Межстрочный интервал */
+}
+
+.card-excerpt {
+    font-size: 13px; /* Размер шрифта */
+    line-height: 1.45; /* Межстрочный интервал */
+    color: var(--text-muted); /* Приглушённый цвет */
+    margin-bottom: 16px; /* Отступ снизу */
+}
+
+.card-readmore {
+    background-color: transparent; /* Прозрачный фон */
+    border: 2px solid var(--accent); /* Акцентная граница */
+    border-radius: 60px; /* Сильное скругление */
+    padding: 12px 24px; /* Внутренние отступы */
+    font-size: 14px; /* Размер шрифта */
+    font-weight: 600; /* Полужирное начертание */
+    color: var(--accent); /* Акцентный цвет текста */
+    cursor: pointer; /* Курсор-указатель */
+    transition: all 0.3s ease; /* Плавный переход */
+    font-family: 'Inter', sans-serif; /* Шрифт без засечек */
+    display: inline-flex; /* Встроенный flexbox */
+    align-items: center; /* Центрирование по вертикали */
+    justify-content: center; /* Центрирование по горизонтали */
+    gap: 8px; /* Расстояние между текстом и стрелкой */
+    width: auto; /* Автоматическая ширина */
+    min-width: 160px; /* Минимальная ширина */
+    text-decoration: none; /* Убираем подчёркивание */
+}
+
+.card-readmore:hover {
+    background-color: var(--accent); /* Акцентный фон при наведении */
+    color: #2c2c2c; /* Тёмный текст */
+    transform: scale(0.98); /* Уменьшение */
+}
+
+.category-header {
+    margin: 20px 0 24px; /* Отступы: сверху 20px, снизу 24px */
+    background: transparent; /* Прозрачный фон */
+    border: 2px solid var(--accent); /* Акцентная граница */
+    border-radius: 60px; /* Сильное скругление */
+    padding: 28px 20px; /* Внутренние отступы */
+    text-align: center; /* Текст по центру */
+    transition: var(--transition); /* Плавный переход */
+}
+
+.category-title {
+    font-family: 'Cormorant Garamond', serif; /* Шрифт с засечками */
+    font-size: 28px; /* Размер шрифта */
+    font-weight: 700; /* Жирное начертание */
+    color: var(--accent); /* Акцентный цвет */
+    margin: 0; /* Убираем отступы */
+    letter-spacing: 1px; /* Межбуквенный интервал */
+}
+
+.category-title.title-with-icon {
+    justify-content: center; /* Центрируем заголовок категории вместе с SVG-иконкой */
+}
+
+.category-title .ui-icon,
+.slider-title .ui-icon {
+    width: 22px; /* Размер иконки в заголовках блога */
+    height: 22px; /* Высота иконки */
+    color: var(--accent); /* Акцентный цвет */
+}
+
+.info-block {
+    background: transparent; /* Прозрачный фон */
+    border: 2px solid var(--accent); /* Акцентная граница */
+    border-radius: 60px; /* Сильное скругление */
+    padding: 28px 24px; /* Внутренние отступы */
+    margin-bottom: 32px; /* Отступ снизу */
+    transition: var(--transition); /* Плавный переход */
+}
+
+.info-subtitle {
+    font-family: 'Cormorant Garamond', serif; /* Шрифт с засечками */
+    font-size: 22px; /* Размер шрифта */
+    font-weight: 600; /* Полужирное начертание */
+    color: var(--accent); /* Акцентный цвет */
+    margin: 24px 0 12px; /* Отступы: сверху 24px, снизу 12px */
+    border-left: 3px solid var(--accent); /* Левая акцентная граница */
+    padding-left: 16px; /* Отступ слева */
+}
+
+.info-subtitle:first-of-type {
+    margin-top: 0; /* Убираем отступ у первого подзаголовка */
+}
+
+.info-text {
+    font-size: 14px; /* Размер шрифта */
+    line-height: 1.6; /* Межстрочный интервал */
+    color: var(--text-muted); /* Приглушённый цвет */
+    margin-bottom: 20px; /* Отступ снизу */
+    text-align: justify; /* Выравнивание по ширине */
+}
+
+.info-text strong {
+    color: var(--accent); /* Акцентный цвет для выделенного текста */
+    font-weight: 600; /* Полужирное начертание */
+}
+
+/* ========== 14. СЛАЙДЕР ОТЗЫВОВ ========== */
+
+.reviews-slider-section {
+    margin-bottom: 32px; /* Отступ снизу */
+}
+
+.slider-title {
+    font-family: 'Cormorant Garamond', serif; /* Шрифт с засечками */
+    font-size: 20px; /* Размер шрифта */
+    font-weight: 600; /* Полужирное начертание */
+    margin-bottom: 16px; /* Отступ снизу */
+    color: var(--text-dark); /* Цвет текста из переменной */
+    text-align: center; /* Текст по центру */
+}
+
+.slider-title.title-with-icon {
+    justify-content: center; /* Центрируем заголовок отзывов вместе с SVG-иконкой */
+}
+
+.reviews-slider-wrapper {
+    position: relative; /* Относительное позиционирование для кнопок */
+    background-color: var(--card-bg); /* Фон как у карточек */
+    border-radius: 28px; /* Скругление углов */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+    overflow: hidden; /* Скрываем выходящее за пределы содержимое */
+    padding: 24px 0; /* Вертикальные отступы; горизонтальные убраны, чтобы соседние слайды не были видны через padding-зону */
+    transition: var(--transition); /* Плавный переход */
+}
+
+.reviews-slider-track {
+    display: flex; /* Flexbox для горизонтального расположения отзывов */
+    transition: transform 0.4s ease; /* Плавный переход при переключении */
+}
+
+.review-slide {
+    flex: 0 0 100%; /* Каждый отзыв занимает 100% ширины контейнера */
+    text-align: center; /* Текст по центру */
+    padding: 20px 56px; /* Горизонтальный отступ 56px — текст не заходит под кнопки ‹ › (ширина 36px + отступ 12px) */
+}
+
+.review-rating {
+    font-size: 20px; /* Размер звёзд */
+    color: #f39c12; /* Жёлтый цвет для звёзд */
+    margin-bottom: 16px; /* Отступ снизу */
+    letter-spacing: 2px; /* Расстояние между звёздами */
+}
+
+.review-text {
+    font-size: 15px; /* Размер шрифта */
+    line-height: 1.5; /* Межстрочный интервал */
+    color: var(--text-dark); /* Цвет текста из переменной */
+    margin-bottom: 16px; /* Отступ снизу */
+    font-style: italic; /* Курсив */
+}
+
+.review-text::before {
+    content: "«"; /* Открывающая кавычка перед текстом */
+}
+
+.review-text::after {
+    content: "»"; /* Закрывающая кавычка после текста */
+}
+
+.review-author {
+    font-size: 13px; /* Размер шрифта */
+    font-weight: 600; /* Полужирное начертание */
+    color: var(--accent); /* Акцентный цвет */
+    margin-bottom: 6px; /* Отступ снизу */
+}
+
+.review-date {
+    font-size: 11px; /* Размер шрифта */
+    color: var(--text-muted); /* Приглушённый цвет */
+}
+
+.reviews-slider-btn {
+    position: absolute; /* Абсолютное позиционирование относительно .reviews-slider-wrapper */
+    top: 50%; /* Смещаем на 50% */
+    transform: translateY(-50%); /* Центрируем по вертикали */
+    background-color: var(--accent); /* Акцентный фон */
+    border: none; /* Убираем границу */
+    width: 36px; /* Ширина кнопки */
+    height: 36px; /* Высота кнопки */
+    border-radius: 50%; /* Круглая форма */
+    cursor: pointer; /* Курсор-указатель */
+    font-size: 24px; /* Размер стрелки */
+    font-weight: bold; /* Жирное начертание */
+    color: #2c2c2c; /* Тёмный цвет стрелки */
+    display: flex; /* Flexbox для центрирования */
+    align-items: center; /* Центрирование по вертикали */
+    justify-content: center; /* Центрирование по горизонтали */
+    transition: var(--transition); /* Плавный переход */
+    z-index: 2; /* Выше содержимого */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* Лёгкая тень */
+}
+
+.reviews-slider-btn:hover {
+    background-color: var(--accent-dark); /* Затемнение при наведении */
+    transform: translateY(-50%) scale(0.95); /* Центрирование + уменьшение */
+}
+
+.prev-review {
+    left: 12px; /* Отступ слева */
+}
+
+.next-review {
+    right: 12px; /* Отступ справа */
+}
+
+.reviews-slider-dots {
+    display: flex; /* Flexbox для горизонтального расположения точек */
+    justify-content: center; /* Центрирование точек */
+    gap: 12px; /* Расстояние между точками */
+    margin-top: 20px; /* Отступ сверху */
+}
+
+.review-dot {
+    width: 8px; /* Ширина точки */
+    height: 8px; /* Высота точки */
+    border-radius: 50%; /* Круглая форма */
+    background-color: var(--text-muted); /* Цвет как у приглушённого текста */
+    opacity: 0.4; /* Прозрачность */
+    transition: var(--transition); /* Плавный переход */
+    cursor: pointer; /* Курсор-указатель */
+}
+
+.review-dot.active {
+    opacity: 1; /* Убираем прозрачность */
+    background-color: var(--accent); /* Акцентный цвет */
+    width: 20px; /* Увеличиваем ширину */
+    border-radius: 10px; /* Овальная форма */
+}
+
+/* ========== 15. ФОРМА ОТЗЫВА ========== */
+
+.review-form-section {
+    margin-bottom: 40px; /* Отступ снизу */
+}
+
+.review-form-wrapper {
+    display: flex; /* Flexbox для расположения поля и кнопки */
+    gap: 12px; /* Расстояние между полем и кнопкой */
+    align-items: center; /* Центрирование по вертикали */
+    background-color: var(--card-bg); /* Фон как у карточек */
+    border-radius: 60px; /* Сильное скругление */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+    padding: 4px; /* Внутренние отступы */
+    transition: var(--transition); /* Плавный переход */
+}
+
+.review-input {
+    flex: 1; /* Поле ввода занимает оставшееся пространство */
+    background: transparent; /* Прозрачный фон */
+    border: none; /* Убираем границу */
+    padding: 14px 20px; /* Внутренние отступы */
+    font-size: 14px; /* Размер шрифта */
+    font-family: 'Inter', sans-serif; /* Шрифт без засечек */
+    color: var(--text-dark); /* Цвет текста из переменной */
+    outline: none; /* Убираем outline при фокусе */
+}
+
+.review-input::placeholder {
+    color: var(--text-muted); /* Цвет плейсхолдера */
+    font-size: 13px; /* Размер шрифта плейсхолдера */
+    font-style: italic; /* Курсив */
+}
+
+.review-submit-btn {
+    background-color: var(--accent); /* Акцентный фон */
+    border: none; /* Убираем границу */
+    padding: 8px 14px; /* Компактные отступы — кнопка не занимает половину строки */
+    border-radius: 60px; /* Сильное скругление */
+    font-size: 13px; /* Уменьшенный шрифт */
+    font-weight: 600; /* Полужирное начертание */
+    color: #2c2c2c; /* Тёмный текст */
+    cursor: pointer; /* Курсор-указатель */
+    transition: var(--transition); /* Плавный переход */
+    font-family: 'Inter', sans-serif; /* Шрифт без засечек */
+    letter-spacing: 0.5px; /* Межбуквенный интервал */
+    white-space: nowrap; /* Текст не переносится */
+    flex-shrink: 0; /* Не сжимается во flex-контейнере */
+}
+
+.review-submit-btn:hover {
+    background-color: var(--accent-dark); /* Затемнение при наведении */
+    transform: scale(0.98); /* Уменьшение */
+}
+
+.review-hint {
+    font-size: 11px; /* Размер шрифта */
+    color: var(--text-muted); /* Приглушённый цвет */
+    text-align: center; /* Текст по центру */
+    margin-top: 12px; /* Отступ сверху */
+    justify-content: center; /* Центрируем подсказку вместе с SVG-иконкой */
+}
+
+/* ========== 16. ЛАБОРАТОРИЯ И КАРТА ========== */
+
+.lab-search-section {
+    margin: 20px 0 24px; /* Отступы: сверху 20px, снизу 24px */
+}
+
+.search-container {
+    width: 100%; /* На всю ширину */
+}
+
+.search-input-wrapper {
+    display: flex; /* Flexbox для расположения поля и кнопки */
+    align-items: center; /* Центрирование по вертикали */
+    background-color: var(--card-bg); /* Фон как у карточек */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+    border-radius: 60px; /* Сильное скругление */
+    padding: 4px 4px 4px 20px; /* Отступы: слева большой, справа маленький */
+    transition: var(--transition); /* Плавный переход */
+}
+
+.search-input-wrapper:focus-within {
+    border-color: var(--accent); /* Акцентная граница при фокусе внутри */
+    box-shadow: 0 0 0 2px rgba(196, 164, 132, 0.2); /* Акцентная тень */
+}
+
+.search-input {
+    flex: 1; /* Поле ввода занимает оставшееся пространство */
+    background: transparent; /* Прозрачный фон */
+    border: none; /* Убираем границу */
+    padding: 14px 8px; /* Внутренние отступы */
+    font-size: 15px; /* Размер шрифта */
+    font-family: 'Inter', sans-serif; /* Шрифт без засечек */
+    color: var(--text-dark); /* Цвет текста из переменной */
+    outline: none; /* Убираем outline при фокусе */
+}
+
+.search-input::placeholder {
+    color: var(--text-muted); /* Цвет плейсхолдера */
+    font-size: 13px; /* Размер шрифта плейсхолдера */
+}
+
+.search-button {
+    background-color: var(--accent); /* Акцентный фон */
+    border: none; /* Убираем границу */
+    padding: 10px 24px; /* Внутренние отступы */
+    border-radius: 60px; /* Сильное скругление */
+    font-size: 14px; /* Размер шрифта */
+    font-weight: 600; /* Полужирное начертание */
+    color: #2c2c2c; /* Тёмный текст */
+    cursor: pointer; /* Курсор-указатель */
+    transition: var(--transition); /* Плавный переход */
+    font-family: 'Inter', sans-serif; /* Шрифт без засечек */
+}
+
+.search-button:hover {
+    background-color: var(--accent-dark); /* Затемнение при наведении */
+    transform: scale(0.98); /* Уменьшение */
+}
+
+.lab-map-section {
+    margin-bottom: 32px; /* Отступ снизу */
+}
+
+.map-container {
+    position: relative; /* Относительное позиционирование */
+    background: transparent; /* Фон не нужен — изображение заполняет всё */
+    border-radius: 24px; /* Скругление рамки */
+    border: none; /* Без рамки */
+    overflow: hidden; /* Скрываем выходящее за пределы содержимое */
+    margin-bottom: 20px; /* Отступ снизу */
+    padding: 0; /* Без отступа — фото на всю область */
+    box-shadow: 0 12px 40px rgba(40, 60, 30, 0.22); /* Мягкая тень */
+}
+
+.map-areas {
+    position: relative; /* Относительное позиционирование для зон */
+    width: 100%; /* На всю ширину */
+    aspect-ratio: 1 / 0.75; /* Соотношение сторон — подходит под изображение */
+    min-height: 300px; /* Минимальная высота */
+    padding: 0; /* Без отступов — зоны позиционируются процентами */
+    border-radius: 24px; /* Скругление углов совпадает с контейнером */
+    border: none; /* Без рамки */
+    background-image: url('../images/backgrounds/photo_2026-05-17_18-29-17.jpg'); /* Изображение-карта ароматов */
+    background-size: cover; /* Заполняет всю область без искажений */
+    background-position: center; /* Центрирование изображения */
+    overflow: hidden; /* Обрезаем зоны по краям */
+}
+
+/* Зона на карте — круглый кликабельный элемент с фото, стилизован под отметку карты сокровищ */
+.map-zone {
+    position: absolute;          /* Абсолютное позиционирование внутри .map-areas */
+    cursor: pointer;             /* Курсор-указатель: подсказывает что элемент кликабелен */
+    transition: all 0.32s cubic-bezier(0.2, 0.9, 0.4, 1.1); /* Пружинящая анимация при hover */
+    border-radius: 50%;          /* Круглая форма зоны */
+    width: 44px;                 /* Маленький размер — лёгкая метка на карте */
+    height: 44px;                /* Высота = ширина, идеальный круг */
+    border: 2px solid rgba(255,255,255,0.85); /* Белая рамка вокруг фото */
+    box-shadow: 0 6px 20px rgba(67,45,28,0.55), 0 0 0 2px rgba(139,90,43,0.6); /* Глубокая тень + коричневый контур */
+    overflow: visible;           /* Подпись-тултип выходит за пределы кружка */
+    filter: sepia(15%) contrast(1.05); /* Лёгкое состаривание */
+    z-index: 3; /* Выше фона карты */
+}
+
+/* Фотография внутри зоны карты — обрезается самостоятельно, т.к. overflow на родителе теперь visible */
+.map-zone img {
+    position: absolute;          /* Абсолютное позиционирование: покрывает весь круг */
+    inset: 0;                    /* top:0; right:0; bottom:0; left:0 */
+    width: 100%;                 /* Фото занимает всю ширину зоны */
+    height: 100%;                /* Фото занимает всю высоту зоны */
+    object-fit: cover;           /* Заполняет круг без искажения пропорций */
+    object-position: center;     /* Центрирует смысловую часть фото */
+    border-radius: 50%;          /* Клипуем само фото в круг (overflow теперь visible на родителе) */
+    transition: transform 0.35s ease; /* Плавное масштабирование при hover */
+}
+
+/* Подпись-тултип — появляется под кружком при наведении */
+.map-zone-caption {
+    position: absolute;          /* Абсолютное позиционирование относительно кружка */
+    top: calc(100% + 6px);       /* Сразу под кружком с зазором 6px */
+    left: 50%;                   /* Центрирование по горизонтали */
+    transform: translateX(-50%) translateY(4px); /* Сдвиг для анимации появления снизу */
+    white-space: nowrap;         /* Текст в одну строку */
+    background: rgba(0, 0, 0, 0.68); /* Полупрозрачный тёмный фон */
+    border-radius: 8px;          /* Скругление пилюли */
+    padding: 4px 9px;            /* Внутренние отступы */
+    opacity: 0;                  /* Скрыто по умолчанию */
+    transition: opacity 0.22s ease, transform 0.22s ease; /* Плавное появление */
+    z-index: 20;                 /* Выше всего на карте */
+    pointer-events: none;        /* Не перехватывает клики */
+}
+
+/* Текст названия категории в тултипе */
+.zone-caption-name {
+    color: #fff;                          /* Белый текст */
+    font-family: 'Inter', sans-serif;     /* Чёткий шрифт без засечек */
+    font-size: 11px;                      /* Компактный размер */
+    font-weight: 500;                     /* Средняя жирность */
+    letter-spacing: 0.03em;              /* Лёгкий межбуквенный интервал */
+}
+
+/* Состояние hover: увеличение и подсветка зоны */
+.map-zone:hover {
+    transform: scale(1.14);      /* Увеличение зоны на 14% */
+    box-shadow: 0 16px 36px rgba(67, 45, 28, 0.32), 0 0 0 3px rgba(196,164,132,0.5); /* Более выраженная тень */
+    z-index: 10;                 /* Поднимаем над соседними зонами */
+}
+
+.map-zone:hover img { transform: scale(1.08); } /* Фото чуть увеличивается при hover */
+
+/* Показываем тултип под кружком при наведении */
+.map-zone:hover .map-zone-caption {
+    opacity: 1;                                      /* Делаем подпись видимой */
+    transform: translateX(-50%) translateY(0);       /* Снимаем смещение анимации */
+}
+
+/* Декоративная подпись в центре карты — оформлена в стиле свитка карты сокровищ */
+.map-center-label {
+    position: absolute;          /* Абсолютное позиционирование в .map-areas */
+    top: 50%;                    /* Вертикальная центрировка: 50% от верха */
+    left: 50%;                   /* Горизонтальная центрировка: 50% от левого края */
+    transform: translate(-50%, -50%); /* Смещаем на половину размера для точного центра */
+    font-family: 'Cormorant Garamond', serif; /* Элегантный антиквенный шрифт */
+    font-size: 9px;              /* Мелкий размер — картографическая надпись */
+    font-weight: 700;            /* Жирное начертание для читаемости на пергаменте */
+    color: rgba(255, 255, 255, 0.92); /* Белый — читается поверх фото */
+    text-align: center;          /* Текст по центру */
+    line-height: 1.5;            /* Межстрочный интервал */
+    letter-spacing: 0.12em;      /* Широкий межбуквенный интервал — картографический стиль */
+    pointer-events: none;        /* Не реагирует на клики — только декор */
+    text-transform: uppercase;   /* Все буквы заглавные */
+    background: rgba(0, 0, 0, 0.42); /* Полупрозрачный тёмный фон — читается поверх фото */
+    border: 1.5px solid rgba(255, 255, 255, 0.55); /* Белая рамка */
+    border-radius: 50%;          /* Круглая форма */
+    width: 72px;                 /* Ширина */
+    height: 72px;                /* Высота */
+    display: flex;               /* Flexbox для центрирования */
+    align-items: center;         /* Центрирование по вертикали */
+    justify-content: center;     /* Центрирование по горизонтали */
+    padding: 0 6px;              /* Боковые отступы */
+    text-shadow: 0 1px 3px rgba(0,0,0,0.7); /* Тень для читаемости */
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3); /* Тень для объёма */
+    z-index: 6; /* Выше зон */
+}
+
+/* Тёмная тема: слегка приглушаем яркость фото */
+body.dark .map-areas { filter: brightness(0.78) saturate(0.9); }
+body.dark .map-center-label { color: rgba(255,255,255,0.85); border-color: rgba(255,255,255,0.3); background: rgba(0,0,0,0.45); }
+
+/* ========== СЕТКА КАРТОЧЕК КАТЕГОРИЙ (под картой) ========== */
+
+/* Сетка 2×2 — заменяет старую легенду, показывает категории с нотами */
+.map-category-grid {
+    display: grid;               /* CSS Grid для равномерного расположения карточек */
+    grid-template-columns: 1fr 1fr; /* Две колонки одинаковой ширины */
+    gap: 10px;                   /* Расстояние между карточками */
+    margin-top: 16px;            /* Отступ от карты сверху */
+}
+
+/* Карточка одной категории аромата */
+.map-category-card {
+    display: flex;               /* Flexbox: фото слева, текст справа */
+    align-items: center;         /* Вертикальное центрирование фото и текста */
+    gap: 12px;                   /* Расстояние между фото и текстом */
+    background: var(--card-bg);  /* Фон карточки из переменной (адаптируется к теме) */
+    border: 1px solid var(--border-light); /* Тонкая рамка карточки */
+    border-radius: 16px;         /* Скругление углов */
+    padding: 12px 14px;          /* Внутренние отступы */
+    cursor: pointer;             /* Курсор-указатель: карточка кликабельна */
+    transition: var(--transition); /* Плавный переход при hover */
+}
+
+/* Hover-состояние карточки категории */
+.map-category-card:hover {
+    border-color: var(--accent); /* Рамка меняется на акцентный цвет */
+    transform: translateY(-2px); /* Карточка чуть приподнимается */
+    box-shadow: 0 8px 22px rgba(76, 54, 38, 0.1); /* Появляется мягкая тень */
+}
+
+/* Круглое фото категории в карточке */
+.map-category-img {
+    width: 48px;                 /* Ширина фото */
+    height: 48px;                /* Высота фото (квадрат + border-radius = круг) */
+    border-radius: 50%;          /* Круглая форма */
+    object-fit: cover;           /* Заполняет круг без искажения */
+    flex-shrink: 0;              /* Не сжимается при узком контейнере */
+    border: 2px solid rgba(196, 164, 132, 0.35); /* Тонкая акцентная рамка */
+    box-shadow: 0 4px 10px rgba(67, 45, 28, 0.15); /* Лёгкая тень фото */
+}
+
+/* Название категории в карточке */
+.map-category-name {
+    font-family: 'Cormorant Garamond', serif; /* Элегантный шрифт для названий */
+    font-size: 16px;             /* Размер: хорошо читается в небольшой карточке */
+    font-weight: 600;            /* Полужирное начертание */
+    color: var(--text-main);     /* Основной цвет текста из переменной */
+    line-height: 1.2;            /* Компактный межстрочный интервал */
+}
+
+/* Перечисление нот категории под названием */
+.map-category-notes {
+    font-size: 11px;             /* Маленький размер — второстепенная информация */
+    color: var(--text-muted);    /* Приглушённый цвет текста */
+    margin-top: 3px;             /* Небольшой отступ от названия */
+    line-height: 1.4;            /* Межстрочный интервал */
+}
+
+.lab-links-section {
+    margin-top: 32px; /* Отступ сверху */
+    margin-bottom: 20px; /* Отступ снизу */
+}
+
+.lab-link-icon {
+    width: 30px; /* Ширина локальной SVG-иконки */
+    height: 30px; /* Высота локальной SVG-иконки */
+    margin: 0 auto 8px; /* Центрирование и отступ снизу */
+    background-color: var(--accent); /* Цвет иконки в палитре сайта */
+    -webkit-mask-repeat: no-repeat; /* Запрещаем повторение маски в Safari/Chrome */
+    mask-repeat: no-repeat; /* Запрещаем повторение маски */
+    -webkit-mask-position: center; /* Центрируем маску в Safari/Chrome */
+    mask-position: center; /* Центрируем маску */
+    -webkit-mask-size: contain; /* Сохраняем пропорции SVG в Safari/Chrome */
+    mask-size: contain; /* Сохраняем пропорции SVG */
+}
+
+.lab-link-icon-ingredients {
+    -webkit-mask-image: url('../icons/ingredients.svg'); /* Скачанная SVG-иконка ингредиентов из Lucide */
+    mask-image: url('../icons/ingredients.svg'); /* Скачанная SVG-иконка ингредиентов из Lucide */
+}
+
+.lab-link-icon-technology {
+    -webkit-mask-image: url('../icons/technology.svg'); /* Скачанная SVG-иконка технологии из Lucide */
+    mask-image: url('../icons/technology.svg'); /* Скачанная SVG-иконка технологии из Lucide */
+}
+
+.lab-link-icon-quality {
+    -webkit-mask-image: url('../icons/quality-control.svg'); /* Скачанная SVG-иконка контроля качества из Lucide */
+    mask-image: url('../icons/quality-control.svg'); /* Скачанная SVG-иконка контроля качества из Lucide */
+}
+
+.lab-links-grid {
+    display: grid; /* CSS Grid */
+    grid-template-columns: repeat(2, 1fr); /* 2 колонки равной ширины */
+    gap: 16px; /* Расстояние между карточками */
+}
+
+.lab-link-card {
+    background-color: var(--card-bg); /* Фон как у карточек */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+    border-radius: 20px; /* Скругление углов */
+    padding: 16px; /* Внутренние отступы */
+    text-align: center; /* Текст по центру */
+    text-decoration: none; /* Убираем подчёркивание у ссылок */
+    transition: var(--transition); /* Плавный переход */
+    display: flex; /* Flexbox для вертикального расположения */
+    flex-direction: column; /* Колонка */
+    align-items: center; /* Центрирование по горизонтали */
+    gap: 8px; /* Расстояние между иконкой и текстом */
+}
+
+.lab-link-card:hover {
+    transform: translateY(-4px); /* Подъём при наведении */
+    border-color: var(--accent); /* Акцентная граница */
+    box-shadow: var(--shadow-md); /* Средняя тень */
+}
+
+.lab-link-icon {
+    font-size: 32px; /* Размер иконки */
+}
+
+.lab-link-text {
+    font-size: 14px; /* Размер шрифта */
+    font-weight: 500; /* Средняя жирность */
+    color: var(--text-dark); /* Цвет текста из переменной */
+}
+
+/* ========== 17. ТЕКСТОВЫЕ КАРТОЧКИ В КАТЕГОРИЯХ ЛАБОРАТОРИИ ========== */
+
+.lab-category-header {
+    background: transparent; /* Прозрачный фон */
+    border: 2px solid var(--accent); /* Акцентная граница */
+    border-radius: 60px; /* Сильное скругление */
+    padding: 28px 20px; /* Внутренние отступы */
+    text-align: center; /* Текст по центру */
+    margin: 20px 0 24px; /* Отступы: сверху 20px, снизу 24px */
+    transition: var(--transition); /* Плавный переход */
+}
+
+.lab-category-title {
+    font-family: 'Cormorant Garamond', serif; /* Шрифт с засечками */
+    font-size: 28px; /* Размер шрифта */
+    font-weight: 700; /* Жирное начертание */
+    color: var(--accent); /* Акцентный цвет */
+    margin: 0; /* Убираем отступы */
+    letter-spacing: 1px; /* Межбуквенный интервал */
+}
+
+.lab-category-title.title-with-icon {
+    justify-content: center; /* Центрируем заголовок лаборатории вместе с SVG-иконкой */
+}
+
+.lab-category-title .ui-icon {
+    width: 24px; /* Размер иконки в заголовке лаборатории */
+    height: 24px; /* Высота иконки */
+    color: var(--accent); /* Акцентный цвет */
+}
+
+.lab-category-subtitle {
+    font-size: 14px; /* Размер шрифта */
+    color: var(--text-muted); /* Приглушённый цвет */
+    margin-top: 8px; /* Отступ сверху */
+    opacity: 0.85; /* Лёгкая прозрачность */
+}
+
+.category-promo {
+    background: transparent; /* Прозрачный фон */
+    border: 2px solid var(--accent); /* Акцентная граница */
+    border-radius: 60px; /* Сильное скругление */
+    padding: 28px 24px; /* Внутренние отступы */
+    margin: 24px 0 32px; /* Отступы: сверху 24px, снизу 32px */
+    text-align: center; /* Текст по центру */
+    transition: var(--transition); /* Плавный переход */
+}
+
+.category-promo-text {
+    font-size: 15px; /* Размер шрифта */
+    line-height: 1.5; /* Межстрочный интервал */
+    color: var(--text-muted); /* Приглушённый цвет */
+    margin-bottom: 20px; /* Отступ снизу */
+    font-weight: 400; /* Обычная жирность */
+}
+
+.category-promo-btn {
+    display: inline-block; /* Строчно-блочный элемент */
+    background-color: transparent; /* Прозрачный фон */
+    border: 2px solid var(--accent); /* Акцентная граница */
+    border-radius: 60px; /* Сильное скругление */
+    padding: 12px 28px; /* Внутренние отступы */
+    font-size: 14px; /* Размер шрифта */
+    font-weight: 600; /* Полужирное начертание */
+    color: var(--accent); /* Акцентный цвет текста */
+    cursor: pointer; /* Курсор-указатель */
+    transition: var(--transition); /* Плавный переход */
+    font-family: 'Inter', sans-serif; /* Шрифт без засечек */
+    text-decoration: none; /* Убираем подчёркивание */
+    text-align: center; /* Текст по центру */
+}
+
+.category-promo-btn:hover {
+    background-color: var(--accent); /* Акцентный фон при наведении */
+    color: #2c2c2c; /* Тёмный текст */
+    transform: scale(0.98); /* Уменьшение */
+}
+
+body.dark .category-promo-btn:hover {
+    color: #1a1a1a; /* Цвет текста в тёмной теме при наведении */
+}
+
+/* ========== 18. СТРАНИЦА ТОВАРА ========== */
+
+.product-detail-section { margin: 20px 0; } /* Отступы сверху и снизу */
+
+.product-detail-card {
+    background-color: var(--card-bg); /* Фон как у карточек */
+    border-radius: 28px; /* Скругление углов */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+    overflow: hidden; /* Скрываем выходящее за пределы содержимое */
+}
+
+.product-detail-image {
+    background: linear-gradient(145deg, rgba(255,255,255,0.7), rgba(222,205,184,0.7)); /* Мягкая подложка под фото товара */
+    text-align: center; /* Текст по центру */
+    padding: 12px; /* Воздух вокруг фото, чтобы флакон помещался целиком */
+    position: relative; /* Относительное позиционирование (для плашки, если будет) */
+    overflow: hidden; /* Обрезаем фото по скруглению карточки */
+}
+
+.product-detail-photo {
+    width: 100%; /* Фото занимает всю ширину блока */
+    min-height: 260px; /* Минимальная высота фотографии товара */
+    max-height: 360px; /* Ограничиваем высоту, чтобы страница не разъезжалась */
+    display: block; /* Убираем нижний зазор изображения */
+    object-fit: contain; /* Вписываем фото целиком без обрезания */
+    object-position: center; /* Центрируем флакон в кадре */
+    border-radius: 20px; /* Скругляем фото внутри карточки */
+}
+
+.product-detail-photo-holder {
+    width: 100%; /* Контейнер фотографии занимает всю ширину левой части */
+}
+
+/* ПЛАШКА УДАЛЕНА — больше не перекрывает контент */
+/* Если нужно вернуть плашку, раскомментируйте:
+.product-detail-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background-color: var(--accent);
+    padding: 6px 14px;
+    border-radius: 60px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #2c2c2c;
+}
+*/
+
+.product-detail-info { padding: 24px; } /* Внутренние отступы */
+
+.product-detail-title {
+    font-family: 'Cormorant Garamond', serif; /* Шрифт с засечками */
+    font-size: 28px; /* Размер шрифта */
+    font-weight: 700; /* Жирное начертание */
+    margin-bottom: 8px; /* Отступ снизу */
+    color: var(--text-dark); /* Цвет текста из переменной */
+}
+
+.product-detail-price {
+    font-size: 26px; /* Размер шрифта */
+    font-weight: 700; /* Жирное начертание */
+    color: var(--accent); /* Акцентный цвет */
+    margin-bottom: 12px; /* Отступ снизу */
+}
+
+.product-detail-category {
+    font-size: 13px; /* Размер шрифта */
+    color: var(--text-muted); /* Приглушённый цвет */
+    margin-bottom: 16px; /* Отступ снизу */
+    padding-bottom: 12px; /* Внутренний отступ снизу */
+    border-bottom: 1px solid var(--border-light); /* Нижняя граница */
+}
+
+.product-detail-description {
+    font-size: 15px; /* Размер шрифта */
+    line-height: 1.5; /* Межстрочный интервал */
+    color: var(--text-muted); /* Приглушённый цвет */
+    margin-bottom: 20px; /* Отступ снизу */
+}
+
+.product-specs {
+    background-color: var(--light-bg); /* Фон из переменной */
+    border-radius: 20px; /* Скругление углов */
+    padding: 16px; /* Внутренние отступы */
+    margin-bottom: 24px; /* Отступ снизу */
+}
+
+.specs-title {
+    font-weight: 600; /* Полужирное начертание */
+    font-size: 14px; /* Размер шрифта */
+    margin-bottom: 12px; /* Отступ снизу */
+    color: var(--text-dark); /* Цвет текста из переменной */
+    display: flex; /* Flexbox для выравнивания */
+    align-items: center; /* Центрирование по вертикали */
+    gap: 8px; /* Расстояние между иконкой и текстом */
+}
+
+.specs-list {
+    display: flex; /* Flexbox для горизонтального расположения */
+    flex-wrap: wrap; /* Перенос при нехватке места */
+    gap: 12px; /* Расстояние между характеристиками */
+}
+
+.spec-item {
+    background-color: var(--card-bg); /* Фон как у карточек */
+    padding: 6px 14px; /* Внутренние отступы */
+    border-radius: 30px; /* Сильное скругление */
+    font-size: 12px; /* Размер шрифта */
+    color: var(--text-muted); /* Приглушённый цвет */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+}
+
+.product-detail-buttons {
+    display: flex; /* Flexbox для горизонтального расположения кнопок */
+    gap: 12px; /* Расстояние между кнопками */
+    margin-top: 8px; /* Отступ сверху */
+}
+
+.product-detail-btn {
+    flex: 1; /* Кнопки равной ширины */
+    padding: 14px 20px; /* Внутренние отступы */
+    border-radius: 60px; /* Сильное скругление */
+    font-size: 15px; /* Размер шрифта */
+    font-weight: 600; /* Полужирное начертание */
+    cursor: pointer; /* Курсор-указатель */
+    transition: var(--transition); /* Плавный переход */
+    border: none; /* Убираем границу */
+    font-family: 'Inter', sans-serif; /* Шрифт без засечек */
+    text-align: center; /* Текст по центру */
+}
+
+.product-btn-buy {
+    background-color: var(--accent); /* Акцентный фон */
+    color: #2c2c2c; /* Тёмный текст */
+}
+
+.product-btn-buy:hover {
+    background-color: var(--accent-dark); /* Затемнение при наведении */
+    transform: scale(0.98); /* Уменьшение */
+}
+
+.product-btn-cart {
+    background-color: transparent; /* Прозрачный фон */
+    border: 1.5px solid var(--accent); /* Акцентная граница */
+    color: var(--accent); /* Акцентный цвет текста */
+}
+
+.product-btn-cart:hover {
+    background-color: rgba(196, 164, 132, 0.1); /* Полупрозрачный фон при наведении */
+    transform: scale(0.98); /* Уменьшение */
+}
+
+.related-products-section {
+    margin: 32px 0; /* Отступы сверху и снизу */
+}
+
+.related-title {
+    font-family: 'Cormorant Garamond', serif; /* Шрифт с засечками */
+    font-size: 22px; /* Размер шрифта */
+    font-weight: 600; /* Полужирное начертание */
+    margin-bottom: 16px; /* Отступ снизу */
+    color: var(--text-dark); /* Цвет текста из переменной */
+    border-left: 3px solid var(--accent); /* Левая акцентная граница */
+    padding-left: 12px; /* Отступ слева */
+}
+
+.related-grid {
+    display: grid; /* CSS Grid */
+    grid-template-columns: repeat(2, 1fr); /* 2 колонки равной ширины */
+    gap: 12px; /* Расстояние между карточками */
+}
+
+.related-card {
+    background-color: var(--card-bg); /* Фон как у карточек */
+    border: 1px solid var(--border-light); /* Граница цвета рамок */
+    border-radius: 20px; /* Скругление углов */
+    padding: 12px; /* Внутренние отступы */
+    text-decoration: none; /* Убираем подчёркивание */
+    display: flex; /* Flexbox для горизонтального расположения */
+    align-items: center; /* Центрирование по вертикали */
+    gap: 12px; /* Расстояние между изображением и информацией */
+    transition: var(--transition); /* Плавный переход */
+}
+
+.related-card:hover {
+    transform: translateY(-2px); /* Лёгкий подъём при наведении */
+    border-color: var(--accent); /* Акцентная граница */
+    box-shadow: var(--shadow-sm); /* Маленькая тень */
+}
+
+.related-image {
+    width: 50px; /* Ширина блока с изображением */
+    height: 50px; /* Высота блока с изображением */
+    background: linear-gradient(145deg, rgba(255,255,255,0.65), rgba(222,205,184,0.7)); /* Мягкая подложка под фото товара */
+    border-radius: 16px; /* Скругление углов */
+    display: flex; /* Flexbox для центрирования */
+    align-items: center; /* Центрирование по вертикали */
+    justify-content: center; /* Центрирование по горизонтали */
+    flex-shrink: 0; /* Запрещаем сжатие */
+    overflow: hidden; /* Обрезаем фото по скруглению */
+    padding: 4px; /* Даём фото место внутри миниатюры */
+}
+
+.related-product-photo {
+    width: 100%; /* Фото занимает всю ширину миниатюры */
+    height: 100%; /* Фото занимает всю высоту миниатюры */
+    display: block; /* Убираем нижний зазор изображения */
+    object-fit: contain; /* Вписываем фото целиком без обрезания */
+    object-position: center; /* Центрируем флакон */
+    border-radius: 11px; /* Скругление фотографии внутри подложки */
+}
+
+.related-info { flex: 1; } /* Информация занимает оставшееся пространство */
+
+.related-name {
+    font-size: 14px; /* Размер шрифта */
+    font-weight: 600; /* Полужирное начертание */
+    color: var(--text-dark); /* Цвет текста из переменной */
+    margin-bottom: 4px; /* Отступ снизу */
+}
+
+.related-price {
+    font-size: 12px; /* Размер шрифта */
+    font-weight: 700; /* Жирное начертание */
+    color: var(--accent); /* Акцентный цвет */
+}
+
+/* ========== 19. ОБЩИЕ ВСПОМОГАТЕЛЬНЫЕ СТИЛИ ========== */
+
+a {
+    text-decoration: none; /* Убираем подчёркивание у всех ссылок */
+}
+
+button, .map-link, .blog-btn, .menu-item, .slider-btn, .dot, .map-zone {
+    cursor: pointer; /* Курсор-указатель для интерактивных элементов */
+    -webkit-tap-highlight-color: transparent; /* Убираем подсветку при тапе на iOS */
+}
+
+@media (max-width: 450px) {
+    .slide {
+        min-height: 220px; /* На очень узком экране оставляем слайдер высоким, но без лишнего растягивания */
+    }
+    .slide-content {
+        padding: 34px 52px; /* Отступы под боковые стрелки на мобильном экране */
+    }
+    .slide-title {
+        font-size: 25px; /* Чуть меньше заголовок, чтобы текст не налезал на стрелки */
+    }
+    .review-form-wrapper {
+        flex-wrap: nowrap; /* Поле и кнопка всегда в одной строке */
+        border-radius: 24px; /* Скругление углов */
+        background-color: var(--card-bg); /* Фон как у карточек */
+        padding: 12px; /* Внутренние отступы */
+    }
+    .review-input {
+        flex: 1; /* Поле растягивается на доступное место */
+        min-width: 0; /* Разрешаем сжатие ниже содержимого (иначе flex-item не сжимается) */
+        text-align: left; /* Текст слева */
+    }
+    .review-submit-btn {
+        padding: 7px 12px; /* Ещё компактнее на мобиле */
+        font-size: 12px; /* Меньший шрифт */
+    }
+}
+
+/* ========== КВИЗ ПОДБОРА АРОМАТА ========== */
+
+.quiz-section { margin: 24px 0; }
+
+.quiz-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.quiz-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+}
+
+.quiz-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.quiz-progress-bar {
+    height: 4px;
+    background: var(--border-light);
+    border-radius: 4px;
+    margin-bottom: 6px;
+    overflow: hidden;
+}
+
+.quiz-progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+}
+
+.quiz-progress-text {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.quiz-question-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.quiz-answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.quiz-answer-btn {
+    background: var(--card-bg);
+    border: 2px solid var(--border-light);
+    border-radius: 20px;
+    padding: 18px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Inter', sans-serif;
+    text-align: center;
+    line-height: 1.3;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.quiz-answer-btn:hover,
+.quiz-answer-btn:active {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: scale(0.97);
+}
+
+body.dark .quiz-answer-btn {
+    background: var(--card-bg);
+    border-color: var(--border-light);
+}
+
+body.dark .quiz-answer-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #2c2c2c;
+}
+
+/* Результат */
+.quiz-result { margin: 24px 0; }
+
+.quiz-result-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+}
+
+.quiz-result-label {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.quiz-result-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-light);
+    border-radius: 28px;
+    padding: 24px 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-md);
+}
+
+.quiz-result-image {
+    width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+    border-radius: 16px;
+    display: block;
+    margin: 0 auto 16px;
+}
+
+.quiz-result-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--text-dark);
+}
+
+.quiz-result-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #2c2c2c;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 60px;
+    padding: 3px 12px;
+    margin-bottom: 10px;
+}
+
+.quiz-result-price {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.quiz-result-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.quiz-view-btn {
+    display: block;
+    width: 100%;
+    background: var(--accent);
+    border: none;
+    border-radius: 60px;
+    padding: 14px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2c2c2c;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Inter', sans-serif;
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.quiz-view-btn:hover { background: var(--accent-dark); transform: scale(0.98); }
+
+.quiz-restart-btn {
+    display: block;
+    width: 100%;
+    background: transparent;
+    border: 2px solid var(--border-light);
+    border-radius: 60px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Inter', sans-serif;
+    text-align: center;
+    margin-top: 10px;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.quiz-restart-btn:hover { border-color: var(--accent); color: var(--text-dark); }
+
+/* ========== АНИМАЦИИ ПРИ СКРОЛЛЕ ========== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ========== СЧЁТЧИК КОРЗИНЫ ========== */
+
+.cart-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    background: var(--accent);
+    color: #2c2c2c;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 50px;
+    padding: 0 5px;
+    margin-left: 5px;
+    vertical-align: middle;
+    line-height: 1;
+    display: none;
+}
+
+.cart-badge.visible { display: inline-flex; }
+
+/* ========== КНОПКА ИЗБРАННОГО ========== */
+
+.fav-btn {
+    background: transparent;
+    border: 2px solid var(--border-light);
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 18px;
+    flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+    color: var(--text-muted);
+}
+
+.fav-btn:hover { border-color: #e74c3c; color: #e74c3c; transform: scale(1.08); }
+.fav-btn.active { border-color: #e74c3c; color: #e74c3c; background: rgba(231,76,60,0.08); }
+.fav-btn.active::after { content: ''; }
+
+/* В карточках категорий */
+.lab-product-buttons-horizontal { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* На детальной странице товара */
+.product-actions-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.product-actions-row .fav-btn { margin-left: auto; }
+
+/* Пустое избранное */
+.favs-empty {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+    padding: 24px 0;
+}
+
+/* ========== ОНБОРДИНГ ========== */
+/* Полноэкранный приветственный экран при первом визите на сайт.
+   Показывается один раз — после просмотра флаг сохраняется в localStorage. */
+
+/* Основной оверлей онбординга — перекрывает весь экран */
+.onboarding-overlay {
+    position: fixed;             /* Фиксирован: не скроллится вместе со страницей */
+    inset: 0;                    /* Занимает весь viewport (top/right/bottom/left = 0) */
+    z-index: 9999;               /* Выше всех остальных элементов на странице */
+    background: var(--light-bg); /* Фон в цвет основной темы сайта */
+    display: flex;               /* Flexbox для центрирования содержимого */
+    align-items: center;         /* Центрирование по вертикали */
+    justify-content: center;     /* Центрирование по горизонтали */
+    flex-direction: column;      /* Элементы выстраиваются вертикально */
+    transition: opacity 0.8s ease; /* Плавное исчезновение при закрытии */
+}
+
+/* Состояние «скрыт»: JS добавляет этот класс после завершения онбординга */
+.onboarding-overlay.hidden {
+    opacity: 0;                  /* Полностью прозрачный */
+    pointer-events: none;        /* Не перехватывает клики (страница снова активна) */
+}
+
+/* Контейнер с логотипом, брендом, текстом и кнопкой */
+.onboarding-content {
+    display: flex;               /* Flexbox для вертикального стека элементов */
+    flex-direction: column;      /* Элементы один под другим */
+    align-items: center;         /* Центрирование по горизонтали */
+    gap: 16px;                   /* Расстояние между элементами */
+    text-align: center;          /* Текст по центру */
+    padding: 0 32px;             /* Боковые отступы на узких экранах */
+}
+
+/* Логотип — появляется первым с анимацией scale */
+.onboarding-logo {
+    width: 80px;                          /* Размер логотипа */
+    height: 80px;                         /* Квадрат + border-radius = круг */
+    border-radius: 50%;                   /* Круглая форма */
+    object-fit: cover;                    /* Фото заполняет круг без искажений */
+    animation: onboardLogoIn 0.8s ease forwards; /* Анимация появления */
+    opacity: 0;                           /* Начальное состояние: невидим */
+}
+
+/* Анимация логотипа: появляется и немного увеличивается */
+@keyframes onboardLogoIn {
+    from { opacity: 0; transform: scale(0.8); } /* Старт: прозрачный и уменьшенный */
+    to   { opacity: 1; transform: scale(1); }   /* Конец: полностью виден, нормальный размер */
+}
+
+/* Название бренда «Senshn» — появляется после логотипа с задержкой 0.6s */
+.onboarding-brand {
+    font-family: 'Cormorant Garamond', serif; /* Элегантный шрифт бренда */
+    font-size: 36px;                          /* Крупный размер для акцента */
+    font-weight: 600;                         /* Полужирное начертание */
+    letter-spacing: 0.08em;                   /* Увеличенный межбуквенный интервал */
+    color: var(--text-main);                  /* Основной цвет текста */
+    opacity: 0;                               /* Начальное состояние: невидим */
+    animation: onboardFadeIn 0.6s ease 0.6s forwards; /* Появляется через 0.6s */
+}
+
+/* Общая анимация плавного появления снизу вверх */
+@keyframes onboardFadeIn {
+    from { opacity: 0; transform: translateY(8px); } /* Старт: прозрачный, смещён вниз */
+    to   { opacity: 1; transform: translateY(0); }   /* Конец: виден, на месте */
+}
+
+/* Контейнер для эффекта печатной машинки — слоган набирается по букве */
+.onboarding-typewriter {
+    font-family: 'Inter', sans-serif; /* Современный шрифт для слогана */
+    font-size: 14px;                  /* Небольшой размер — второстепенный элемент */
+    font-weight: 300;                 /* Тонкое начертание для лёгкости */
+    color: var(--text-muted);         /* Приглушённый цвет */
+    letter-spacing: 0.06em;           /* Межбуквенный интервал */
+    min-height: 20px;                 /* Резервирует место до появления текста */
+}
+
+/* Мигающий курсор после текста — имитирует печатную машинку */
+.onboarding-typewriter::after {
+    content: '|';                           /* Символ вертикальной черты как курсор */
+    animation: blink 0.75s step-end infinite; /* Мигание: step-end = резкое переключение */
+    margin-left: 1px;                        /* Небольшой отступ от текста */
+}
+
+/* Анимация мигания курсора */
+@keyframes blink {
+    0%, 100% { opacity: 1; } /* Курсор виден в начале и конце цикла */
+    50%       { opacity: 0; } /* Курсор скрыт в середине цикла */
+}
+
+/* Кнопка «войти →» — позволяет пропустить онбординг сразу */
+.onboarding-skip {
+    margin-top: 8px;                     /* Отступ от слогана */
+    font-size: 13px;                     /* Небольшой размер — не главный элемент */
+    color: var(--text-muted);            /* Приглушённый цвет */
+    cursor: pointer;                     /* Курсор-указатель (кликабельный div) */
+    border-bottom: 1px solid transparent; /* Невидимое подчёркивание (резервирует место) */
+    transition: var(--transition);       /* Плавная смена цвета при hover */
+    opacity: 0;                          /* Начальное состояние: невидима */
+    animation: onboardFadeIn 0.5s ease 1.2s forwards; /* Появляется последней через 1.2s */
+}
+
+/* Hover: кнопка «войти →» подсвечивается акцентным цветом */
+.onboarding-skip:hover {
+    color: var(--accent);                /* Акцентный цвет при наведении */
+    border-bottom-color: var(--accent);  /* Появляется акцентное подчёркивание */
+}
+
+/* ========== ПИРАМИДА АРОМАТА ========== */
+/* Визуализация структуры парфюма: три слоя нот (верхние, сердце, база).
+   Отображается на странице карточки товара (product-card.html).
+   JS генерирует содержимое на основе категории товара из PYRAMID_NOTES. */
+
+/* Обёртка всей пирамиды */
+.aroma-pyramid {
+    margin: 24px 0; /* Вертикальные отступы от соседних блоков */
+}
+
+/* Заголовок «Пирамида аромата» */
+.pyramid-title {
+    font-family: 'Cormorant Garamond', serif; /* Элегантный шрифт бренда */
+    font-size: 20px;                          /* Средний размер заголовка */
+    font-weight: 600;                         /* Полужирное начертание */
+    color: var(--text-main);                  /* Основной цвет текста */
+    margin-bottom: 14px;                      /* Отступ до блоков уровней */
+}
+
+/* Вертикальный стек уровней пирамиды */
+.pyramid-levels {
+    display: flex;           /* Flexbox */
+    flex-direction: column;  /* Уровни выстраиваются сверху вниз */
+    align-items: center;     /* Центрирование: узкий верх, широкая база */
+    gap: 6px;                /* Небольшой зазор между уровнями */
+}
+
+/* Один уровень пирамиды (Верх / Сердце / База) */
+.pyramid-level {
+    border-radius: 8px;               /* Скругление углов */
+    padding: 12px 16px;               /* Внутренние отступы */
+    display: flex;                    /* Flexbox: метка слева, ноты справа */
+    align-items: flex-start;          /* Выравнивание по верхнему краю */
+    gap: 10px;                        /* Расстояние между меткой и нотами */
+    opacity: 0;                       /* Начальное состояние: невидим (для анимации) */
+    transform: translateY(20px);      /* Смещён вниз для анимации появления */
+    transition: opacity 0.5s ease, transform 0.5s ease; /* Плавное появление */
+}
+
+/* JS добавляет этот класс поочерёдно с задержкой 150мс для каждого уровня */
+.pyramid-level.visible {
+    opacity: 1;              /* Полностью виден */
+    transform: translateY(0); /* Вернулся на место */
+}
+
+/* Ширина и цвет каждого уровня — создают форму трапеции */
+.pyramid-level.level-top  { width: 55%;  background: #f0e8de; } /* Верхние ноты: самый узкий, светлый */
+.pyramid-level.level-heart{ width: 75%;  background: #dcc8b4; } /* Сердце: средний, чуть темнее */
+.pyramid-level.level-base { width: 100%; background: #c4a484; } /* База: самый широкий, самый тёмный */
+
+/* Тёмная тема: более глубокие тёплые тона */
+body.dark .pyramid-level.level-top  { background: #3a3028; }
+body.dark .pyramid-level.level-heart{ background: #4a3c2e; }
+body.dark .pyramid-level.level-base { background: #5a4a38; }
+
+/* Метка уровня (Верх / Сердце / База) */
+.level-label {
+    font-family: 'Cormorant Garamond', serif; /* Элегантный шрифт */
+    font-size: 13px;                          /* Небольшой размер */
+    font-weight: 600;                         /* Полужирное */
+    color: #7a5c3a;                           /* Тёплый коричневый цвет */
+    white-space: nowrap;                      /* Не переносится на следующую строку */
+    min-width: 52px;                          /* Минимальная ширина: все метки одного размера */
+}
+
+body.dark .level-label { color: #c4a484; } /* Тёмная тема: светлее */
+
+/* Перечисление нот аромата на данном уровне */
+.level-notes {
+    font-size: 12px;   /* Небольшой размер — второстепенная информация */
+    color: #5c4030;    /* Тёплый коричневый, чуть темнее фона уровня */
+    line-height: 1.5;  /* Межстрочный интервал для читаемости */
+}
+
+body.dark .level-notes { color: #b09878; } /* Тёмная тема: светлее */

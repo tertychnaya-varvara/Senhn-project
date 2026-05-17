@@ -1,0 +1,272 @@
+﻿<!DOCTYPE html>
+<!-- Объявление типа документа HTML5. Указывает браузеру использовать современный стандарт рендеринга. -->
+<html lang="ru">
+<!-- lang="ru" — язык страницы, помогает скринридерам и поисковым системам корректно обрабатывать текст. -->
+<head>
+    <!-- Блок мета-данных: техническая информация о странице, не отображается пользователю. -->
+
+    <meta charset="UTF-8">
+    <meta name="description" content="Пройдите квиз от Senshn и подберите идеальный аромат по вашему характеру, настроению и предпочтениям.">
+
+    <!-- Кодировка UTF-8 — позволяет корректно отображать кириллицу, эмодзи и спецсимволы. -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <!-- Настройка viewport для мобильных устройств:
+         width=device-width — ширина = ширина экрана,
+         initial-scale=1.0 — масштаб по умолчанию 100%,
+         viewport-fit=cover — контент занимает весь экран iPhone X и новее. -->
+
+    <link rel="manifest" href="../../manifest.json">
+    <!-- Подключение манифеста PWA (Progressive Web App):
+         позволяет устанавливать сайт как приложение на телефон.
+         Путь ../../ ведёт из pages/quiz/ в корень, затем в assets/manifest.json. -->
+
+    <meta name="theme-color" content="#c4a484">
+    <!-- Цвет строки браузера на мобильных устройствах (Android Chrome).
+         #c4a484 — бежево-коричневый, основной акцентный цвет бренда Senshn. -->
+
+    <title>Senshn — Подбор аромата</title>
+    <!-- Заголовок вкладки браузера. Отображается также в результатах поиска и закладках. -->
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <!-- Подключение единого файла стилей всего сайта.
+         Путь ../../css/style.css — поднимаемся из pages/quiz/ через pages/ в assets/, затем в css/. -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Подключение шрифтов Google Fonts:
+         - Cormorant Garamond (антиква) — для заголовков и названий, создаёт элегантный стиль
+         - Inter (гротеск) — для основного текста, отличная читаемость на экранах
+         - Caveat (рукописный) — для декоративных акцентов
+         display=swap — сначала показывает системный шрифт, потом подгружает кастомный (ускоряет загрузку). -->
+</head>
+<body>
+    <!-- Тело документа — всё видимое содержимое страницы. -->
+
+    <!-- ==================== ШАПКА САЙТА (HEADER) ==================== -->
+    <header>
+        <!-- Семантический тег шапки. Содержит логотип и кнопки управления.
+             Повторяется на всех страницах сайта для единообразия интерфейса. -->
+        <div class="header-content">
+            <!-- Flex-контейнер шапки: выравнивает логотип по левому краю, кнопки по правому. -->
+
+            <button class="logo-circle" id="themeToggleLogo" aria-label="Переключить тему">
+                <img src="../../images/logo.png" alt="Senshn" class="logo-image">
+            </button>
+            <!-- Кнопка-логотип с двойной функцией:
+                 1. Визуальная — отображает логотип бренда Senshn (круглое изображение).
+                 2. Интерактивная — при клике переключает светлую/тёмную тему через JS.
+                 aria-label — описание для скринридеров (доступность).
+                 id="themeToggleLogo" — привязка обработчика события в main.js. -->
+
+            <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Переключить тему">
+                <div class="theme-icon-wrapper">
+                    <span class="theme-icon"></span>
+                    <!-- Иконка луны/солнца (SVG через CSS background-image).
+                         Меняется автоматически при переключении темы через класс body.dark. -->
+                </div>
+            </button>
+            <!-- Отдельная кнопка переключения темы (дублирует функцию логотипа).
+                 Расположена между логотипом и бургер-меню для удобства доступа. -->
+
+            <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню">
+                <!-- Кнопка «гамбургер-меню» — открывает/закрывает мобильную навигацию.
+                     id="burgerBtn" — обработчик в main.js добавляет/убирает класс .active. -->
+                <div class="burger-icon-wrapper">
+                    <!-- Враппер для CSS-анимации: три полоски → крестик при открытии меню. -->
+                    <div class="burger-lines">
+                        <!-- Контейнер трёх горизонтальных полосок (иконка «бургер»). -->
+                        <div class="burger-line"></div>
+                        <!-- Верхняя полоска. При открытии меню поворачивается на 45° вниз. -->
+                        <div class="burger-line"></div>
+                        <!-- Средняя полоска. При открытии меню исчезает (opacity: 0). -->
+                        <div class="burger-line"></div>
+                        <!-- Нижняя полоска. При открытии меню поворачивается на -45° вверх. -->
+                    </div>
+                </div>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== МОБИЛЬНОЕ МЕНЮ ==================== -->
+    <div class="mobile-menu" id="mobileMenu">
+        <!-- Выдвижная панель навигации. По умолчанию скрыта за левым краем экрана.
+             При клике на бургер получает класс .active и плавно появляется. -->
+        <div class="menu-items">
+            <!-- Список ссылок на все разделы сайта. -->
+
+            <a href="../../../index.html" class="menu-item">главная</a>
+            <!-- Ссылка на главную страницу. ../../../ ведёт из pages/quiz/ → pages/ → assets/ → корень. -->
+
+            <a href="../lab/lab-main.html" class="menu-item">лаборатория</a>
+            <!-- Ссылка на лабораторию ароматов. ../ из quiz/ ведёт в pages/, затем в lab/. -->
+
+            <a href="../auth/login.html" class="menu-item">регистрация</a>
+            <!-- Ссылка на страницу входа/регистрации. -->
+
+            <a href="../cart.html" class="menu-item">корзина<span class="cart-badge"></span></a>
+            <!-- Ссылка на корзину. <span class="cart-badge"> — счётчик товаров:
+                 появляется автоматически через JS когда в корзине есть товары. -->
+
+            <a href="../blog/blog-main.html" class="menu-item">блог</a>
+            <!-- Ссылка на главную страницу блога о парфюмерии. -->
+
+            <a href="quiz-main.html" class="menu-item">квиз</a>
+            <!-- Ссылка на текущую страницу (квиз подбора аромата). -->
+
+            <a href="#" class="menu-item" id="profileLink">профиль</a>
+            <!-- Ссылка на профиль пользователя. href="#" — заглушка.
+                 JS в main.js динамически меняет ссылку:
+                 если авторизован → user-dashboard.html, иначе → login.html. -->
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <!-- Полупрозрачный тёмный фон, который появляется поверх контента при открытом меню.
+         Клик по нему закрывает мобильное меню (обработчик в main.js).
+         z-index ниже меню, но выше основного контента. -->
+
+    <!-- ==================== ОСНОВНОЕ СОДЕРЖИМОЕ ==================== -->
+    <main>
+        <!-- Семантический тег основного контента. Уникален для каждой страницы.
+             Помогает поисковым системам определить главный контент страницы. -->
+
+        <div class="container">
+            <!-- Контейнер-обёртка: ограничивает максимальную ширину,
+                 центрирует контент и добавляет боковые отступы на мобильных. -->
+
+            <!-- ==================== СЕКЦИЯ КВИЗА ==================== -->
+            <div class="quiz-section" id="quizSection">
+                <!-- Основная секция квиза. Видна во время прохождения вопросов.
+                     При показе результата скрывается (JS убирает display через style). -->
+
+                <div class="quiz-header">
+                    <!-- Заголовочный блок квиза с названием и описанием. -->
+
+                    <h1 class="quiz-title">Подбор аромата</h1>
+                    <!-- Главный заголовок страницы (h1 — один на страницу, важно для SEO).
+                         Стиль: Cormorant Garamond, крупный размер, элегантное начертание. -->
+
+                    <p class="quiz-subtitle">Ответьте на 4 вопроса — мы подберём ваш аромат</p>
+                    <!-- Подзаголовок: кратко объясняет пользователю что его ждёт.
+                         4 вопроса — константа, задана в функции initQuiz() в main.js. -->
+                </div>
+
+                <div class="quiz-progress-bar">
+                    <!-- Полоса прогресса квиза (серый фон, внутри — заполняющаяся полоска).
+                         Показывает пользователю насколько он продвинулся. -->
+
+                    <div class="quiz-progress-fill" id="quizProgressFill" style="width: 0%"></div>
+                    <!-- Заполняющаяся часть полосы прогресса (акцентный цвет).
+                         Ширина меняется JS-ом: после каждого ответа = (текущий вопрос / 4) * 100%.
+                         style="width: 0%" — начальное состояние (0% до первого ответа). -->
+                </div>
+
+                <div class="quiz-progress-text" id="quizProgressText">Вопрос 1 из 4</div>
+                <!-- Текстовое отображение прогресса («Вопрос 2 из 4» и т.д.).
+                     Обновляется JS-ом синхронно с полосой прогресса.
+                     id="quizProgressText" — привязка для обновления текста в main.js. -->
+
+                <div id="quizQuestionBlock"></div>
+                <!-- Контейнер для динамически генерируемых вопросов квиза.
+                     Изначально пустой — JS (функция initQuiz() в main.js) вставляет сюда HTML:
+                     текст вопроса и кнопки-варианты ответа (.quiz-answer-btn).
+                     При переходе к следующему вопросу содержимое заменяется. -->
+            </div>
+
+            <!-- ==================== СЕКЦИЯ РЕЗУЛЬТАТА ==================== -->
+            <div class="quiz-result" id="quizResult" style="display:none">
+                <!-- Блок с результатом квиза. Скрыт по умолчанию (display:none).
+                     После ответа на последний вопрос JS показывает его и скрывает #quizSection. -->
+
+                <p class="quiz-result-label">Ваш аромат</p>
+                <!-- Надпись-метка над результатом. Маленький текст, акцентный цвет. -->
+
+                <h2 class="quiz-result-title">Мы подобрали для вас</h2>
+                <!-- Заголовок результата. h2 — уровень ниже h1, правильная иерархия. -->
+
+                <div class="quiz-result-card" id="quizResultCard"></div>
+                <!-- Карточка рекомендованного аромата — генерируется JS-ом на основе ответов.
+                     Содержит: фото товара, название, цену, описание, кнопку «В корзину».
+                     Алгоритм подбора: каждый ответ добавляет очки категории (wood/citrus/floral/oriental),
+                     побеждает категория с наибольшим счётом, берётся первый товар из неё. -->
+
+                <button class="quiz-restart-btn" id="quizRestartBtn">Пройти снова</button>
+                <!-- Кнопка перезапуска квиза. При клике JS:
+                     1. Скрывает #quizResult, показывает #quizSection
+                     2. Сбрасывает счётчики и прогресс
+                     3. Отображает первый вопрос заново -->
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ==================== ПОДВАЛ САЙТА (FOOTER) ==================== -->
+    <footer>
+        <!-- Семантический тег подвала. Содержит контакты и копирайт.
+             Одинаков на всех страницах сайта. -->
+
+        <div class="footer-logo-mini">Senshn</div>
+        <!-- Мини-версия логотипа бренда в текстовом виде (без изображения).
+             Шрифт Cormorant Garamond, небольшой размер. -->
+
+        <div class="contacts-grid">
+            <!-- Сетка контактных иконок (6 штук в 2 ряда по 3).
+                 Каждый элемент — ссылка с иконкой и подписью. -->
+
+            <a class="contact-icon-wrapper" href="tel:+78005553535">
+                <!-- Ссылка на звонок. href="tel:..." — на мобильных открывает приложение телефона. -->
+                <div class="contact-circle"><span class="contact-icon contact-icon-phone" aria-hidden="true"></span></div>
+                <!-- Круглая иконка телефона (SVG через CSS mask-image). aria-hidden — скрыто от скринридеров,
+                     так как смысл передаётся текстом ниже. -->
+                <div class="contact-label">телефон</div>
+                <!-- Текстовая подпись под иконкой. -->
+            </a>
+
+            <a class="contact-icon-wrapper" href="mailto:hello@senshn.ru">
+                <!-- Ссылка на email. href="mailto:..." — открывает почтовый клиент. -->
+                <div class="contact-circle"><span class="contact-icon contact-icon-email" aria-hidden="true"></span></div>
+                <div class="contact-label">email</div>
+            </a>
+
+            <a class="contact-icon-wrapper" href="https://yandex.ru/maps/?text=%D0%90%D0%BB%D1%8C%D0%BC%D0%B5%D1%82%D1%8C%D0%B5%D0%B2%D1%81%D0%BA%2C+%D1%83%D0%BB.+%D0%9C%D0%B8%D1%80%D0%B0%2C+10" target="_blank" rel="noopener">
+                <!-- Ссылка на Яндекс.Карты с адресом магазина (Альметьевск, ул. Мира, 10).
+                     target="_blank" — открывает в новой вкладке.
+                     rel="noopener" — защита от уязвимости window.opener. -->
+                <div class="contact-circle"><span class="contact-icon contact-icon-address" aria-hidden="true"></span></div>
+                <div class="contact-label">адрес</div>
+            </a>
+
+            <a class="contact-icon-wrapper" href="https://wa.me/78005553535" target="_blank" rel="noopener">
+                <!-- Ссылка на WhatsApp. wa.me — официальный сервис для открытия чата. -->
+                <div class="contact-circle"><span class="contact-icon contact-icon-whatsapp" aria-hidden="true"></span></div>
+                <div class="contact-label">whatsapp</div>
+            </a>
+
+            <a class="contact-icon-wrapper" href="https://www.instagram.com/zxc_fghj_qwerty?igsh=MXhkeHdmMDN2NnYyYQ%3D%3D&utm_source=qr" target="_blank" rel="noopener">
+                <!-- Ссылка на профиль Instagram бренда. -->
+                <div class="contact-circle"><span class="contact-icon contact-icon-instagram" aria-hidden="true"></span></div>
+                <div class="contact-label">instagram</div>
+            </a>
+
+            <a class="contact-icon-wrapper" href="https://t.me/senhn" target="_blank" rel="noopener">
+                <!-- Ссылка на Telegram-канал бренда. -->
+                <div class="contact-circle"><span class="contact-icon contact-icon-telegram" aria-hidden="true"></span></div>
+                <div class="contact-label">telegram</div>
+            </a>
+        </div>
+
+        <div class="email-footer">hello@senshn.ru</div>
+        <!-- Email адрес службы поддержки в текстовом виде (для быстрого копирования). -->
+
+        <div class="footer-bottom">© 2026 Senshn — осознанный выбор ароматов</div>
+        <!-- Строка копирайта с годом, названием бренда и слоганом. -->
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <!-- Подключение основного JS файла.
+         Инициализирует: тему, бургер-меню, общие элементы, функцию initQuiz() для этой страницы.
+         Путь ../../js/main.js — из pages/quiz/ поднимаемся в assets/, затем в js/. -->
+</body>
+</html>

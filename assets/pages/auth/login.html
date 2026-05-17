@@ -1,0 +1,276 @@
+﻿<!DOCTYPE html>
+<!-- Объявление типа документа HTML5 - указывает браузеру использовать современный стандарт рендеринга -->
+
+<html lang="ru">
+<!-- Корневой элемент документа с указанием русского языка для поисковых систем и скринридеров -->
+
+<head>
+    <!-- Блок мета-информации страницы, не отображается визуально -->
+    
+    <meta charset="UTF-8">
+    <meta name="description" content="Войдите или зарегистрируйтесь на Senshn, чтобы сохранять ароматы и отслеживать заказы.">
+
+    <!-- Установка кодировки UTF-8 для корректного отображения всех символов (кириллица, эмодзи, спецсимволы) -->
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#c4a484">
+    <!-- Настройки адаптивного дизайна для мобильных устройств:
+         - width=device-width: ширина равна ширине экрана
+         - initial-scale=1.0: начальный масштаб 100%
+         - maximum-scale=1.0: ограничение максимального масштаба
+         - user-scalable=yes: разрешение масштабирования пользователем
+         - viewport-fit=cover: заполнение области безопасной зоны (для iPhone X+ с "чёлкой") -->
+    
+    <title>Senshn — Вход / Регистрация</title>
+    <!-- Заголовок вкладки браузера, отображается в истории и результатах поиска -->
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <!-- Подключение внешнего CSS-файла со стилями (поднимаемся на 2 уровня вверх, затем папка css) -->
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Подключение шрифтов от Google Fonts:
+         - Cormorant Garamond (элегантный антиквенный шрифт для заголовков) - все начертания от 400 до 700
+         - Inter (современный гротеск для основного текста) - начертания 300,400,500,600
+         - Caveat (рукописный для акцентов и декоративных элементов) - начертания 400,500,600 -->
+</head>
+
+<body>
+    <!-- Тело документа - всё видимое содержимое страницы -->
+    
+    <header>
+        <!-- Шапка сайта с логотипом и навигацией -->
+        <div class="header-content">
+            <!-- Гибкий контейнер для элементов шапки (логотип слева, бургер справа) -->
+            <button class="logo-circle" id="themeToggleLogo" aria-label="Переключить тему"><img src="../../images/logo.png" alt="Senshn" class="logo-image"></button>
+            <!-- Кнопка-логотип с буквой S:
+                 - class="logo-circle": стилизованный круглый элемент с тенями и градиентом
+                 - id="themeToggleLogo": идентификатор для переключения светлой/темной темы
+                 - внутри <span>S</span>: буква S как символ бренда Senshn -->
+            
+            <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Переключить тему"><div class="theme-icon-wrapper"><span class="theme-icon"></span></div></button>
+            <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню">
+                <!-- Кнопка бургер-меню для мобильных устройств (появляется при ширине экрана ≤ 768px) -->
+                <div class="burger-icon-wrapper">
+                    <!-- Обертка для иконки бургера (нужна для правильной анимации) -->
+                    <div class="burger-lines">
+                        <!-- Контейнер для трех горизонтальных линий -->
+                        <div class="burger-line"></div>
+                        <!-- Верхняя линия бургер-меню -->
+                        <div class="burger-line"></div>
+                        <!-- Средняя линия -->
+                        <div class="burger-line"></div>
+                        <!-- Нижняя линия -->
+                    </div>
+                </div>
+            </button>
+        </div>
+    </header>
+    
+    <div class="mobile-menu" id="mobileMenu">
+        <!-- Выезжающее мобильное меню (скрыто по умолчанию, появляется при клике на бургер) -->
+        <div class="menu-items">
+            <!-- Вертикальный список пунктов меню -->
+            <a href="../../../index.html" class="menu-item">главная</a>
+            <!-- Ссылка на главную страницу (поднимаемся на 2 уровня вверх) -->
+            
+            <a href="../lab/lab-main.html" class="menu-item">лаборатория</a>
+            <!-- Ссылка на страницу лаборатории (на уровень выше, затем папка lab) -->
+            
+            <a href="login.html" class="menu-item">регистрация</a>
+            <!-- Ссылка на текущую страницу входа (активный пункт меню) -->
+            
+            <a href="../cart.html" class="menu-item">корзина<span class="cart-badge"></span></a>
+            <!-- Ссылка на страницу корзины (на уровень выше) -->
+            
+            <a href="../blog/blog-main.html" class="menu-item">блог</a>
+            <!-- Ссылка на главную блога (на уровень выше, затем папка blog) -->
+            
+            <a href="../quiz/quiz-main.html" class="menu-item">квиз</a>
+            <a href="#" class="menu-item" id="profileLink">профиль</a>
+            <!-- Ссылка на профиль (href="#" - временная заглушка, реальная навигация через JavaScript) -->
+        </div>
+    </div>
+    
+    <div class="overlay" id="overlay"></div>
+    <!-- Полупрозрачное затемнение фона (background-color: rgba(0,0,0,0.5))
+         - появляется при открытом мобильном меню
+         - клик по оверлею закрывает меню
+         - предотвращает взаимодействие с основным содержимым страницы -->
+    
+    <main>
+        <!-- Основное уникальное содержимое страницы -->
+        <div class="container">
+            <!-- Центрирующий контейнер с ограничением максимальной ширины (обычно 1200px) и отступами -->
+            
+            <div class="auth-section">
+                <!-- Секция аутентификации - содержит форму входа и тестовые данные -->
+                <h1 class="auth-title">Регистрация / вход</h1>
+                <!-- Главный заголовок страницы H1 (важен для SEO) -->
+                
+                <form class="auth-form" id="authForm">
+                    <!-- Форма для отправки данных авторизации/регистрации
+                         - class="auth-form": стили для карточки формы (фон, тени, скругления)
+                         - id="authForm": идентификатор для обработки submit через JavaScript -->
+                    
+                    <div class="form-group">
+                        <!-- Группа полей формы (обертка для метки и поля ввода) -->
+                        <label for="email" class="form-label">Электронная почта</label>
+                        <!-- Текстовая метка для поля email, атрибут for связывает с id="email" -->
+                        
+                        <input type="email" id="email" class="form-input" placeholder="mail@example.com">
+                        <!-- Поле ввода email:
+                             - type="email": встроенная валидация формата email
+                             - id="email": уникальный идентификатор
+                             - placeholder: подсказка-пример внутри поля
+                             - class="form-input": стили для всех полей ввода -->
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password" class="form-label">Пароль</label>
+                        <!-- Метка для поля пароля -->
+                        
+                        <input type="password" id="password" class="form-input" placeholder="Введите пароль">
+                        <!-- Поле ввода пароля:
+                             - type="password": символы скрываются звездочками/точками
+                             - placeholder: текст-подсказка внутри поля -->
+                    </div>
+                    
+                    <div class="form-group checkbox-group">
+                        <!-- Группа для чекбокса "я не робот" -->
+                        <label class="checkbox-label">
+                            <!-- Кастомная метка для чекбокса (скрывает стандартный чекбокс и рисует свой) -->
+                            <input type="checkbox" id="captcha" class="checkbox-input">
+                            <!-- Скрытый нативный чекбокс (opacity: 0) -->
+                            
+                            <span class="checkbox-custom"></span>
+                            <!-- Кастомный визуальный чекбокс (рисуется через CSS ::before и ::after) -->
+                            
+                            <span>я не робот</span>
+                            <!-- Текст рядом с чекбоксом -->
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="auth-submit-btn">завершить</button>
+                    <!-- Кнопка отправки формы:
+                         - type="submit": при клике вызывает событие submit формы
+                         - класс для стилизации кнопки (фон, анимация при наведении) -->
+                </form>
+                
+                <div class="test-credentials">
+                    <!-- Блок с тестовыми учетными записями для удобного тестирования -->
+                    <h3 class="credentials-title title-with-icon"><span class="ui-icon icon-clipboard" aria-hidden="true"></span>Тестовые учётные записи</h3>
+                    <!-- Заголовок третьего уровня с локальной SVG-иконкой списка -->
+                    
+                    <div class="credentials-list">
+                        <!-- Контейнер для списка тестовых аккаунтов -->
+                        
+                        <div class="credential-item" data-email="user@senshn.ru" data-password="user123">
+                            <!-- Карточка обычного пользователя:
+                                 - data-email: кастомный атрибут с email для автозаполнения
+                                 - data-password: кастомный атрибут с паролем
+                                 - при клике JavaScript заполнит форму этими данными -->
+                            
+                            <span class="cred-role title-with-icon"><span class="ui-icon icon-user" aria-hidden="true"></span>Пользователь:</span>
+                            <!-- Роль пользователя с локальной SVG-иконкой человека -->
+                            
+                            <span class="cred-email">user@senshn.ru</span>
+                            <!-- Отображение email для копирования -->
+                            
+                            <span class="cred-pass">пароль: user123</span>
+                            <!-- Отображение пароля в открытом виде (только для тестов) -->
+                        </div>
+                        
+                        <div class="credential-item" data-email="admin@senshn.ru" data-password="admin456">
+                            <!-- Карточка администратора:
+                                 - data-email: email администратора
+                                 - data-password: пароль администратора
+                                 - при клике также заполнит форму -->
+                            
+                            <span class="cred-role title-with-icon"><span class="ui-icon icon-crown" aria-hidden="true"></span>Администратор:</span>
+                            <!-- Роль администратора с локальной SVG-иконкой короны -->
+                            
+                            <span class="cred-email">admin@senshn.ru</span>
+                            <!-- Email администратора -->
+                            
+                            <span class="cred-pass">пароль: admin456</span>
+                            <!-- Пароль администратора -->
+                        </div>
+                    </div>
+                    
+                    <p class="credentials-hint title-with-icon"><span class="ui-icon icon-lightbulb" aria-hidden="true"></span>Нажмите на запись, чтобы заполнить форму</p>
+                    <!-- Подсказка с локальной SVG-иконкой лампочки о том, что клик по тестовой записи заполнит форму -->
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <!-- Подвал сайта с контактами и копирайтом -->
+        <div class="footer-logo-mini">Senshn</div>
+        <!-- Уменьшенная версия логотипа бренда в подвале -->
+        
+        <div class="contacts-grid">
+            <!-- Сетка контактных иконок (адаптивная: от 2 до 6 колонок в зависимости от экрана) -->
+            
+            <div class="contact-icon-wrapper">
+                <!-- Обертка для одного контактного элемента -->
+                <div class="contact-circle"><span class="contact-icon contact-icon-phone" aria-hidden="true"></span></div>
+                <!-- Круглая SVG-иконка телефона -->
+                <div class="contact-label">телефон</div>
+                <!-- Текстовая подпись под иконкой -->
+            </div>
+            
+            <div class="contact-icon-wrapper">
+                <div class="contact-circle"><span class="contact-icon contact-icon-email" aria-hidden="true"></span></div>
+                <!-- Иконка конверта для email -->
+                <div class="contact-label">email</div>
+            </div>
+            
+            <div class="contact-icon-wrapper">
+                <div class="contact-circle"><span class="contact-icon contact-icon-address" aria-hidden="true"></span></div>
+                <!-- Иконка геометки для адреса -->
+                <div class="contact-label">адрес</div>
+            </div>
+            
+            <div class="contact-icon-wrapper">
+                <div class="contact-circle"><span class="contact-icon contact-icon-whatsapp" aria-hidden="true"></span></div>
+                <!-- Иконка телефона для WhatsApp -->
+                <div class="contact-label">whatsapp</div>
+            </div>
+            
+            <div class="contact-icon-wrapper">
+                <div class="contact-circle"><span class="contact-icon contact-icon-instagram" aria-hidden="true"></span></div>
+                <!-- Иконка камеры для Instagram -->
+                <div class="contact-label">instagram</div>
+            </div>
+            
+            <div class="contact-icon-wrapper">
+                <div class="contact-circle"><span class="contact-icon contact-icon-telegram" aria-hidden="true"></span></div>
+                <!-- Иконка облачка чата для Telegram -->
+                <div class="contact-label">telegram</div>
+            </div>
+        </div>
+        
+        <div class="email-footer">hello@senshn.ru</div>
+        <!-- Конкретный контактный email для поддержки пользователей -->
+        
+        <div class="footer-bottom">© 2026 Senshn — осознанный выбор ароматов</div>
+        <!-- Строка копирайта с годом, названием бренда и слоганом -->
+    </footer>
+    
+    <script src="../../js/main.js"></script>
+    <!-- Подключение основного JavaScript файла, который должен содержать:
+         - Обработчик отправки формы (проверка email/пароля, captcha)
+         - Функцию заполнения формы при клике на тестовую запись
+         - Переключение темы (светлая/темная)
+         - Работу мобильного меню (открытие/закрытие)
+         - Сохранение данных авторизации в localStorage/sessionStorage
+         - Перенаправление на профиль после успешного входа -->
+</body>
+
+</html>
+<!-- Конец HTML-документа -->
+

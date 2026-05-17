@@ -1,0 +1,275 @@
+﻿
+<!DOCTYPE html>
+<!-- Объявляет тип документа как HTML5. Без этой строки браузер может включить "quirks mode" (устаревший режим совместимости), что приведет к неправильной верстке. -->
+
+<html lang="ru">
+<!-- Корневой элемент документа. Атрибут lang="ru" указывает браузеру и поисковым системам, что основной язык страницы — русский. Это важно для скринридеров и SEO. -->
+
+<head>
+    <!-- Контейнер для метаданных страницы (техническая информация, не отображается на экране). -->
+
+    <meta charset="UTF-8">
+    <meta name="description" content="Senshn — платформа-агрегатор парфюмерии. Откройте мир ароматов: цветочные, восточные, цитрусовые и древесные парфюмы от ведущих брендов.">
+
+    <!-- Устанавливает кодировку страницы как Unicode UTF-8. Позволяет корректно отображать любые символы: русские буквы, эмодзи (✨, 📸) и спецсимволы. -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <link rel="manifest" href="assets/manifest.json">
+    <meta name="theme-color" content="#c4a484">
+    <!-- Настройка области просмотра (viewport) для мобильных устройств:
+         - width=device-width: ширина = ширина экрана устройства.
+         - initial-scale=1.0: масштаб при загрузке 100%.
+         - maximum-scale=1.0: запрещает ручное увеличение (иногда для дизайна, но user-scalable=yes его разрешает — здесь небольшое противоречие).
+         - user-scalable=yes: пользователь может масштабировать (доступность).
+         - viewport-fit=cover: для iPhone X+ — чтобы контент был и под "ушами" (в безопасной зоне). -->
+
+    <title>Senshn — Платформа-агрегатор парфюмерии</title>
+    <!-- Заголовок вкладки браузера. Отображается в истории, закладках и результатах поиска. -->
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Подключает внешний CSS-файл со стилями (расположен в папке css, имя style.css). -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Подключает шрифты от Google Fonts:
+         - Cormorant Garamond (с засечками, элегантный) для заголовков.
+         - Inter (современный гротеск) для основного текста.
+         - Caveat (рукописный) для акцентов.
+         Разные начертания (weight) от 300 до 700. -->
+</head>
+
+<body>
+    <!-- Тело документа: всё, что видит пользователь на странице. -->
+
+    <div class="onboarding-overlay" id="onboardingOverlay">
+        <div class="onboarding-content">
+            <img src="assets/images/logo.png" class="onboarding-logo" alt="Senshn">
+            <div class="onboarding-brand">Senshn</div>
+            <div class="onboarding-typewriter" id="onboardingText"></div>
+            <div class="onboarding-skip" id="onboardingSkip">войти →</div>
+        </div>
+    </div>
+
+    <header>
+        <!-- Шапка сайта (навигация, логотип, бургер-меню). -->
+
+        <div class="header-content">
+            <!-- Блок-обёртка для контента шапки. -->
+
+            <button class="logo-circle" id="themeToggleLogo" aria-label="Переключить тему"><img src="assets/images/logo.png" alt="Senshn" class="logo-image"></button>
+            <!-- Кнопка-логотип (буква S в круге). 
+                 class="logo-circle" — для стилизации.
+                 id="themeToggleLogo" — уникальный идентификатор, чтобы через JS повесить переключение темы (светлая/тёмная). -->
+
+            <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Переключить тему"><div class="theme-icon-wrapper"><span class="theme-icon"></span></div></button>
+            <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню">
+                <!-- Кнопка для открытия мобильного меню ("бургера"). -->
+
+                <div class="burger-icon-wrapper">
+                    <!-- Враппер для анимации иконки бургера. -->
+
+                    <div class="burger-lines">
+                        <!-- Контейнер для трёх горизонтальных полосок. -->
+
+                        <div class="burger-line"></div>
+                        <div class="burger-line"></div>
+                        <div class="burger-line"></div>
+                        <!-- Три полоски — стандартная иконка "гамбургер-меню". -->
+                    </div>
+                </div>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <!-- Блок мобильного меню (изначально скрыт, появляется по клику на бургер). -->
+
+        <div class="menu-items">
+            <!-- Список пунктов меню. -->
+
+            <a href="index.html" class="menu-item">главная</a>
+            <!-- Ссылка на главную страницу (обычно текущая). -->
+
+            <a href="assets/pages/lab/lab-main.html" class="menu-item">лаборатория</a>
+            <!-- Ссылка на раздел "лаборатория" (эксперименты с ароматами). -->
+
+            <a href="assets/pages/auth/login.html" class="menu-item">регистрация</a>
+            <!-- Ссылка на страницу входа/регистрации. -->
+
+            <a href="assets/pages/cart.html" class="menu-item">корзина<span class="cart-badge"></span></a>
+            <!-- Ссылка на корзину покупок. -->
+
+            <a href="assets/pages/blog/blog-main.html" class="menu-item">блог</a>
+            <!-- Ссылка на главную блога. -->
+
+            <a href="assets/pages/quiz/quiz-main.html" class="menu-item">квиз</a>
+            <a href="#" class="menu-item" id="profileLink">профиль</a>
+            <!-- Ссылка на профиль пользователя (пока заглушка href="#"). id для JS. -->
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <!-- Затемнение (overlay), которое накрывает основной контент при открытом мобильном меню.
+         Клик по нему закрывает меню. -->
+
+    <main>
+        <!-- Основной контент страницы (уникальный для каждой страницы). -->
+
+        <div class="slider-section">
+            <!-- Секция с каруселью (слайдером). -->
+
+            <div class="slider-wrapper">
+                <!-- Враппер для кнопок и трека слайдера. -->
+
+                <div class="slider-track" id="sliderTrack">
+                    <!-- "Дорожка", внутри которой лежат все слайды в ряд. JS будет сдвигать её, чтобы показывать нужный слайд. -->
+
+                    <div class="slide">
+                        <!-- Первый слайд: локальная фотография товара и текст поверх изображения. -->
+                        <img class="slide-image" src="assets/images/products/santal_royal.jpg" alt="Santal Royal" loading="lazy">
+                        <!-- Фото товара хранится локально, чтобы слайдер не зависел от внешних ссылок. -->
+                        <div class="slide-content">
+                            <p class="slide-placeholder"><span class="ui-icon icon-sparkles" aria-hidden="true"></span> новинка</p>
+                            <p class="slide-title">Santal Royal</p>
+                            <p class="slide-subtitle">древесный эликсир с восточным акцентом</p>
+                        </div>
+                    </div>
+
+                    <div class="slide">
+                        <img class="slide-image" src="assets/images/products/bergamot_sunrise.jpg" alt="Bergamot Sunrise" loading="lazy">
+                        <div class="slide-content">
+                            <p class="slide-placeholder"><span class="ui-icon icon-sparkles" aria-hidden="true"></span> новинка</p>
+                            <p class="slide-title">Bergamot Sunrise</p>
+                            <p class="slide-subtitle">свежесть бергамота и грейпфрута</p>
+                        </div>
+                    </div>
+
+                    <div class="slide">
+                        <img class="slide-image" src="assets/images/products/rose_noir.jpg" alt="Rose Noir" loading="lazy">
+                        <div class="slide-content">
+                            <p class="slide-placeholder"><span class="ui-icon icon-sparkles" aria-hidden="true"></span> новинка</p>
+                            <p class="slide-title">Rose Noir</p>
+                            <p class="slide-subtitle">тёмная роза, пачули и чёрная смородина</p>
+                        </div>
+                    </div>
+
+                    <div class="slide">
+                        <img class="slide-image" src="assets/images/products/jasmine_bloom.jpg" alt="Jasmine Bloom" loading="lazy">
+                        <div class="slide-content">
+                            <p class="slide-placeholder"><span class="ui-icon icon-sparkles" aria-hidden="true"></span> новинка</p>
+                            <p class="slide-title">Jasmine Bloom</p>
+                            <p class="slide-subtitle">нежный цветочный букет с белыми нотами</p>
+                        </div>
+                    </div>
+
+                    <div class="slide">
+                        <img class="slide-image" src="assets/images/products/amber_oud.jpg" alt="Amber Oud" loading="lazy">
+                        <div class="slide-content">
+                            <p class="slide-placeholder"><span class="ui-icon icon-sparkles" aria-hidden="true"></span> новинка</p>
+                            <p class="slide-title">Amber Oud</p>
+                            <p class="slide-subtitle">амбра, уд и шафран в восточной композиции</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="slider-btn prev" id="prevSlide" aria-label="Предыдущий слайд">‹</button>
+                <!-- Кнопка "назад" (предыдущий слайд). Символ ‹ — это левая угловая скобка. -->
+
+                <button class="slider-btn next" id="nextSlide" aria-label="Следующий слайд">›</button>
+                <!-- Кнопка "вперёд" (следующий слайд). -->
+            </div>
+
+            <div class="slider-dots" id="sliderDots"></div>
+            <!-- Контейнер для точек (индикаторов) текущего слайда. JS заполнит его динамически. -->
+        </div>
+
+        <div class="container">
+            <!-- Общий контейнер-обёртка для центрирования контента. -->
+
+            <div class="about-section">
+                <!-- Секция "о нас". -->
+
+                <h2 class="about-title">о нас</h2>
+                <!-- Заголовок второго уровня (h2). -->
+
+                <div class="about-text">Senshn — цифровая платформа-агрегатор, объединяющая проверенных поставщиков парфюмерии.</div>
+                <!-- Текстовый блок с описанием. -->
+
+                <button class="blog-btn button-with-icon" id="blogRedirectBtn"><span class="ui-icon icon-book" aria-hidden="true"></span>в блог</button>
+                <!-- Кнопка-ссылка на блог (через JS или атрибут). Локальная SVG-иконка книги для наглядности. -->
+            </div>
+
+            <div class="team-section">
+                <!-- Секция команды. -->
+
+                <div class="team-grid">
+                    <!-- Сетка из карточек сотрудников. -->
+
+                    <div class="team-card"><div class="avatar-photo"><img src="assets/images/team/anna-vorontsova.jpg" alt="Анна Воронцова"></div><div class="team-name">Анна Воронцова</div><div class="team-role">парфюмер-селекционер</div><div class="team-desc">Создаёт уникальные композиции, 8 лет в нишевой парфюмерии</div></div>
+                    <!-- Карточка 1: локальное фото сотрудника, имя, роль и краткое описание. -->
+
+                    <div class="team-card"><div class="avatar-photo"><img src="assets/images/team/mark-delone.jpg" alt="Марк Делоне"></div><div class="team-name">Марк Делоне</div><div class="team-role">селекционер ароматов</div><div class="team-desc">Эксперт по винтажным нотам</div></div>
+                    <!-- Карточка 2: локальное фото сотрудника, имя, роль и краткое описание. -->
+
+                    <div class="team-card"><div class="avatar-photo"><img src="assets/images/team/elena-grishina.jpg" alt="Елена Гришина"></div><div class="team-name">Елена Гришина</div><div class="team-role">нюхач-эксперт</div><div class="team-desc">Разбирает пирамиды нот</div></div>
+                    <!-- Карточка 3: локальное фото сотрудника, имя, роль и краткое описание. -->
+
+                    <div class="team-card"><div class="avatar-photo"><img src="assets/images/team/kirill-samoylov.jpg" alt="Кирилл Самойлов"></div><div class="team-name">Кирилл Самойлов</div><div class="team-role">креативный дизайнер</div><div class="team-desc">Автор визуальной концепции Senshn</div></div>
+                    <!-- Карточка 4: локальное фото сотрудника, имя, роль и краткое описание. -->
+                </div>
+            </div>
+
+            <div class="map-block">
+                <!-- Блок с картой и информацией о расположении. -->
+
+                <div class="map-placeholder">
+                    <!-- Контейнер для встроенной карты. Внутри iframe от Яндекс.Карт с поиском по нужному адресу. -->
+
+                    <iframe
+                        class="map-frame"
+                        src="https://yandex.ru/map-widget/v1/?text=%D0%B3.%D0%90%D0%BB%D1%8C%D0%BC%D0%B5%D1%82%D1%8C%D0%B5%D0%B2%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%9C%D0%B8%D1%80%D0%B0%2C%2010&z=16"
+                        title="Карта: г. Альметьевск, ул. Мира, д. 10"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen>
+                    </iframe>
+                    <!-- loading="lazy" откладывает загрузку карты до момента, когда пользователь приблизится к блоку. -->
+                </div>
+                <!-- Реальная карта с адресом: г. Альметьевск, ул. Мира, д. 10. -->
+
+                <div class="map-info"><p>наш адрес: г. Альметьевск, ул. Мира, д. 10. Будем рады вашему отзыву</p><a href="https://2gis.ru/search/%D0%B3.%D0%90%D0%BB%D1%8C%D0%BC%D0%B5%D1%82%D1%8C%D0%B5%D0%B2%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%9C%D0%B8%D1%80%D0%B0%2C%2010" class="map-link" id="mapLink" target="_blank" rel="noopener noreferrer">открыть в 2gis →</a></div>
+                <!-- Текст с адресом и внешняя ссылка на поиск этого адреса в 2GIS. target="_blank" открывает карту в новой вкладке. -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <!-- Подвал сайта (контакты, копирайт). -->
+
+        <div class="footer-logo-mini">Senshn</div>
+        <!-- Уменьшенное текстовое лого в подвале. -->
+
+        <div class="contacts-grid">
+            <!-- Сетка иконок контактов. -->
+
+            <a class="contact-icon-wrapper" href="tel:+78005553535"><div class="contact-circle"><span class="contact-icon contact-icon-phone" aria-hidden="true"></span></div><div class="contact-label">телефон</div></a>
+            <a class="contact-icon-wrapper" href="mailto:hello@senshn.ru"><div class="contact-circle"><span class="contact-icon contact-icon-email" aria-hidden="true"></span></div><div class="contact-label">email</div></a>
+            <a class="contact-icon-wrapper" href="https://yandex.ru/maps/?text=%D0%90%D0%BB%D1%8C%D0%BC%D0%B5%D1%82%D1%8C%D0%B5%D0%B2%D1%81%D0%BA%2C+%D1%83%D0%BB.+%D0%9C%D0%B8%D1%80%D0%B0%2C+10" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-address" aria-hidden="true"></span></div><div class="contact-label">адрес</div></a>
+            <a class="contact-icon-wrapper" href="https://wa.me/78005553535" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-whatsapp" aria-hidden="true"></span></div><div class="contact-label">whatsapp</div></a>
+            <a class="contact-icon-wrapper" href="https://www.instagram.com/zxc_fghj_qwerty?igsh=MXhkeHdmMDN2NnYyYQ%3D%3D&utm_source=qr" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-instagram" aria-hidden="true"></span></div><div class="contact-label">instagram</div></a>
+            <a class="contact-icon-wrapper" href="https://t.me/senhn" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-telegram" aria-hidden="true"></span></div><div class="contact-label">telegram</div></a>
+        </div>
+
+        <div class="email-footer">hello@senshn.ru</div>
+        <!-- Электронная почта для связи. -->
+
+        <div class="footer-bottom">© 2026 Senshn — осознанный выбор ароматов</div>
+        <!-- Копирайт и год. Символ © — знак охраны авторского права. -->
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <!-- Подключение основного JavaScript-файла (навигация, слайдер, тема, бургер-меню). -->
+</body>
+</html>
+

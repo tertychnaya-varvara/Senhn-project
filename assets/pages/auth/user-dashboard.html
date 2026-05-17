@@ -1,0 +1,225 @@
+﻿<!DOCTYPE html>
+<!-- Указывает тип документа как HTML5, чтобы браузер правильно интерпретировал страницу -->
+<html lang="ru">
+<!-- Корневой элемент HTML-документа, атрибут lang="ru" указывает, что язык страницы русский (для поисковиков и скринридеров) -->
+
+<head>
+    <!-- Блок заголовка, содержит метаданные страницы, не отображается в окне браузера -->
+    <meta charset="UTF-8">
+    <meta name="description" content="Личный кабинет Senshn: история заказов, избранные ароматы и настройки профиля.">
+
+    <!-- Устанавливает кодировку UTF-8 для корректного отображения всех символов (кириллица, спецсимволы) -->
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#c4a484">
+    <!-- Настройки адаптивного дизайна для мобильных устройств:
+         - width=device-width: ширина равна ширине экрана устройства
+         - initial-scale=1.0: начальный масштаб 100%
+         - maximum-scale=1.0: максимальный масштаб (запрещает сильное увеличение)
+         - user-scalable=yes: пользователь может масштабировать страницу
+         - viewport-fit=cover: для iPhone X+ заполнение всей области экрана -->
+    
+    <title>Senshn — Личный кабинет</title>
+    <!-- Заголовок страницы, отображается на вкладке браузера и в результатах поиска -->
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <!-- Подключает внешний CSS-файл со стилями (путь: на два уровня выше, затем папка css) -->
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Подключает шрифты с Google Fonts:
+         - Cormorant Garamond (элегантный, для заголовков) - начертания 400,500,600,700
+         - Inter (современный, для основного текста) - начертания 300,400,500,600
+         - Caveat (рукописный, для акцентов) - начертания 400,500,600 -->
+</head>
+
+<body>
+    <!-- Тело документа, всё видимое содержимое страницы -->
+    
+    <header>
+        <!-- Шапка сайта, содержит основную навигацию и логотип -->
+        <div class="header-content">
+            <!-- Контейнер с гибким расположением элементов шапки (логотип и бургер-меню) -->
+            <button class="logo-circle" id="themeToggleLogo" aria-label="Переключить тему"><img src="../../images/logo.png" alt="Senshn" class="logo-image"></button>
+            <!-- Кнопка-логотип в виде круга:
+                 - class="logo-circle": стилизованный круглый элемент
+                 - id="themeToggleLogo": идентификатор для переключения темы (светлая/темная)
+                 - внутри <span>S</span>: буква S как символ бренда Senshn -->
+            
+            <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Переключить тему"><div class="theme-icon-wrapper"><span class="theme-icon"></span></div></button>
+            <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню">
+                <!-- Кнопка бургер-меню для мобильной версии, появляется на маленьких экранах -->
+                <div class="burger-icon-wrapper">
+                    <!-- Обертка для иконки бургера, помогает с позиционированием и анимацией -->
+                    <div class="burger-lines">
+                        <!-- Контейнер для трех линий бургер-меню -->
+                        <div class="burger-line"></div>
+                        <!-- Первая горизонтальная линия бургер-меню -->
+                        <div class="burger-line"></div>
+                        <!-- Вторая горизонтальная линия -->
+                        <div class="burger-line"></div>
+                        <!-- Третья горизонтальная линия -->
+                    </div>
+                </div>
+            </button>
+        </div>
+    </header>
+    
+    <div class="mobile-menu" id="mobileMenu">
+        <!-- Мобильное выезжающее меню, изначально скрыто, появляется при клике на бургер -->
+        <div class="menu-items">
+            <!-- Контейнер для пунктов меню, вертикальное расположение -->
+            <a href="../../../index.html" class="menu-item">главная</a>
+            <!-- Ссылка на главную страницу (путь: два уровня вверх + index.html) -->
+            
+            <a href="../lab/lab-main.html" class="menu-item">лаборатория</a>
+            <!-- Ссылка на страницу лаборатории (на уровень выше + папка lab) -->
+            
+            <a href="login.html" class="menu-item">регистрация</a>
+            <!-- Ссылка на страницу регистрации/входа (текущая папка + login.html) -->
+            
+            <a href="../cart.html" class="menu-item">корзина<span class="cart-badge"></span></a>
+            <!-- Ссылка на страницу корзины (на уровень выше + cart.html) -->
+            
+            <a href="../blog/blog-main.html" class="menu-item">блог</a>
+            <!-- Ссылка на главную страницу блога (на уровень выше + папка blog) -->
+            
+            <a href="../quiz/quiz-main.html" class="menu-item">квиз</a>
+            <a href="#" class="menu-item" id="profileLink">профиль</a>
+            <!-- Ссылка на профиль, href="#" - заглушка, id для JavaScript обработки -->
+        </div>
+    </div>
+    
+    <div class="overlay" id="overlay"></div>
+    <!-- Полупрозрачное затемнение фона, которое появляется при открытом мобильном меню,
+         клик по нему закрывает меню -->
+    
+    <main>
+        <!-- Основное содержимое страницы, уникальное для каждого документа -->
+        <div class="container">
+            <!-- Центрирующий контейнер с максимальной шириной и отступами -->
+            
+            <div class="profile-header">
+                <!-- Блок с информацией о пользователе в верхней части страницы -->
+                <div class="profile-avatar"><span class="ui-icon icon-user" aria-hidden="true"></span></div>
+                <!-- Аватар пользователя: локальная SVG-иконка вместо emoji-заглушки -->
+                
+                <div class="profile-info">
+                    <!-- Контейнер с текстовой информацией профиля -->
+                    <h2 class="profile-name" id="userName">Загрузка...</h2>
+                    <!-- Имя пользователя (заголовок второго уровня), динамически заполняется из JS -->
+                    
+                    <p class="profile-email" id="userEmail">Загрузка...</p>
+                    <!-- Email пользователя, динамически заполняется из JS -->
+                </div>
+            </div>
+            
+            <div class="orders-path-section">
+                <!-- Секция с визуализацией "пути заказов" - уровни лояльности клиента -->
+                <div class="orders-path-horizontal" id="orderPath"></div>
+                <!-- Горизонтальная полоса прогресса, которая показывает статус клиента,
+                     динамически заполняется через JavaScript -->
+                
+                <p class="orders-count"><span class="ui-icon icon-package" aria-hidden="true"></span> Активных заказов: <span id="ordersCount">3</span></p>
+                <!-- Счетчик активных заказов пользователя, число 3 - временная заглушка,
+                     обновляется через JavaScript -->
+            </div>
+            
+            <div class="favorites-section">
+                <!-- Секция с избранными товарами пользователя -->
+                <h2 class="section-title title-with-icon"><span class="ui-icon icon-heart" aria-hidden="true"></span>Избранное</h2>
+                <!-- Заголовок секции с локальной SVG-иконкой сердца -->
+                
+                <div class="user-products-grid" id="favoritesGrid"></div>
+                <!-- Сетка для отображения карточек избранных товаров,
+                     динамически заполняется через JavaScript -->
+            </div>
+            
+            <div class="recommendations-section">
+                <!-- Секция с персональными рекомендациями товаров -->
+                <h2 class="section-title title-with-icon"><span class="ui-icon icon-gift" aria-hidden="true"></span>Для вас</h2>
+                <!-- Заголовок секции с локальной SVG-иконкой подарка -->
+                
+                <div class="user-products-grid" id="recommendationsGrid"></div>
+                <!-- Сетка для отображения рекомендованных товаров,
+                     динамически заполняется через JavaScript -->
+            </div>
+            
+            <div class="logout-section">
+                <!-- Секция с кнопками управления аккаунтом -->
+                <button class="logout-btn button-with-icon" id="logoutBtn"><span class="ui-icon icon-logout" aria-hidden="true"></span>Выйти из аккаунта</button>
+                <!-- Кнопка выхода из текущего аккаунта (очистка данных и перенаправление) -->
+                
+                <button class="logout-btn button-with-icon" id="switchAccountBtn" style="margin-top:12px; border-color:var(--accent); color:var(--accent);"><span class="ui-icon icon-refresh" aria-hidden="true"></span>Сменить аккаунт</button>
+                <!-- Кнопка смены аккаунта:
+                     - inline-стили для отступа сверху и акцентных цветов
+                     - border-color:var(--accent) - использует CSS-переменную акцентного цвета
+                     - позволяет переключиться между сохраненными аккаунтами -->
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <!-- Подвал сайта, содержит контактную информацию и копирайт -->
+        <div class="footer-logo-mini">Senshn</div>
+        <!-- Мини-логотип бренда в подвале -->
+        
+        <div class="contacts-grid">
+            <!-- Сетка контактных иконок, адаптируется под размер экрана -->
+            <div class="contact-icon-wrapper">
+                <!-- Обертка для отдельного контакта с иконкой и подписью -->
+                <div class="contact-circle"><span class="contact-icon contact-icon-phone" aria-hidden="true"></span></div>
+                <!-- Круглая SVG-иконка телефона -->
+                <div class="contact-label">телефон</div>
+                <!-- Текстовая подпись под иконкой -->
+            </div>
+            
+            <div class="contact-icon-wrapper">
+                <div class="contact-circle"><span class="contact-icon contact-icon-email" aria-hidden="true"></span></div>
+                <div class="contact-label">email</div>
+            </div>
+            
+            <div class="contact-icon-wrapper">
+                <div class="contact-circle"><span class="contact-icon contact-icon-address" aria-hidden="true"></span></div>
+                <div class="contact-label">адрес</div>
+            </div>
+            
+            <div class="contact-icon-wrapper">
+                <div class="contact-circle"><span class="contact-icon contact-icon-whatsapp" aria-hidden="true"></span></div>
+                <div class="contact-label">whatsapp</div>
+            </div>
+            
+            <div class="contact-icon-wrapper">
+                <div class="contact-circle"><span class="contact-icon contact-icon-instagram" aria-hidden="true"></span></div>
+                <div class="contact-label">instagram</div>
+            </div>
+            
+            <div class="contact-icon-wrapper">
+                <div class="contact-circle"><span class="contact-icon contact-icon-telegram" aria-hidden="true"></span></div>
+                <div class="contact-label">telegram</div>
+            </div>
+        </div>
+        
+        <div class="email-footer">hello@senshn.ru</div>
+        <!-- Конкретный email для связи с поддержкой -->
+        
+        <div class="footer-bottom">© 2026 Senshn — осознанный выбор ароматов</div>
+        <!-- Копирайт с годом, названием бренда и слоганом -->
+    </footer>
+    
+    <script src="../../js/main.js"></script>
+    <!-- Подключение JavaScript-файла с основной логикой:
+         - путь: на два уровня выше, затем папка js
+         - должен содержать логику для:
+           * загрузки и отображения данных пользователя
+           * переключения темы
+           * работы мобильного меню
+           * загрузки избранного и рекомендаций
+           * обработки выхода/смены аккаунта -->
+</body>
+
+</html>
+<!-- Конец HTML-документа -->
+

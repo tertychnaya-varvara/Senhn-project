@@ -1,0 +1,426 @@
+﻿<!DOCTYPE html>
+<!-- Объявление типа документа HTML5. Указывает браузеру использовать современный стандарт рендеринга.
+     Без этой строки браузер может включить "quirks mode" (устаревший режим совместимости),
+     что приведёт к неправильной вёрстке и отображению CSS. -->
+
+<html lang="ru">
+<!-- Корневой элемент HTML-документа. 
+     lang="ru" — атрибут языка, указывающий, что содержимое страницы на русском.
+     Важно для:
+     - скринридеров (правильное произношение слов)
+     - браузерных переводчиков
+     - SEO-продвижения (поисковые системы учитывают язык) -->
+
+<head>
+    <!-- Блок метаданных. Содержит техническую информацию о странице, которая не отображается на экране,
+         но критически важна для браузеров, поисковых систем и социальных сетей. -->
+
+    <meta charset="UTF-8">
+    <meta name="description" content="Карточка товара Senshn: состав, ноты, объём и отзывы о парфюме. Выбирайте свой идеальный аромат.">
+
+    <!-- Устанавливает кодировку документа UTF-8 (Unicode Transformation Format).
+         Это позволяет корректно отображать:
+         - все буквы русского алфавита (А-я, Ёё)
+         - эмодзи (🪵, ⚡, 🛒, 📋, ⏱️, 🍂)
+         - специальные символы (©, ®, —, ₽, +, ⭐)
+         Без этой строки русский текст превратился бы в "РџСЂРёРІРµС‚" (кракозябры). -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#c4a484">
+    <!-- Настройка области просмотра для адаптивного дизайна на мобильных устройствах:
+         width=device-width — ширина области просмотра равна ширине экрана устройства.
+         initial-scale=1.0 — начальный масштаб при загрузке 100% (без автоматического увеличения).
+         maximum-scale=1.0 — максимальное масштабирование (ограничивает зум).
+         user-scalable=yes — разрешает пользователю масштабировать страницу двумя пальцами.
+                             ВАЖНО для доступности (люди со слабым зрением могут увеличить текст).
+         viewport-fit=cover — для iPhone X и новее: контент занимает весь экран,
+                              включая область с "чёлкой" и закруглённые углы. -->
+
+    <title>Senshn — Карточка товара</title>
+    <!-- Заголовок страницы. Отображается в:
+         - вкладке браузера
+         - истории посещений
+         - закладках (избранном)
+         - результатах поиска (как основной заголовок сниппета)
+         Должен быть уникальным для каждой страницы и содержать ключевые слова.
+         Здесь динамически будет меняться через JS (подстановка названия товара). -->
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <!-- Подключение внешнего файла каскадных таблиц стилей (CSS).
+         rel="stylesheet" — указывает, что это таблица стилей.
+         href="../../css/style.css" — относительный путь к файлу:
+         ../ — подняться на один уровень выше (из pages/lab/product в pages)
+         ../ — подняться ещё на один уровень (из pages в корень)
+         /css/style.css — затем войти в папку css и взять файл style.css
+         Так как текущая страница находится в pages/lab/product/, нужно подняться на два уровня вверх. -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Подключение шрифтов из Google Fonts (бесплатный сервис веб-шрифтов от Google).
+         family=Cormorant+Garamond — шрифт с засечками (элегантный, классический) для заголовков.
+         family=Inter — современный гротеск без засечек (отличная читаемость на экранах) для основного текста.
+         family=Caveat — рукописный, неформальный шрифт для акцентов.
+         wght=400;500;600;700 — разные начертания (вес шрифта): обычный, средний, полужирный, жирный.
+         opsz=14..32 — оптический размер для шрифта Inter (позволяет шрифту адаптироваться под размер текста).
+         display=swap — сначала показывает текст системным шрифтом, затем подгружает кастомный
+                       (ускоряет видимую загрузку страницы, предотвращает мигание текста). -->
+</head>
+
+<body>
+    <!-- Тело документа. Содержит всё видимое содержимое страницы:
+         шапку, навигационное меню, основной контент (карточка товара), подвал.
+         Именно этот блок видят и с которым взаимодействуют пользователи. -->
+
+    <header>
+        <!-- Шапка сайта (хедер). Содержит логотип и кнопку мобильного меню.
+         Повторяется на всех страницах сайта для единообразия интерфейса. -->
+
+        <div class="header-content">
+            <!-- Контейнер-обёртка для содержимого шапки.
+                 Используется для flex-расположения: логотип слева, бургер-меню справа.
+                 Обеспечивает правильное выравнивание на всех размерах экрана. -->
+
+            <button class="logo-circle" id="themeToggleLogo" aria-label="Переключить тему"><img src="../../images/logo.png" alt="Senshn" class="logo-image"></button>
+            <!-- Кнопка-логотип с двойной функцией:
+                 1. Визуальная — логотип компании (буква "S" в круге).
+                 2. Функциональная — кнопка для переключения светлой/тёмной темы.
+                 class="logo-circle" — стилизация (размеры 50x50px, скругление 50%, фон, тени).
+                 id="themeToggleLogo" — уникальный идентификатор для привязки обработчика в JavaScript.
+                 <span>S</span> — буква логотипа внутри кнопки (обёрнута в span для возможной стилизации). -->
+
+            <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Переключить тему"><div class="theme-icon-wrapper"><span class="theme-icon"></span></div></button>
+            <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню">
+                <!-- Кнопка "бургер-меню" (три горизонтальные полоски).
+                     Открывает/закрывает мобильное навигационное меню на маленьких экранах.
+                     class="burger-btn" — стили кнопки (размер 44x44px для удобного тапа на мобильных).
+                     id="burgerBtn" — для привязки обработчика событий в JavaScript. -->
+
+                <div class="burger-icon-wrapper">
+                    <!-- Враппер для иконки бургера. Используется для CSS-анимации
+                         (превращение трёх полосок в крестик при открытии меню). -->
+
+                    <div class="burger-lines">
+                        <!-- Контейнер для трёх горизонтальных линий. -->
+
+                        <div class="burger-line"></div>
+                        <div class="burger-line"></div>
+                        <div class="burger-line"></div>
+                        <!-- Три полоски — классическая иконка "гамбургер-меню".
+                             При клике через CSS-трансформации (rotate, translate) они анимируются
+                             и превращаются в крестик (X) для закрытия меню. -->
+                    </div>
+                </div>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <!-- Мобильное выезжающее меню.
+             Изначально скрыто за пределами экрана (transform: translateX(-100%) или left: -100%).
+             При клике на бургер получает CSS-класс .active и плавно выезжает на экран.
+             class="mobile-menu" — стили для меню (ширина 80%, фон, тень, анимация, z-index).
+             id="mobileMenu" — для управления через JavaScript (добавление/удаление класса active). -->
+
+        <div class="menu-items">
+            <!-- Список пунктов меню. Вертикальное расположение ссылок для удобства на мобильных. -->
+
+            <a href="../../../index.html" class="menu-item">главная</a>
+            <!-- Ссылка на главную страницу.
+                 href="../../../index.html" — подняться на два уровня выше (из pages/lab/product в корень) и открыть index.html.
+                 class="menu-item" — общие стили для всех пунктов меню (отступы 15px, шрифт 18px, эффекты наведения). -->
+
+            <a href="lab-main.html" class="menu-item">лаборатория</a>
+            <!-- Ссылка на главную страницу раздела "лаборатория".
+                 Путь относительный: из текущей папки (product) открыть lab-main.html (на том же уровне в папке lab). -->
+
+            <a href="../auth/login.html" class="menu-item">регистрация</a>
+            <!-- Ссылка на страницу входа/регистрации.
+                 ../ — подняться на уровень выше (из product в lab).
+                 /auth/login.html — затем перейти в папку auth и открыть login.html. -->
+
+            <a href="../cart.html" class="menu-item">корзина<span class="cart-badge"></span></a>
+            <!-- Ссылка на страницу корзины.
+                 ../ — подняться на уровень выше (из product в lab).
+                 /cart.html — открыть cart.html (который находится в папке pages). -->
+
+            <a href="../blog/blog-main.html" class="menu-item">блог</a>
+            <!-- Ссылка на главную страницу блога.
+                 ../ — подняться на уровень выше.
+                 /blog/blog-main.html — перейти в папку blog и открыть blog-main.html. -->
+
+            <a href="../quiz/quiz-main.html" class="menu-item">квиз</a>
+            <a href="#" class="menu-item" id="profileLink">профиль</a>
+            <!-- Ссылка на профиль пользователя.
+                 href="#" — временная заглушка (ведёт на текущую страницу, якорь наверх).
+                 id="profileLink" — для JavaScript, чтобы добавить реальную логику:
+                 - если пользователь авторизован — открыть страницу профиля
+                 - если нет — показать попап с предложением войти -->
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <!-- Затемняющий слой (оверлей).
+         Появляется при открытом мобильном меню, накладываясь на основной контент.
+         Создаёт эффект затемнения фона (background: rgba(0,0,0,0.5)), фокусируя внимание на меню.
+         Клик по оверлею закрывает мобильное меню (обработчик в JavaScript).
+         class="overlay" — стили (position: fixed, top:0, left:0, width:100%, height:100%, z-index).
+         id="overlay" — для управления видимостью (display: block/flex или opacity). -->
+
+    <main>
+        <!-- Основное уникальное содержимое страницы.
+         Семантический тег, который помогает поисковым системам понять, где находится основной контент.
+         В отличие от header и footer, содержимое main уникально для каждой страницы.
+         На этой странице — карточка товара и блок похожих товаров. -->
+
+        <div class="container">
+            <!-- Контейнер-обёртка для центрирования контента.
+                 Ограничивает максимальную ширину (обычно 1200-1400px) и центрирует по горизонтали (margin: 0 auto).
+                 Добавляет горизонтальные отступы (padding: 0 20px) на мобильных устройствах для отступов от краёв. -->
+
+            <div class="product-detail-section">
+                <!-- Секция с детальной информацией о товаре.
+                     Содержит карточку товара с изображением, названием, ценой, характеристиками и кнопками.
+                     class="product-detail-section" — стили для секции (отступы, фон, возможно, границы). -->
+
+                <div class="product-detail-card">
+                    <!-- Основная карточка товара. Гибкий контейнер (обычно flex или grid) с двумя колонками:
+                         - левая колонка: изображение/иконка товара
+                         - правая колонка: информация о товаре
+                         class="product-detail-card" — стили карточки (фон, тень, скругление углов, отступы). -->
+
+                    <div class="product-detail-image" style="display: flex; align-items: center; justify-content: center; min-height: 220px; position: relative;">
+                        <!-- Блок с изображением товара (левая колонка).
+                             Инлайн-стили (style="...") для быстрого центрирования:
+                             - display: flex — делает блок гибким контейнером
+                             - align-items: center — центрирует содержимое по вертикали
+                             - justify-content: center — центрирует по горизонтали
+                             - min-height: 220px — минимальная высота блока
+                             - position: relative — для возможного позиционирования дополнительных элементов
+                             В production лучше вынести в CSS-класс, но для демонстрации допустимо. -->
+
+                        <div id="productIcon" class="product-detail-photo-holder"></div>
+                        <!-- Контейнер для фотографии товара. JavaScript вставляет внутрь локальное изображение выбранного аромата.
+                             id="productIcon" — для доступа из JS и замены содержимого.
+                             class="product-detail-photo-holder" — смысловой класс для блока с фото товара. -->
+                        <!-- ПЛАШКА УДАЛЕНА! Больше не перекрывает контент -->
+                        <!-- Комментарий разработчика: раньше здесь была плашка, которая перекрывала контент.
+                             Теперь она удалена, и ничего не мешает просмотру. -->
+                    </div>
+
+                    <div class="product-detail-info">
+                        <!-- Блок с информацией о товаре (правая колонка).
+                             Содержит название, цену, категорию, описание, характеристики и кнопки.
+                             class="product-detail-info" — стили для информационного блока (отступы, flex-направление). -->
+
+                        <h1 class="product-detail-title" id="productTitle">Загрузка...</h1>
+                        <!-- Заголовок первого уровня (название товара).
+                             class="product-detail-title" — стили для заголовка (размер шрифта 28-32px, жирность).
+                             id="productTitle" — для динамической подстановки названия через JavaScript.
+                             Текст "Загрузка..." отображается, пока JS не загрузит реальные данные. -->
+
+                        <div class="product-detail-price" id="productPrice">0 ₽</div>
+                        <!-- Блок с ценой товара.
+                             class="product-detail-price" — стили для цены (крупный шрифт 24-28px, жирный, акцентный цвет).
+                             id="productPrice" — для подстановки цены через JS.
+                             0 ₽ — временная заглушка. -->
+
+                        <div class="product-detail-category" id="productCategory"></div>
+                        <!-- Блок с категорией товара (например, "древесные", "цветочные", "восточные").
+                             class="product-detail-category" — стили для категории (меньший шрифт, серый цвет, возможно, бейдж).
+                             id="productCategory" — для подстановки категории через JS.
+                             Изначально пустой (будет заполнен динамически). -->
+
+                        <p class="product-detail-description" id="productDescription"></p>
+                        <!-- Абзац с описанием товара (пирамида аромата, особенности).
+                             class="product-detail-description" — стили для описания (шрифт 16px, высота строки 1.5, отступы).
+                             id="productDescription" — для подстановки описания через JS.
+                             Изначально пустой. -->
+                        
+                        <div class="product-specs">
+                            <!-- Блок с техническими характеристиками товара.
+                                 class="product-specs" — стили для блока характеристик (отступы, фон, возможно, рамка). -->
+
+                            <div class="specs-title">Характеристики</div>
+                            <!-- Заголовок блока характеристик.
+                                 📋 — эмодзи планшета/списка (визуально обозначает раздел характеристик).
+                                 class="specs-title" — стили заголовка (полужирный, отступы). -->
+
+                            <div class="specs-list" id="productSpecs">
+                                <!-- Список характеристик товара.
+                                     class="specs-list" — стили для сетки характеристик (display: grid, колонки).
+                                     id="productSpecs" — для динамического изменения через JS (если характеристики различаются).
+                                     Изначально содержит стандартные характеристики-заглушки. -->
+
+                                <span class="spec-item">Объём: 50 мл</span>
+                                <!-- Характеристика: объём флакона.
+                                     💧 — эмодзи капли (символизирует жидкость/объём).
+                                     class="spec-item" — стили для каждого элемента характеристики (фон, скругление, отступы). -->
+
+                                <span class="spec-item">Стойкость: 8+ часов</span>
+                                <!-- Характеристика: стойкость аромата.
+                                     ⏱️ — эмодзи секундомера (символизирует время/стойкость). -->
+
+                                <span class="spec-item">Пол: унисекс</span>
+                                <!-- Характеристика: для кого аромат (мужской, женский, унисекс).
+                                     👥 — эмодзи двух людей (символизирует унисекс). -->
+
+                                <span class="spec-item">Сезон: осень-зима</span>
+                                <!-- Характеристика: рекомендуемый сезон для использования.
+                                     🍂 — эмодзи опавших листьев (символизирует осень). -->
+                            </div>
+                        </div>
+                        
+                        <div class="aroma-pyramid" id="aromaPyramid">
+                            <div class="pyramid-title">Пирамида аромата</div>
+                            <div class="pyramid-levels" id="pyramidLevels"></div>
+                        </div>
+
+                        <div class="product-detail-buttons">
+                            <!-- Блок с кнопками действий (покупка и добавление в корзину).
+                                 class="product-detail-buttons" — стили для блока кнопок (display: flex, gap, отступы). -->
+
+                            <div class="product-actions-row">
+                                <button class="product-detail-btn product-btn-buy" id="buyNowBtn">Купить в 1 клик</button>
+                                <button class="fav-btn" id="favBtn" title="В избранное">♡</button>
+                            </div>
+
+                            <button class="product-detail-btn product-btn-cart" id="addToCartBtn">Добавить в корзину</button>
+                            <!-- Кнопка "Добавить в корзину" (стандартное добавление товара).
+                                 class="product-detail-btn" — общие стили для кнопок.
+                                 product-btn-cart — специфические стили для кнопки корзины (вторичный цвет, обводка).
+                                 id="addToCartBtn" — для обработки клика в JavaScript (добавление товара в localStorage/корзину).
+                                 🛒 — эмодзи тележки/корзины. -->
+                        </div>
+                        
+                        <div class="product-card-footer" style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-light); display: flex; justify-content: space-between; flex-wrap: wrap;">
+                            <!-- Нижняя часть карточки товара с гарантиями и преимуществами.
+                                 Инлайн-стили:
+                                 - margin-top: 24px — отступ сверху от кнопок
+                                 - padding-top: 16px — внутренний отступ сверху
+                                 - border-top: 1px solid var(--border-light) — тонкая разделительная линия (использует CSS-переменную)
+                                 - display: flex — гибкое расположение элементов в строку
+                                 - justify-content: space-between — равномерное распределение с максимальным расстоянием
+                                 - flex-wrap: wrap — перенос элементов на новую строку при нехватке места
+                                 В production лучше вынести в CSS-класс. -->
+
+                            <span>Оригинал 100%</span>
+                            <!-- Гарантия подлинности товара.
+                                 📦 — эмодзи коробки/посылки. -->
+
+                            <span>Бесплатная доставка от 3000₽</span>
+                            <!-- Условие бесплатной доставки.
+                                 🚚 — эмодзи грузовика/доставки. -->
+
+                            <span>Возврат в течение 14 дней</span>
+                            <!-- Политика возврата товара.
+                                 🔄 — эмодзи стрелок цикла (символизирует возврат/обмен). -->
+
+                            <span>Гарантия качества</span>
+                            <!-- Общая гарантия качества.
+                                 ⭐ — эмодзи звезды (символизирует высокое качество). -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="related-products-section">
+                <!-- Секция с похожими/рекомендуемыми товарами.
+                     Показывает другие товары из той же категории для upsell (увеличения среднего чека).
+                     class="related-products-section" — стили для секции (отступы сверху и снизу). -->
+
+                <h2 class="related-title">Похожие товары</h2>
+                <!-- Заголовок второго уровня для секции похожих товаров.
+                     🔄 — эмодзи стрелок цикла (символизирует "похожие", "аналоги").
+                     class="related-title" — стили для заголовка (размер шрифта, отступы, цвет). -->
+
+                <div class="related-grid" id="relatedProductsGrid"></div>
+                <!-- Сетка для отображения похожих товаров.
+                     class="related-grid" — стили для сетки (display: grid, колонки: auto-fill или auto-fit, gap).
+                     id="relatedProductsGrid" — для динамического заполнения через JavaScript (загрузка товаров из той же категории).
+                     Изначально пустой контейнер, JS добавит карточки товаров. -->
+            </div>
+            
+            <div style="text-align: center; margin: 20px 0;">
+                <!-- Блок с кнопкой возврата. Инлайн-стили для центрирования.
+                     text-align: center — центрирует содержимое по горизонтали.
+                     margin: 20px 0 — вертикальные отступы 20px сверху и снизу. -->
+
+                <button class="lab-back-btn" id="backToLabBtn">← Назад в лабораторию</button>
+                <!-- Кнопка для возврата на главную страницу раздела "лаборатория" (список всех товаров).
+                     class="lab-back-btn" — стили для кнопки (фон, цвет текста, скругление, hover-эффекты).
+                     id="backToLabBtn" — для привязки обработчика в JavaScript (переход на lab-main.html).
+                     ← — символ стрелки влево (HTML-сущность &larr; или прямой символ). -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <!-- Подвал сайта (футер). Содержит контактную информацию, ссылки на социальные сети и копирайт.
+         Повторяется на всех страницах сайта. 
+         Обычно содержит менее важную информацию, чем header и main. -->
+
+        <div class="footer-logo-mini">Senshn</div>
+        <!-- Уменьшенная версия логотипа в подвале (текстовая).
+             class="footer-logo-mini" — стили для мини-лого (размер шрифта 20-24px, отступы, цвет). -->
+
+        <div class="contacts-grid">
+            <!-- Сетка контактов (6 иконок с подписями).
+                 Реализуется через CSS Grid: display: grid, grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)).
+                 class="contacts-grid" — стили сетки (gap, выравнивание). -->
+
+            <a class="contact-icon-wrapper" href="tel:+78005553535"><div class="contact-circle"><span class="contact-icon contact-icon-phone" aria-hidden="true"></span></div><div class="contact-label">телефон</div></a>
+            <!-- Контакт "телефон":
+                 contact-icon-wrapper — обёртка для всей иконки (стили: display: flex, flex-direction: column).
+                 contact-circle — круглая рамка-фон для SVG-иконки (width: 50px, height: 50px, border-radius: 50%, фон).
+                 contact-icon-phone — локальная SVG-иконка телефонной трубки.
+                 contact-label — текстовая подпись под иконкой (размер 12-14px, цвет). -->
+
+            <a class="contact-icon-wrapper" href="mailto:hello@senshn.ru"><div class="contact-circle"><span class="contact-icon contact-icon-email" aria-hidden="true"></span></div><div class="contact-label">email</div></a>
+            <!-- Контакт "email". contact-icon-email — локальная SVG-иконка конверта. -->
+
+            <a class="contact-icon-wrapper" href="https://yandex.ru/maps/?text=%D0%90%D0%BB%D1%8C%D0%BC%D0%B5%D1%82%D1%8C%D0%B5%D0%B2%D1%81%D0%BA%2C+%D1%83%D0%BB.+%D0%9C%D0%B8%D1%80%D0%B0%2C+10" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-address" aria-hidden="true"></span></div><div class="contact-label">адрес</div></a>
+            <!-- Контакт "адрес". contact-icon-address — локальная SVG-иконка указателя местоположения. -->
+
+            <a class="contact-icon-wrapper" href="https://wa.me/78005553535" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-whatsapp" aria-hidden="true"></span></div><div class="contact-label">whatsapp</div></a>
+            <!-- Контакт "WhatsApp". contact-icon-whatsapp — локальная SVG-иконка мессенджера. -->
+
+            <a class="contact-icon-wrapper" href="https://www.instagram.com/zxc_fghj_qwerty?igsh=MXhkeHdmMDN2NnYyYQ%3D%3D&utm_source=qr" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-instagram" aria-hidden="true"></span></div><div class="contact-label">instagram</div></a>
+            <!-- Контакт "Instagram". contact-icon-instagram — локальная SVG-иконка социальной сети. -->
+
+            <a class="contact-icon-wrapper" href="https://t.me/senhn" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-telegram" aria-hidden="true"></span></div><div class="contact-label">telegram</div></a>
+            <!-- Контакт "Telegram". contact-icon-telegram — локальная SVG-иконка мессенджера. -->
+        </div>
+
+        <div class="email-footer">hello@senshn.ru</div>
+        <!-- Электронная почта службы поддержки.
+             В реальном проекте оборачивается в <a href="mailto:hello@senshn.ru"> для открытия почтового клиента при клике.
+             class="email-footer" — стили для email-адреса (размер 14px, цвет, отступы). -->
+
+        <div class="footer-bottom">© 2026 Senshn — осознанный выбор ароматов</div>
+        <!-- Нижняя строка футера с копирайтом (copyright):
+             © — символ охраны авторского права (можно использовать &copy; или прямой символ).
+             2026 — год создания или текущий год (обновляется ежегодно).
+             Senshn — название компании/бренда.
+             "осознанный выбор ароматов" — слоган/девиз компании. -->
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <!-- Подключение основного JavaScript файла.
+         src="../../js/main.js" — относительный путь: подняться на два уровня выше (из pages/lab/product в корень), 
+         затем войти в папку js и взять файл main.js.
+         
+         Этот файл содержит всю клиентскую логику, общую для всех страниц и специфичную для карточки товара:
+         - Открытие/закрытие мобильного меню (burgerBtn, mobileMenu, overlay).
+         - Переключение светлой/тёмной темы (themeToggleLogo, сохранение выбора в localStorage).
+         - Загрузка данных товара из URL-параметров (получение ID товара из query string).
+         - Отображение информации о товаре (название, цена, описание, иконка, характеристики).
+         - Загрузка и отображение похожих товаров (на основе категории текущего товара).
+         - Обработка добавления товара в корзину (addToCartBtn) — сохранение в localStorage.
+         - Обработка быстрой покупки (buyNowBtn) — открытие модального окна с формой заказа.
+         - Кнопка возврата в лабораторию (backToLabBtn) — переход на lab-main.html.
+         - Обновление заголовка страницы (title) на название товара. -->
+</body>
+</html>
+

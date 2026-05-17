@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html>
+<!-- Объявляем тип документа HTML5 — это стандартный способ указать браузеру, как интерпретировать страницу -->
+<html lang="ru">
+<!-- Корневой элемент. lang="ru" указывает, что основной язык страницы — русский (важно для доступности и SEO) -->
+<head>
+    <!-- Блок метаданных: техническая информация, не отображается на странице -->
+    <meta charset="UTF-8">
+    <meta name="description" content="Восточные ароматы на Senshn: уд, амбра, шафран. Экзотика и роскошь Востока в вашем парфюме.">
+
+    <!-- Кодировка символов UTF-8 — поддерживает все символы, включая русские буквы, эмодзи и спецсимволы -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#c4a484">
+    <!-- Управление отображением на мобильных устройствах:
+         width=device-width — ширина равна ширине экрана,
+         initial-scale=1.0 — начальный масштаб 1:1,
+         maximum-scale=1.0 — максимальный масштаб (не запрещает, но ограничивает),
+         user-scalable=yes — пользователю разрешено масштабирование (важно для доступности),
+         viewport-fit=cover — для iPhone X+, чтобы контент не уходил под "чёлку" -->
+    <title>Senshn — Восточные ароматы</title>
+    <!-- Текст, который отображается на вкладке браузера и в результатах поиска -->
+    <link rel="stylesheet" href="../../css/style.css">
+    <!-- Подключаем внешний CSS-файл со стилями всего сайта.
+         Путь: подняться на два уровня вверх (из папки блога), затем папка css, файл style.css -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:opsz,wght@14..32,300;400;500;600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Загружаем шрифты из Google Fonts для использования в дизайне:
+         Cormorant Garamond — элегантный шрифт с засечками (для заголовков),
+         Inter — современный гротеск (для основного текста),
+         Caveat — рукописный (для акцентов) -->
+</head>
+<body>
+    <!-- Тело документа — всё, что видит пользователь -->
+    <header>
+        <!-- Шапка сайта (верхняя панель навигации) -->
+        <div class="header-content">
+            <!-- Контейнер для гибкого расположения элементов шапки (обычно flex) -->
+            <button class="logo-circle" id="themeToggleLogo" aria-label="Переключить тему"><img src="../../images/logo.png" alt="Senshn" class="logo-image"></button>
+            <!-- Кнопка-логотип в виде круга с буквой S.
+                 id="themeToggleLogo" — используется в JavaScript для переключения светлой/тёмной темы -->
+            <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Переключить тему"><div class="theme-icon-wrapper"><span class="theme-icon"></span></div></button>
+            <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню">
+                <!-- Кнопка "бургер" для открытия мобильного меню (появляется на маленьких экранах) -->
+                <div class="burger-icon-wrapper">
+                    <!-- Вспомогательный блок для стилизации иконки-гамбургера -->
+                    <div class="burger-lines">
+                        <!-- Контейнер для трёх линий -->
+                        <div class="burger-line"></div>
+                        <div class="burger-line"></div>
+                        <div class="burger-line"></div>
+                        <!-- Три горизонтальные полоски — классическая иконка меню -->
+                    </div>
+                </div>
+            </button>
+        </div>
+    </header>
+
+    <!-- Мобильное меню — изначально скрыто (CSS display: none), появляется по клику на бургер -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="menu-items">
+            <!-- Список ссылок навигации -->
+            <a href="../../../index.html" class="menu-item">главная</a>
+            <!-- Ссылка на главную страницу: поднимаемся на два уровня вверх от текущей папки -->
+            <a href="../lab/lab-main.html" class="menu-item">лаборатория</a>
+            <!-- Страница "Лаборатория" (выходим из папки blog в папку lab) -->
+            <a href="../auth/login.html" class="menu-item">регистрация</a>
+            <!-- Страница входа/регистрации -->
+            <a href="../cart.html" class="menu-item">корзина<span class="cart-badge"></span></a>
+            <!-- Страница корзины покупок -->
+            <a href="blog-main.html" class="menu-item">блог</a>
+            <!-- Главная страница блога (находится в той же папке) -->
+            <a href="../quiz/quiz-main.html" class="menu-item">квиз</a>
+            <a href="#" class="menu-item" id="profileLink">профиль</a>
+            <!-- Ссылка на профиль пользователя (href="#" временно, реальный адрес подставит JavaScript) -->
+        </div>
+    </div>
+    <div class="overlay" id="overlay"></div>
+    <!-- Полупрозрачный тёмный фон, который перекрывает контент при открытом мобильном меню (для фокуса внимания) -->
+
+    <main>
+        <!-- Основное содержимое страницы (уникальное для каждой страницы) -->
+        <div class="container">
+            <!-- Контейнер-обёртка для ограничения максимальной ширины и центрирования контента -->
+            <div class="category-header">
+                <!-- Блок заголовка категории -->
+                <h1 class="category-title title-with-icon"><span class="ui-icon icon-sparkles" aria-hidden="true"></span>Восточные ароматы</h1>
+                <!-- Заголовок первого уровня с эмодзи полумесяца — главный заголовок страницы -->
+            </div>
+
+            <div class="info-block">
+                <!-- Информационный блок с текстовым описанием восточных ароматов -->
+                <div class="info-content">
+                    <!-- Внутренний контейнер для контента (отступы, фон, рамки) -->
+                    <h2 class="info-subtitle">Тайна и страсть в каждом флаконе</h2>
+                    <!-- Подзаголовок второго уровня с эмодзи искр -->
+                    <p class="info-text">Восточные (ориентальные) ароматы — это самая загадочная и чувственная категория парфюмерии. Уд, амбра, ваниль, пряности, ладан и мускус создают глубокие, бархатистые композиции с роскошным шлейфом. Эти ароматы дарят ощущение тепла, уюта и загадочности.</p>
+                    <!-- Абзац с описанием категории -->
+                    
+                    <h2 class="info-subtitle">Из чего состоят восточные ароматы</h2>
+                    <!-- Второй подзаголовок с эмодзи свечи -->
+                    <p class="info-text">Основа восточных композиций — смолы (ладан, мирра), бальзамы, пряности (корица, гвоздика, шафран), животные ноты (мускус, амбра) и сладкие аккорды (ваниль, тонка). Они создают многогранную, постоянно раскрывающуюся пирамиду, которая меняется на коже в течение многих часов.</p>
+                    
+                    <h2 class="info-subtitle">Когда и кому подходят</h2>
+                    <p class="info-text">Восточные ароматы идеальны для вечера, холодного времени года и особых мероприятий. Они подходят уверенным в себе людям, которые хотят привлечь внимание и оставить яркое впечатление.</p>
+                    
+                    <h2 class="info-subtitle">Популярные восточные ноты</h2>
+                    <!-- Эмодзи масляной лампы (создаёт восточный колорит) -->
+                    <p class="info-text">Уд — благородная древесина с животным оттенком, амбра — тёплая и солёная, ваниль — сладкая и успокаивающая, шафран — пряный и кожистый, ладан — дымный и медитативный.</p>
+                </div>
+            </div>
+
+            <!-- Секция слайдера с отзывами покупателей -->
+            <div class="reviews-slider-section">
+                <h3 class="slider-title title-with-icon"><span class="ui-icon icon-message" aria-hidden="true"></span>Отзывы покупателей</h3>
+                <!-- Заголовок третьего уровня с эмодзи диалогового облака -->
+                <div class="reviews-slider-wrapper">
+                    <!-- Обёртка слайдера с относительным позиционированием (нужна для позиционирования кнопок) -->
+                    <div class="reviews-slider-track" id="reviewsSliderTrack"></div>
+                    <!-- "Дорожка" слайдера — контейнер, внутри которого горизонтально расположены карточки отзывов.
+                         Через JavaScript будет меняться transform: translateX() для прокрутки -->
+                    <button class="reviews-slider-btn prev-review" id="prevReview" aria-label="Предыдущий отзыв">‹</button>
+                    <!-- Кнопка для перелистывания назад (к предыдущему отзыву) -->
+                    <button class="reviews-slider-btn next-review" id="nextReview" aria-label="Следующий отзыв">›</button>
+                    <!-- Кнопка для перелистывания вперёд (к следующему отзыву) -->
+                </div>
+                <div class="reviews-slider-dots" id="reviewsSliderDots"></div>
+                <!-- Контейнер для точек-индикаторов — показывает, на каком слайде мы находимся -->
+            </div>
+
+            <!-- Форма для добавления нового отзыва -->
+            <div class="review-form-section">
+                <div class="review-form-wrapper">
+                    <!-- Обёртка формы для стилизации (можно сделать flex для расположения поля и кнопки в ряд) -->
+                    <input type="text" class="review-input" id="reviewInput" placeholder="Напишите свой отзыв..." maxlength="500" aria-label="Напишите свой отзыв">
+                    <!-- Поле ввода текста отзыва:
+                         type="text" — однострочное текстовое поле,
+                         maxlength="500" — максимальная длина 500 символов,
+                         placeholder — подсказка внутри поля -->
+                    <button class="review-submit-btn button-with-icon" id="submitReviewBtn"><span class="ui-icon icon-send" aria-hidden="true"></span>Отправить</button>
+                    <!-- Кнопка отправки отзыва с эмодзи конверта -->
+                </div>
+                <div class="review-hint title-with-icon"><span class="ui-icon icon-pencil" aria-hidden="true"></span>Поделитесь своим мнением об ароматах этой категории</div>
+                <!-- Небольшая подсказка под формой с эмодзи карандаша -->
+            </div>
+
+            <!-- Блок с кнопкой возврата на главную блога -->
+            <div style="text-align: center; margin: 20px 0;">
+                <!-- inline-стили для центрирования и отступа сверху/снизу -->
+                <button class="lab-back-btn" id="backToBlogMainBtn">← На главную блога</button>
+                <!-- Кнопка, при клике на которую JavaScript перенаправит пользователя на главную блога -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <!-- Подвал сайта — повторяющаяся часть на всех страницах -->
+        <div class="footer-logo-mini">Senshn</div>
+        <!-- Мини-логотип в подвале (текстовый) -->
+        <div class="contacts-grid">
+            <!-- Сетка контактных иконок и подписей (grid или flex) -->
+            <a class="contact-icon-wrapper" href="tel:+78005553535"><div class="contact-circle"><span class="contact-icon contact-icon-phone" aria-hidden="true"></span></div><div class="contact-label">телефон</div></a>
+            <!-- Каждый контакт: иконка в круге и текстовая подпись -->
+            <a class="contact-icon-wrapper" href="mailto:hello@senshn.ru"><div class="contact-circle"><span class="contact-icon contact-icon-email" aria-hidden="true"></span></div><div class="contact-label">email</div></a>
+            <a class="contact-icon-wrapper" href="https://yandex.ru/maps/?text=%D0%90%D0%BB%D1%8C%D0%BC%D0%B5%D1%82%D1%8C%D0%B5%D0%B2%D1%81%D0%BA%2C+%D1%83%D0%BB.+%D0%9C%D0%B8%D1%80%D0%B0%2C+10" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-address" aria-hidden="true"></span></div><div class="contact-label">адрес</div></a>
+            <a class="contact-icon-wrapper" href="https://wa.me/78005553535" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-whatsapp" aria-hidden="true"></span></div><div class="contact-label">whatsapp</div></a>
+            <a class="contact-icon-wrapper" href="https://www.instagram.com/zxc_fghj_qwerty?igsh=MXhkeHdmMDN2NnYyYQ%3D%3D&utm_source=qr" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-instagram" aria-hidden="true"></span></div><div class="contact-label">instagram</div></a>
+            <a class="contact-icon-wrapper" href="https://t.me/senhn" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-telegram" aria-hidden="true"></span></div><div class="contact-label">telegram</div></a>
+        </div>
+        <div class="email-footer">hello@senshn.ru</div>
+        <!-- Электронная почта для связи -->
+        <div class="footer-bottom">© 2026 Senshn — осознанный выбор ароматов</div>
+        <!-- Копирайт и слоган компании -->
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <!-- Подключение единого JavaScript-файла для всего сайта.
+         Он содержит логику:
+         - открытия/закрытия мобильного меню,
+         - переключения светлой/тёмной темы,
+         - работы слайдера отзывов (загрузка, прокрутка, добавление новых),
+         - отправки отзывов (сохранение в localStorage или на сервер),
+         - навигации (кнопка "На главную блога"),
+         - обработки профиля пользователя -->
+</body>
+</html>
+

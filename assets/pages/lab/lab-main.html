@@ -1,0 +1,162 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- Основная информация о странице -->
+    <meta charset="UTF-8">
+    <meta name="description" content="Лаборатория ароматов Senshn: интерактивная карта ароматов, ингредиенты и технология создания парфюмов.">
+ <!-- Кодировка символов для корректного отображения кириллицы -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#c4a484"> <!-- Настройки адаптивности для мобильных устройств -->
+    <title>Senshn — Лаборатория ароматов</title> <!-- Заголовок вкладки браузера -->
+    <link rel="stylesheet" href="../../css/style.css"> <!-- Подключение глобального CSS файла -->
+    <!-- Подключение шрифтов Google Fonts: основной антиквенный (Cormorant), современный (Inter) и рукописный (Caveat) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:opsz,wght@14..32,300;400;500;600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ШАПКА САЙТА (HEADER) -->
+    <header>
+        <div class="header-content">
+            <!-- Круглая кнопка-логотип, при клике переключает тему (светлая/тёмная) -->
+            <button class="logo-circle" id="themeToggleLogo" aria-label="Переключить тему"><img src="../../images/logo.png" alt="Senshn" class="logo-image"></button>
+            <!-- Кнопка бургер-меню для мобильных устройств -->
+            <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Переключить тему"><div class="theme-icon-wrapper"><span class="theme-icon"></span></div></button>
+            <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню">
+                <div class="burger-icon-wrapper">
+                    <div class="burger-lines">
+                        <div class="burger-line"></div>
+                        <div class="burger-line"></div>
+                        <div class="burger-line"></div>
+                    </div>
+                </div>
+            </button>
+        </div>
+    </header>
+
+    <!-- МОБИЛЬНОЕ МЕНЮ (выдвижная панель) -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="menu-items">
+            <!-- Ссылки на основные разделы сайта -->
+            <a href="../../../index.html" class="menu-item">главная</a>
+            <a href="lab-main.html" class="menu-item">лаборатория</a>
+            <a href="../auth/login.html" class="menu-item">регистрация</a>
+            <a href="../cart.html" class="menu-item">корзина<span class="cart-badge"></span></a>
+            <a href="../blog/blog-main.html" class="menu-item">блог</a>
+            <a href="../quiz/quiz-main.html" class="menu-item">квиз</a>
+            <a href="#" class="menu-item" id="profileLink">профиль</a> <!-- ссылка на профиль динамическая -->
+        </div>
+    </div>
+    <div class="overlay" id="overlay"></div> <!-- Затемняющий фон при открытом меню -->
+
+    <!-- ОСНОВНОЕ СОДЕРЖИМОЕ СТРАНИЦЫ -->
+    <main>
+        <div class="container">
+            <!-- СЕКЦИЯ ПОИСКА по карте ароматов -->
+            <div class="lab-search-section">
+                <div class="search-container">
+                    <div class="search-input-wrapper">
+                        <!-- Поле ввода поискового запроса (поиск по категориям ароматов) -->
+                        <input type="text" class="search-input" id="labSearchInput" placeholder="Поиск по названию товара... (Rose Noir, Santal, Lemon...)" aria-label="Поиск по ароматам">
+                        <button class="search-button" id="labSearchBtn">Найти</button> <!-- Кнопка запуска поиска -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- СЕКЦИЯ ИНТЕРАКТИВНОЙ КАРТЫ -->
+            <div class="lab-map-section">
+                <div class="map-container">
+                    <!-- Контейнер карты, позиционирование областей (зон) ароматов -->
+                    <div class="map-areas">
+                        <!-- Цветочные ароматы — верхний левый, смещён вправо и вниз от края -->
+                        <div class="map-zone zone-floral" data-target="lab-floral.html" data-zone="Цветочные ароматы" style="top: 14%; left: 18%;">
+                            <img src="../../images/lab-map/lab-map-floral.jpg" alt="Цветочные ароматы">
+                            <div class="map-zone-caption"><span class="zone-caption-name">Цветочные</span></div>
+                        </div>
+                        <!-- Восточные ароматы — верхний правый, ближе к верху и краю -->
+                        <div class="map-zone zone-oriental" data-target="lab-oriental.html" data-zone="Восточные ароматы" style="top: 5%; right: 14%; left: auto;">
+                            <img src="../../images/lab-map/lab-map-oriental.jpg" alt="Восточные ароматы">
+                            <div class="map-zone-caption"><span class="zone-caption-name">Восточные</span></div>
+                        </div>
+                        <!-- Цитрусовые ароматы — нижний левый, прижат к краю -->
+                        <div class="map-zone zone-citrus" data-target="lab-citrus.html" data-zone="Цитрусовые ароматы" style="bottom: 6%; left: 6%; top: auto;">
+                            <img src="../../images/lab-map/lab-map-citrus.jpg" alt="Цитрусовые ароматы">
+                            <div class="map-zone-caption"><span class="zone-caption-name">Цитрусовые</span></div>
+                        </div>
+                        <!-- Древесные ароматы — нижний правый, чуть выше и дальше от края -->
+                        <div class="map-zone zone-wood" data-target="lab-wood.html" data-zone="Древесные ароматы" style="bottom: 16%; right: 10%; top: auto; left: auto;">
+                            <img src="../../images/lab-map/lab-map-wood.jpg" alt="Древесные ароматы">
+                            <div class="map-zone-caption"><span class="zone-caption-name">Древесные</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- КАРТОЧКИ КАТЕГОРИЙ (заменяют легенду) -->
+                <div class="map-category-grid">
+                    <div class="map-category-card" data-target="lab-floral.html">
+                        <img class="map-category-img" src="../../images/lab-map/lab-map-floral.jpg" alt="Цветочные">
+                        <div class="map-category-info">
+                            <div class="map-category-name">Цветочные</div>
+                            <div class="map-category-notes">Роза · Жасмин · Лаванда</div>
+                        </div>
+                    </div>
+                    <div class="map-category-card" data-target="lab-oriental.html">
+                        <img class="map-category-img" src="../../images/lab-map/lab-map-oriental.jpg" alt="Восточные">
+                        <div class="map-category-info">
+                            <div class="map-category-name">Восточные</div>
+                            <div class="map-category-notes">Уд · Амбра · Шафран</div>
+                        </div>
+                    </div>
+                    <div class="map-category-card" data-target="lab-citrus.html">
+                        <img class="map-category-img" src="../../images/lab-map/lab-map-citrus.jpg" alt="Цитрусовые">
+                        <div class="map-category-info">
+                            <div class="map-category-name">Цитрусовые</div>
+                            <div class="map-category-notes">Бергамот · Лимон · Юдзу</div>
+                        </div>
+                    </div>
+                    <div class="map-category-card" data-target="lab-wood.html">
+                        <img class="map-category-img" src="../../images/lab-map/lab-map-wood.jpg" alt="Древесные">
+                        <div class="map-category-info">
+                            <div class="map-category-name">Древесные</div>
+                            <div class="map-category-notes">Сандал · Кедр · Ветивер</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- СЕКЦИЯ ССЫЛОК-КАРТОЧЕК (Дополнительные страницы лаборатории) -->
+            <div class="lab-links-section">
+                <div class="lab-links-grid">
+                    <!-- Карточка "Ингредиенты" -->
+                    <a href="ingredients.html" class="lab-link-card"><div class="lab-link-icon lab-link-icon-ingredients" aria-hidden="true"></div><div class="lab-link-text">Ингредиенты</div></a>
+                    <!-- Карточка "Технология" -->
+                    <a href="technology.html" class="lab-link-card"><div class="lab-link-icon lab-link-icon-technology" aria-hidden="true"></div><div class="lab-link-text">Технология</div></a>
+                    <!-- Карточка "Контроль качества" -->
+                    <a href="quality-control.html" class="lab-link-card"><div class="lab-link-icon lab-link-icon-quality" aria-hidden="true"></div><div class="lab-link-text">Контроль качества</div></a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ПОДВАЛ САЙТА (FOOTER) -->
+    <footer>
+        <div class="footer-logo-mini">Senshn</div> <!-- Мини-логотип в подвале -->
+        <div class="contacts-grid">
+            <!-- Блок контактов: каждая иконка с подписью -->
+            <a class="contact-icon-wrapper" href="tel:+78005553535"><div class="contact-circle"><span class="contact-icon contact-icon-phone" aria-hidden="true"></span></div><div class="contact-label">телефон</div></a>
+            <a class="contact-icon-wrapper" href="mailto:hello@senshn.ru"><div class="contact-circle"><span class="contact-icon contact-icon-email" aria-hidden="true"></span></div><div class="contact-label">email</div></a>
+            <a class="contact-icon-wrapper" href="https://yandex.ru/maps/?text=%D0%90%D0%BB%D1%8C%D0%BC%D0%B5%D1%82%D1%8C%D0%B5%D0%B2%D1%81%D0%BA%2C+%D1%83%D0%BB.+%D0%9C%D0%B8%D1%80%D0%B0%2C+10" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-address" aria-hidden="true"></span></div><div class="contact-label">адрес</div></a>
+            <a class="contact-icon-wrapper" href="https://wa.me/78005553535" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-whatsapp" aria-hidden="true"></span></div><div class="contact-label">whatsapp</div></a>
+            <a class="contact-icon-wrapper" href="https://www.instagram.com/zxc_fghj_qwerty?igsh=MXhkeHdmMDN2NnYyYQ%3D%3D&utm_source=qr" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-instagram" aria-hidden="true"></span></div><div class="contact-label">instagram</div></a>
+            <a class="contact-icon-wrapper" href="https://t.me/senhn" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-telegram" aria-hidden="true"></span></div><div class="contact-label">telegram</div></a>
+        </div>
+        <div class="email-footer">hello@senshn.ru</div> <!-- Электронная почта для связи -->
+        <div class="footer-bottom">© 2026 Senshn — осознанный выбор ароматов</div> <!-- Копирайт -->
+    </footer>
+
+    <!-- Подключение основного JavaScript файла (отвечает за меню, поиск, переключение тем) -->
+    <script src="../../js/main.js"></script>
+</body>
+</html>
+

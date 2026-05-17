@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<!-- Объявляет тип документа как HTML5 — это стандартный способ указать браузеру, что страница написана на современном HTML -->
+<html lang="ru">
+<!-- Корневой элемент документа. Атрибут lang="ru" указывает, что основной язык страницы русский (для поисковиков и скринридеров) -->
+
+<head>
+    <!-- Блок служебной информации о странице (не отображается напрямую) -->
+    <meta charset="UTF-8">
+    <meta name="description" content="Административная панель Senshn для управления товарами, заказами и пользователями.">
+
+    <!-- Задаёт кодировку символов UTF-8 — поддерживает все символы, включая русский язык и спецзнаки -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#c4a484">
+    <!-- Управляет отображением на мобильных устройствах:
+         width=device-width — ширина равна ширине экрана,
+         initial-scale=1.0 — начальный масштаб 100%,
+         maximum-scale=1.0 — запрещает масштабирование выше 100%,
+         user-scalable=yes — разрешает пользователю масштабирование,
+         viewport-fit=cover — для экранов с вырезом (iPhone X+) -->
+    <title>Senshn — Админ-панель</title>
+    <!-- Заголовок вкладки браузера -->
+    <link rel="stylesheet" href="../../css/style.css">
+    <!-- Подключает внешний CSS-файл из папки на два уровня выше: ../../css/style.css (основные стили сайта) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Подключает шрифты Google Fonts:
+         Cormorant Garamond (антиквенный, разной насыщенности),
+         Inter (современный гротеск, с настройкой оптического размера),
+         Caveat (рукописный) — для стилизации сайта -->
+</head>
+
+<body>
+    <!-- Тело документа — видимая пользователю часть страницы -->
+
+    <header>
+        <!-- Шапка сайта (верхняя панель) -->
+        <div class="header-content">
+            <!-- Контейнер для содержимого шапки, используется для флексов/сеток -->
+            <button class="logo-circle" id="themeToggleLogo" aria-label="Переключить тему"><img src="../../images/logo.png" alt="Senshn" class="logo-image"></button>
+            <!-- Кнопка-логотип в виде круга с буквой S.
+                 id="themeToggleLogo" — используется для переключения темы (светлая/тёмная) -->
+            <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Переключить тему"><div class="theme-icon-wrapper"><span class="theme-icon"></span></div></button>
+            <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню">
+                <!-- Кнопка бургер-меню для мобильных устройств -->
+                <div class="burger-icon-wrapper"><div class="burger-lines"><div class="burger-line"></div><div class="burger-line"></div><div class="burger-line"></div></div></div>
+                <!-- Три горизонтальные линии — стандартный иконка бургера -->
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <!-- Выпадающее/выезжающее мобильное меню. Изначально скрыто, показывается по клику на бургер -->
+        <div class="menu-items">
+            <!-- Контейнер для пунктов меню -->
+            <a href="../../../index.html" class="menu-item">главная</a>
+            <!-- Ссылка на главную страницу (два уровня вверх + index.html) -->
+            <a href="../lab/lab-main.html" class="menu-item">лаборатория</a>
+            <!-- Ссылка на раздел "лаборатория" -->
+            <a href="login.html" class="menu-item">регистрация</a>
+            <!-- Ссылка на страницу входа/регистрации (в той же папке, что и админка) -->
+            <a href="../cart.html" class="menu-item">корзина<span class="cart-badge"></span></a>
+            <!-- Ссылка на корзину -->
+            <a href="../blog/blog-main.html" class="menu-item">блог</a>
+            <!-- Ссылка на главную блога -->
+            <a href="../quiz/quiz-main.html" class="menu-item">квиз</a>
+            <a href="#" class="menu-item" id="profileLink">профиль</a>
+            <!-- Ссылка на профиль (пока пустая заглушка, id для обработки в JS) -->
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <!-- Полупрозрачный слой затемнения под меню (оверлей). Закрывает содержимое при открытом мобильном меню -->
+
+    <main>
+        <!-- Основное содержимое страницы -->
+        <div class="container">
+            <!-- Контейнер-обёртка для центрирования и ограничения ширины контента -->
+
+            <div class="admin-header-info">
+                <!-- Блок информации об администраторе в шапке админки -->
+                <div class="admin-name title-with-icon"><span class="ui-icon icon-crown" aria-hidden="true"></span>Админ: <span id="adminName">Загрузка...</span></div>
+                <!-- Отображает имя администратора. span с id="adminName" будет заполнен через JavaScript -->
+                <div class="admin-notifications">
+                    <!-- Блок иконок уведомлений -->
+                    <div class="notification-icon"><span class="ui-icon icon-bell" aria-hidden="true"></span><span class="notification-badge">3</span></div>
+                    <!-- Иконка уведомлений (колокольчик) и бейдж с числом непрочитанных уведомлений (3) -->
+                    <div class="notification-icon"><span class="ui-icon icon-message" aria-hidden="true"></span><span class="notification-badge">5</span></div>
+                    <!-- Иконка сообщений/чата с бейджем 5 -->
+                    <div class="notification-icon"><span class="ui-icon icon-package" aria-hidden="true"></span><span class="notification-badge">2</span></div>
+                    <!-- Иконка заказов с бейджем 2 (например, новых заказов) -->
+                </div>
+            </div>
+
+            <div class="admin-grid">
+                <!-- Сетка карточек панели администратора (CSS Grid) -->
+
+                <div class="admin-card"><h3 class="card-title title-with-icon"><span class="ui-icon icon-sparkles" aria-hidden="true"></span>Быстрые действия</h3><div class="quick-actions-grid"><button class="action-btn button-with-icon"><span class="ui-icon icon-plus" aria-hidden="true"></span>Новый товар</button><button class="action-btn button-with-icon"><span class="ui-icon icon-package" aria-hidden="true"></span>Новый заказ</button><button class="action-btn button-with-icon"><span class="ui-icon icon-user" aria-hidden="true"></span>Новый пользователь</button><button class="action-btn button-with-icon"><span class="ui-icon icon-chart" aria-hidden="true"></span>Отчёт</button><button class="action-btn button-with-icon"><span class="ui-icon icon-sale" aria-hidden="true"></span>Акция</button><button class="action-btn button-with-icon"><span class="ui-icon icon-mail" aria-hidden="true"></span>Рассылка</button></div></div>
+                <!-- Карточка с кнопками быстрых действий (добавление товара, заказа, пользователя, отчёт, акция, рассылка) -->
+
+                <div class="admin-card"><h3 class="card-title title-with-icon"><span class="ui-icon icon-refresh" aria-hidden="true"></span>Последние операции</h3><div class="items-list" id="recentOperations"></div></div>
+                <!-- Карточка для списка последних операций (динамически заполняется через JS). id="recentOperations" -->
+
+                <div class="admin-card"><h3 class="card-title title-with-icon"><span class="ui-icon icon-alert" aria-hidden="true"></span>Товары (заканчиваются)</h3><div class="items-list" id="lowStockItems"></div></div>
+                <!-- Карточка для товаров с низким остатком (id="lowStockItems" для JS) -->
+
+                <div class="admin-card"><h3 class="card-title title-with-icon"><span class="ui-icon icon-alert" aria-hidden="true"></span>Проблемные заказы</h3><div class="items-list" id="problemOrders"></div></div>
+                <!-- Карточка для заказов с проблемами (оплата, отгрузка и т.п.) — id="problemOrders" -->
+
+                <div class="admin-card"><h3 class="card-title title-with-icon"><span class="ui-icon icon-message" aria-hidden="true"></span>Отзывы (без ответа)</h3><div class="items-list" id="pendingReviews"></div></div>
+                <!-- Карточка отзывов, ожидающих ответа администратора (id="pendingReviews") -->
+
+                <div class="admin-card"><h3 class="card-title title-with-icon"><span class="ui-icon icon-clipboard" aria-hidden="true"></span>В работе</h3><div class="items-list" id="tasksList"></div></div>
+                <!-- Карточка текущих задач администратора (id="tasksList") -->
+            </div>
+
+            <div class="logout-section"><button class="logout-btn button-with-icon" id="logoutBtn"><span class="ui-icon icon-logout" aria-hidden="true"></span>Выйти из аккаунта</button></div>
+            <!-- Секция с кнопкой выхода из аккаунта. id="logoutBtn" для обработчика клика в JS -->
+        </div>
+    </main>
+
+    <footer>
+        <!-- Подвал сайта -->
+        <div class="footer-logo-mini">Senshn</div>
+        <!-- Уменьшенная версия логотипа в подвале -->
+
+        <div class="contacts-grid">
+            <!-- Сетка иконок контактов -->
+            <a class="contact-icon-wrapper" href="tel:+78005553535"><div class="contact-circle"><span class="contact-icon contact-icon-phone" aria-hidden="true"></span></div><div class="contact-label">телефон</div></a>
+            <!-- Иконка телефона с подписью -->
+            <a class="contact-icon-wrapper" href="mailto:hello@senshn.ru"><div class="contact-circle"><span class="contact-icon contact-icon-email" aria-hidden="true"></span></div><div class="contact-label">email</div></a>
+            <!-- Иконка email -->
+            <a class="contact-icon-wrapper" href="https://yandex.ru/maps/?text=%D0%90%D0%BB%D1%8C%D0%BC%D0%B5%D1%82%D1%8C%D0%B5%D0%B2%D1%81%D0%BA%2C+%D1%83%D0%BB.+%D0%9C%D0%B8%D1%80%D0%B0%2C+10" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-address" aria-hidden="true"></span></div><div class="contact-label">адрес</div></a>
+            <!-- Иконка адреса -->
+            <a class="contact-icon-wrapper" href="https://wa.me/78005553535" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-whatsapp" aria-hidden="true"></span></div><div class="contact-label">whatsapp</div></a>
+            <!-- Иконка WhatsApp -->
+            <a class="contact-icon-wrapper" href="https://www.instagram.com/zxc_fghj_qwerty?igsh=MXhkeHdmMDN2NnYyYQ%3D%3D&utm_source=qr" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-instagram" aria-hidden="true"></span></div><div class="contact-label">instagram</div></a>
+            <!-- Иконка Instagram -->
+            <a class="contact-icon-wrapper" href="https://t.me/senhn" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-telegram" aria-hidden="true"></span></div><div class="contact-label">telegram</div></a>
+            <!-- Иконка Telegram -->
+        </div>
+
+        <div class="email-footer">hello@senshn.ru</div>
+        <!-- Электронная почта поддержки в подвале -->
+
+        <div class="footer-bottom">© 2026 Senshn — осознанный выбор ароматов</div>
+        <!-- Копирайт и слоган компании -->
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <!-- Подключение основного JavaScript-файла (на два уровня выше: ../../js/main.js), который содержит логику для переключения темы, бургер-меню, админ-панели, уведомлений и т.д. -->
+</body>
+
+</html>
+<!-- Закрывающий тег HTML-документа -->
+

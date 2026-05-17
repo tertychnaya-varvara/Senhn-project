@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+<!-- Объявляет документ как HTML5. Это нужно, чтобы браузер использовал современный режим отображения. -->
+
+<html lang="ru">
+<!-- Корневой элемент страницы. lang="ru" сообщает браузеру и поисковым системам, что контент написан на русском языке. -->
+
+<head>
+    <!-- Блок технической информации страницы: кодировка, адаптивность, заголовок, стили и шрифты. -->
+
+    <meta charset="UTF-8">
+    <!-- Кодировка UTF-8 нужна для корректного отображения русских букв и специальных символов. -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#c4a484">
+    <!-- Настройки адаптивности: ширина равна экрану устройства, начальный масштаб 100%, масштабирование пользователем разрешено. -->
+
+    <meta name="description" content="Senshn — технология создания и раскрытия ароматов">
+    <!-- Краткое описание страницы для поисковых систем и предпросмотра ссылок. -->
+
+    <title>Senshn — Технология</title>
+    <!-- Заголовок вкладки браузера. -->
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <!-- Подключает общий файл стилей. Текущая страница лежит в assets/pages/lab, поэтому поднимаемся на два уровня к assets. -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Подключает шрифты проекта: Cormorant Garamond для заголовков, Inter для основного текста, Caveat для акцентов. -->
+</head>
+
+<body>
+    <!-- Тело документа: всё видимое содержимое страницы. -->
+
+    <header>
+        <!-- Шапка сайта с логотипом и кнопкой мобильного меню. -->
+
+        <div class="header-content">
+            <!-- Внутренний контейнер шапки. -->
+
+            <button class="logo-circle" id="themeToggleLogo" aria-label="Переключить тему"><img src="../../images/logo.png" alt="Senshn" class="logo-image"></button>
+            <!-- Кнопка-логотип. JavaScript использует id="themeToggleLogo" для переключения светлой и тёмной темы. -->
+
+            <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Переключить тему"><div class="theme-icon-wrapper"><span class="theme-icon"></span></div></button>
+            <button class="burger-btn" id="burgerBtn" aria-label="Меню">
+                <!-- Кнопка открытия мобильного меню. -->
+
+                <div class="burger-icon-wrapper">
+                    <!-- Обёртка для анимации иконки бургера. -->
+
+                    <div class="burger-lines">
+                        <!-- Три линии стандартной иконки меню. -->
+
+                        <div class="burger-line"></div>
+                        <div class="burger-line"></div>
+                        <div class="burger-line"></div>
+                    </div>
+                </div>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <!-- Мобильное выезжающее меню. Открывается через JavaScript по клику на бургер. -->
+
+        <div class="menu-items">
+            <!-- Основные ссылки сайта. -->
+
+            <a href="../../../index.html" class="menu-item">главная</a>
+            <!-- Ссылка на корневую главную страницу проекта. -->
+
+            <a href="lab-main.html" class="menu-item">лаборатория</a>
+            <!-- Ссылка на главную страницу лаборатории. -->
+
+            <a href="../auth/login.html" class="menu-item">регистрация</a>
+            <!-- Ссылка на страницу входа и регистрации. -->
+
+            <a href="../cart.html" class="menu-item">корзина<span class="cart-badge"></span></a>
+            <!-- Ссылка на корзину. -->
+
+            <a href="../blog/blog-main.html" class="menu-item">блог</a>
+            <!-- Ссылка на главную страницу блога. -->
+
+            <a href="../quiz/quiz-main.html" class="menu-item">квиз</a>
+            <a href="#" class="menu-item" id="profileLink">профиль</a>
+            <!-- Ссылка на профиль. Обрабатывается в общем JavaScript в зависимости от авторизации. -->
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <!-- Затемняющий слой под мобильным меню. Клик по нему закрывает меню. -->
+
+    <main>
+        <!-- Основной уникальный контент страницы технологии. -->
+
+        <div class="container">
+            <!-- Контейнер ограничивает ширину контента и даёт боковые отступы на мобильных экранах. -->
+
+            <div class="lab-category-header">
+                <!-- Верхний блок страницы с названием раздела. -->
+
+                <h1 class="lab-category-title">Технология</h1>
+                <!-- Главный заголовок страницы. -->
+
+                <p class="lab-category-subtitle">Как формула превращается в готовый аромат</p>
+                <!-- Короткое пояснение под заголовком. -->
+            </div>
+
+            <div class="info-block">
+                <!-- Информационная карточка с описанием технологического процесса. -->
+
+                <div class="info-content">
+                    <!-- Внутренний контейнер текста. -->
+
+                    <h2 class="info-subtitle">Пирамида аромата</h2>
+                    <!-- Подраздел о структуре композиции. -->
+
+                    <p class="info-text">Каждая композиция собирается как трёхуровневая пирамида: верхние ноты дают первое впечатление, средние раскрывают характер, базовые отвечают за глубину и стойкость.</p>
+                    <!-- Описание логики раскрытия аромата. -->
+
+                    <h2 class="info-subtitle">Мацерация</h2>
+                    <!-- Подраздел о выдержке аромата. -->
+
+                    <p class="info-text">После смешивания концентрат выдерживается в контролируемых условиях. За это время ноты соединяются, резкие грани смягчаются, а звучание становится более цельным.</p>
+                    <!-- Объяснение этапа выдержки после смешивания компонентов. -->
+
+                    <h2 class="info-subtitle">Фильтрация и стабилизация</h2>
+                    <!-- Подраздел о подготовке формулы к розливу. -->
+
+                    <p class="info-text">Перед розливом смесь проходит фильтрацию и температурную стабилизацию. Это помогает сохранить прозрачность, чистоту звучания и одинаковое качество от партии к партии.</p>
+                    <!-- Описание технического контроля перед упаковкой. -->
+
+                    <h2 class="info-subtitle">Тестовое раскрытие</h2>
+                    <!-- Подраздел о проверке готовой композиции на коже и блоттерах. -->
+
+                    <p class="info-text">Финальная формула тестируется на блоттерах и коже: мы отслеживаем старт, сердце, базу, шлейф и поведение аромата через несколько часов после нанесения.</p>
+                    <!-- Описание финальной проверки перед выпуском. -->
+                </div>
+            </div>
+
+            <div style="text-align: center; margin: 20px 0;">
+                <!-- Блок с кнопкой возврата на главную страницу лаборатории. -->
+
+                <button class="lab-back-btn" id="backToLabBtn">← Назад в лабораторию</button>
+                <!-- Кнопка обрабатывается общим main.js и возвращает пользователя на lab-main.html. -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <!-- Подвал сайта с контактами и копирайтом. -->
+
+        <div class="footer-logo-mini">Senshn</div>
+        <!-- Мини-логотип в подвале. -->
+
+        <div class="contacts-grid">
+            <!-- Сетка контактов с локальными SVG-иконками. -->
+
+            <a class="contact-icon-wrapper" href="tel:+78005553535"><div class="contact-circle"><span class="contact-icon contact-icon-phone" aria-hidden="true"></span></div><div class="contact-label">телефон</div></a>
+            <a class="contact-icon-wrapper" href="mailto:hello@senshn.ru"><div class="contact-circle"><span class="contact-icon contact-icon-email" aria-hidden="true"></span></div><div class="contact-label">email</div></a>
+            <a class="contact-icon-wrapper" href="https://yandex.ru/maps/?text=%D0%90%D0%BB%D1%8C%D0%BC%D0%B5%D1%82%D1%8C%D0%B5%D0%B2%D1%81%D0%BA%2C+%D1%83%D0%BB.+%D0%9C%D0%B8%D1%80%D0%B0%2C+10" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-address" aria-hidden="true"></span></div><div class="contact-label">адрес</div></a>
+            <a class="contact-icon-wrapper" href="https://wa.me/78005553535" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-whatsapp" aria-hidden="true"></span></div><div class="contact-label">whatsapp</div></a>
+            <a class="contact-icon-wrapper" href="https://www.instagram.com/zxc_fghj_qwerty?igsh=MXhkeHdmMDN2NnYyYQ%3D%3D&utm_source=qr" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-instagram" aria-hidden="true"></span></div><div class="contact-label">instagram</div></a>
+            <a class="contact-icon-wrapper" href="https://t.me/senhn" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-telegram" aria-hidden="true"></span></div><div class="contact-label">telegram</div></a>
+        </div>
+
+        <div class="email-footer">hello@senshn.ru</div>
+        <!-- Email для связи с поддержкой. -->
+
+        <div class="footer-bottom">© 2026 Senshn — осознанный выбор ароматов</div>
+        <!-- Нижняя строка футера. -->
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <!-- Подключает общий JavaScript: меню, тему, профиль и кнопку возврата в лабораторию. -->
+</body>
+</html>
+

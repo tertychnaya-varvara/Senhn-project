@@ -1,0 +1,383 @@
+﻿<!DOCTYPE html>
+<!-- Объявление типа документа HTML5 - указывает браузеру использовать стандартный режим рендеринга -->
+
+<html lang="ru">
+<!-- Корневой элемент HTML документа. lang="ru" задаёт русский язык страницы для поисковых систем и скринридеров -->
+
+<head>
+    <!-- Блок мета-информации о документе (не отображается на странице) -->
+    
+    <meta charset="UTF-8">
+    <meta name="description" content="Лаборатория восточных ароматов Senshn: состав, ноты и история экзотических парфюмов с удом и амброй.">
+
+    <!-- Устанавливает кодировку UTF-8, которая поддерживает кириллицу и специальные символы -->
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#c4a484">
+    <!-- Настройка области просмотра для адаптивного дизайна:
+         width=device-width - ширина равна ширине экрана устройства
+         initial-scale=1.0 - начальный масштаб 100%
+         maximum-scale=1.0 - запрещает масштабирование (кроме user-scalable=yes)
+         user-scalable=yes - разрешает пользователю масштабирование
+         viewport-fit=cover - для корректного отображения на iPhone X и новее (растягивает контент под "чёлки") -->
+    
+    <title>Senshn — Восточные ароматы</title>
+    <!-- Заголовок вкладки браузера и SEO-тег, отображается в результатах поиска -->
+    
+    <link rel="stylesheet" href="../../css/style.css">
+    <!-- Подключение внешнего CSS-файла со стилями:
+         rel="stylesheet" - тип связи (таблица стилей)
+         href="../../css/style.css" - путь: подняться на 2 уровня вверх, затем в папку css -->
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:opsz,wght@14..32,300;400;500;600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Подключение шрифтов от Google Fonts:
+         Cormorant Garamond - шрифт с засечками для заголовков
+         Inter - современный гротеск для основного текста
+         Caveat - рукописный шрифт для акцентов
+         display=swap - улучшает производительность (сначала системный шрифт, потом загруженный) -->
+</head>
+
+<body>
+    <!-- Тело документа - видимая часть страницы -->
+    
+    <header>
+        <!-- Шапка сайта (навигационная панель) -->
+        
+        <div class="header-content">
+            <!-- Контейнер для содержимого шапки, используется для flex-расположения элементов -->
+            
+            <button class="logo-circle" id="themeToggleLogo" aria-label="Переключить тему"><img src="../../images/logo.png" alt="Senshn" class="logo-image"></button>
+            <!-- Кнопка-логотип:
+                 class="logo-circle" - стилизует кнопку как круг
+                 id="themeToggleLogo" - идентификатор для переключения темы (светлая/тёмная)
+                 Внутри <span>S</span> - буква S как символ бренда Senshn -->
+            
+            <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Переключить тему"><div class="theme-icon-wrapper"><span class="theme-icon"></span></div></button>
+            <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню">
+                <!-- Кнопка бургер-меню (отображается на мобильных устройствах) -->
+                
+                <div class="burger-icon-wrapper">
+                    <!-- Обёртка для иконки бургера для правильного позиционирования -->
+                    
+                    <div class="burger-lines">
+                        <!-- Контейнер для трёх горизонтальных линий -->
+                        
+                        <div class="burger-line"></div>
+                        <!-- Первая полоска бургер-меню -->
+                        <div class="burger-line"></div>
+                        <!-- Вторая полоска бургер-меню -->
+                        <div class="burger-line"></div>
+                        <!-- Третья полоска бургер-меню -->
+                    </div>
+                </div>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <!-- Мобильное выпадающее меню (по умолчанию скрыто через CSS) -->
+        
+        <div class="menu-items">
+            <!-- Список пунктов меню -->
+            
+            <a href="../../../index.html" class="menu-item">главная</a>
+            <!-- Ссылка на главную страницу (подняться на 2 уровня вверх) -->
+            
+            <a href="lab-main.html" class="menu-item">лаборатория</a>
+            <!-- Ссылка на главную страницу лаборатории (текущая директория) -->
+            
+            <a href="../auth/login.html" class="menu-item">регистрация</a>
+            <!-- Ссылка на страницу регистрации (подняться на уровень вверх, затем в auth) -->
+            
+            <a href="../cart.html" class="menu-item">корзина<span class="cart-badge"></span></a>
+            <!-- Ссылка на страницу корзины (подняться на уровень вверх) -->
+            
+            <a href="../blog/blog-main.html" class="menu-item">блог</a>
+            <!-- Ссылка на главную блога (подняться на уровень вверх, затем в blog) -->
+            
+            <a href="../quiz/quiz-main.html" class="menu-item">квиз</a>
+            <a href="#" class="menu-item" id="profileLink">профиль</a>
+            <!-- Ссылка на профиль (href="#" - временная заглушка, id для JavaScript) -->
+        </div>
+    </div>
+    
+    <div class="overlay" id="overlay"></div>
+    <!-- Полупрозрачный оверлей для затемнения фона при открытом мобильном меню -->
+    <!-- При клике на оверлей меню закрывается через JavaScript -->
+
+    <main>
+        <!-- Основное содержимое страницы (уникальный контент, не повторяющийся на других страницах) -->
+        
+        <div class="container">
+            <!-- Контейнер-обёртка для ограничения максимальной ширины и центрирования контента -->
+            
+            <div class="lab-category-header">
+                <!-- Заголовочный блок категории ароматов -->
+                
+                <h1 class="lab-category-title">Восточные ароматы</h1>
+                <!-- Главный заголовок страницы (H1 - важен для SEO, должен быть один на странице)
+                     🌙 - эмодзи полумесяца для визуального оформления -->
+                
+                <p class="lab-category-subtitle">Таинственные и чувственные композиции для особых моментов</p>
+                <!-- Подзаголовок с кратким описанием категории -->
+            </div>
+            
+            <div class="category-promo">
+                <!-- Промо-блок с рекламным текстом и ссылкой на блог -->
+                
+                <p class="category-promo-text">Восточные ароматы — это тайна, страсть и роскошь. Уд, амбра, ваниль и пряности создают глубокие, чувственные композиции с бархатным шлейфом. Идеальны для вечера, зимы и особых моментов.</p>
+                <!-- Маркетинговый текст, описывающий преимущества восточных ароматов -->
+                
+                <a href="../blog/category-oriental.html" class="category-promo-btn">Читать подробнее в блоге →</a>
+                <!-- Кнопка-ссылка на статью блога о восточных ароматах -->
+            </div>
+            
+            <div class="lab-products-horizontal">
+                <!-- Контейнер для горизонтальных карточек товаров (обычно CSS Grid или Flexbox) -->
+                
+                <!-- Карточка 1: Amber Oud -->
+                <div class="lab-product-card-horizontal">
+                    <!-- Карточка товара с горизонтальной ориентацией (изображение слева, текст справа) -->
+                    
+                    <div class="lab-product-image-horizontal">
+                        <img src="../../images/products/amber_oud.jpg" alt="Amber Oud" class="lab-product-photo-horizontal" loading="lazy">
+                        <!-- Фотография товара: загружается из папки images/products/, обрезается по размеру карточки -->
+                    </div>
+                    
+                    <div class="lab-product-info-horizontal">
+                        <!-- Блок с информацией о товаре -->
+                        
+                        <h3 class="lab-product-title-horizontal">Amber Oud</h3>
+                        <!-- Название аромата (заголовок 3-го уровня) -->
+                        
+                        <div class="lab-product-price-horizontal">5 290 ₽</div>
+                        <!-- Цена товара (обёрнута в div для стилизации) -->
+                        
+                        <p class="lab-product-desc-horizontal">Янтарь, уд, шафран. Роскошь и богатство.</p>
+                        <!-- Краткое описание: основные ноты и характер аромата -->
+                        
+                        <div class="lab-product-buttons-horizontal">
+                            <!-- Контейнер для кнопок действий -->
+                            
+                            <button class="lab-product-btn-horizontal lab-btn-buy-horizontal" data-name="Amber Oud">Купить</button>
+                            <!-- Кнопка "Купить":
+                                 data-name - пользовательский атрибут с названием товара
+                                 ⚡ - эмодзи молнии для привлечения внимания -->
+                            
+                            <button class="lab-product-btn-horizontal lab-btn-details-horizontal" data-id="401" data-name="Amber Oud">Подробнее</button>
+                            <!-- Кнопка "Подробнее":
+                                 data-id - уникальный идентификатор товара (401)
+                                 data-name - название товара
+                                 📖 - эмодзи книги -->
+                        </div>
+                        
+                        <div class="product-card-footer">
+                            <!-- Футер карточки с дополнительными характеристиками -->
+                            
+                            <span>Роскошный</span>
+                            <!-- Тег-характеристика: тип аромата -->
+                            <span>Стойкость 12+ часов</span>
+                            <!-- Характеристика: стойкость аромата в часах -->
+                            <span>5.0 (отзывы)</span>
+                            <!-- Рейтинг товара на основе отзывов -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карточка 2: Vanilla Spice -->
+                <div class="lab-product-card-horizontal">
+                    <div class="lab-product-image-horizontal">
+                        <img src="../../images/products/vanilla_spice.jpg" alt="Vanilla Spice" class="lab-product-photo-horizontal" loading="lazy">
+                        <!-- Фотография товара: загружается из папки images/products/, обрезается по размеру карточки -->
+                    </div>
+                    <div class="lab-product-info-horizontal">
+                        <h3 class="lab-product-title-horizontal">Vanilla Spice</h3>
+                        <div class="lab-product-price-horizontal">3 890 ₽</div>
+                        <p class="lab-product-desc-horizontal">Ваниль, корица, гвоздика. Тёплый и пряный.</p>
+                        <div class="lab-product-buttons-horizontal">
+                            <button class="lab-product-btn-horizontal lab-btn-buy-horizontal" data-name="Vanilla Spice">Купить</button>
+                            <button class="lab-product-btn-horizontal lab-btn-details-horizontal" data-id="402" data-name="Vanilla Spice">Подробнее</button>
+                        </div>
+                        <div class="product-card-footer">
+                            <span>Пряный</span>
+                            <span>Стойкость 8+ часов</span>
+                            <span>4.8 (отзывы)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карточка 3: Musk Gold -->
+                <div class="lab-product-card-horizontal">
+                    <div class="lab-product-image-horizontal">
+                        <img src="../../images/products/musk_gold.jpg" alt="Musk Gold" class="lab-product-photo-horizontal" loading="lazy">
+                        <!-- Фотография товара: загружается из папки images/products/, обрезается по размеру карточки -->
+                    </div>
+                    <div class="lab-product-info-horizontal">
+                        <h3 class="lab-product-title-horizontal">Musk Gold</h3>
+                        <div class="lab-product-price-horizontal">4 590 ₽</div>
+                        <p class="lab-product-desc-horizontal">Мускус, амбра, апельсин. Чувственный и глубокий.</p>
+                        <div class="lab-product-buttons-horizontal">
+                            <button class="lab-product-btn-horizontal lab-btn-buy-horizontal" data-name="Musk Gold">Купить</button>
+                            <button class="lab-product-btn-horizontal lab-btn-details-horizontal" data-id="403" data-name="Musk Gold">Подробнее</button>
+                        </div>
+                        <div class="product-card-footer">
+                            <span>Чувственный</span>
+                            <span>Стойкость 10+ часов</span>
+                            <span>4.9 (отзывы)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карточка 4: Saffron Night -->
+                <div class="lab-product-card-horizontal">
+                    <div class="lab-product-image-horizontal">
+                        <img src="../../images/products/saffron_night.jpg" alt="Saffron Night" class="lab-product-photo-horizontal" loading="lazy">
+                        <!-- Фотография товара: загружается из папки images/products/, обрезается по размеру карточки -->
+                    </div>
+                    <div class="lab-product-info-horizontal">
+                        <h3 class="lab-product-title-horizontal">Saffron Night</h3>
+                        <div class="lab-product-price-horizontal">4 990 ₽</div>
+                        <p class="lab-product-desc-horizontal">Шафран, кожа, ладан. Восточная сказка.</p>
+                        <div class="lab-product-buttons-horizontal">
+                            <button class="lab-product-btn-horizontal lab-btn-buy-horizontal" data-name="Saffron Night">Купить</button>
+                            <button class="lab-product-btn-horizontal lab-btn-details-horizontal" data-id="404" data-name="Saffron Night">Подробнее</button>
+                        </div>
+                        <div class="product-card-footer">
+                            <span>Восточный</span>
+                            <span>Стойкость 10+ часов</span>
+                            <span>4.9 (отзывы)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карточка 5: Honey Tabac -->
+                <div class="lab-product-card-horizontal">
+                    <div class="lab-product-image-horizontal">
+                        <img src="../../images/products/honey_tabac.jpg" alt="Honey Tabac" class="lab-product-photo-horizontal" loading="lazy">
+                        <!-- Фотография товара: загружается из папки images/products/, обрезается по размеру карточки -->
+                    </div>
+                    <div class="lab-product-info-horizontal">
+                        <h3 class="lab-product-title-horizontal">Honey Tabac</h3>
+                        <div class="lab-product-price-horizontal">4 390 ₽</div>
+                        <p class="lab-product-desc-horizontal">Мёд, табак, тонка. Сладкий и терпкий.</p>
+                        <div class="lab-product-buttons-horizontal">
+                            <button class="lab-product-btn-horizontal lab-btn-buy-horizontal" data-name="Honey Tabac">Купить</button>
+                            <button class="lab-product-btn-horizontal lab-btn-details-horizontal" data-id="405" data-name="Honey Tabac">Подробнее</button>
+                        </div>
+                        <div class="product-card-footer">
+                            <span>Табачный</span>
+                            <span>Стойкость 9+ часов</span>
+                            <span>4.8 (отзывы)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карточка 6: Incense Smoke -->
+                <div class="lab-product-card-horizontal">
+                    <div class="lab-product-image-horizontal">
+                        <img src="../../images/products/incense_smoke.jpg" alt="Incense Smoke" class="lab-product-photo-horizontal" loading="lazy">
+                        <!-- Фотография товара: загружается из папки images/products/, обрезается по размеру карточки -->
+                    </div>
+                    <div class="lab-product-info-horizontal">
+                        <h3 class="lab-product-title-horizontal">Incense Smoke</h3>
+                        <div class="lab-product-price-horizontal">4 790 ₽</div>
+                        <p class="lab-product-desc-horizontal">Ладан, мирра, бензоин. Церковный мистицизм.</p>
+                        <div class="lab-product-buttons-horizontal">
+                            <button class="lab-product-btn-horizontal lab-btn-buy-horizontal" data-name="Incense Smoke">Купить</button>
+                            <button class="lab-product-btn-horizontal lab-btn-details-horizontal" data-id="406" data-name="Incense Smoke">Подробнее</button>
+                        </div>
+                        <div class="product-card-footer">
+                            <span>Ладанный</span>
+                            <span>Стойкость 11+ часов</span>
+                            <span>4.9 (отзывы)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin: 20px 0;">
+                <!-- Блок с кнопкой возврата (инлайн-стили для центрирования и отступов) -->
+                
+                <button class="lab-back-btn" id="backToLabBtn">← Назад в лабораторию</button>
+                <!-- Кнопка для возврата на главную страницу лаборатории -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <!-- Подвал сайта - контактная информация и копирайт -->
+        
+        <div class="footer-logo-mini">Senshn</div>
+        <!-- Мини-версия логотипа бренда в подвале -->
+        
+        <div class="contacts-grid">
+            <!-- Сетка контактов (CSS Grid для равномерного расположения) -->
+            
+            <a class="contact-icon-wrapper" href="tel:+78005553535"><div class="contact-circle"><span class="contact-icon contact-icon-phone" aria-hidden="true"></span></div><div class="contact-label">телефон</div></a>
+            <!-- Контактный элемент: телефон
+                 contact-icon-wrapper - обёртка для выравнивания
+                 contact-circle - круглая подложка для иконки
+                 contact-label - текстовое описание контакта -->
+            
+            <a class="contact-icon-wrapper" href="mailto:hello@senshn.ru"><div class="contact-circle"><span class="contact-icon contact-icon-email" aria-hidden="true"></span></div><div class="contact-label">email</div></a>
+            <!-- Контакт: email -->
+            
+            <a class="contact-icon-wrapper" href="https://yandex.ru/maps/?text=%D0%90%D0%BB%D1%8C%D0%BC%D0%B5%D1%82%D1%8C%D0%B5%D0%B2%D1%81%D0%BA%2C+%D1%83%D0%BB.+%D0%9C%D0%B8%D1%80%D0%B0%2C+10" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-address" aria-hidden="true"></span></div><div class="contact-label">адрес</div></a>
+            <!-- Контакт: физический адрес -->
+            
+            <a class="contact-icon-wrapper" href="https://wa.me/78005553535" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-whatsapp" aria-hidden="true"></span></div><div class="contact-label">whatsapp</div></a>
+            <!-- Контакт: WhatsApp для быстрой связи -->
+            
+            <a class="contact-icon-wrapper" href="https://www.instagram.com/zxc_fghj_qwerty?igsh=MXhkeHdmMDN2NnYyYQ%3D%3D&utm_source=qr" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-instagram" aria-hidden="true"></span></div><div class="contact-label">instagram</div></a>
+            <!-- Контакт: Instagram аккаунт -->
+            
+            <a class="contact-icon-wrapper" href="https://t.me/senhn" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-telegram" aria-hidden="true"></span></div><div class="contact-label">telegram</div></a>
+            <!-- Контакт: Telegram канал/бот -->
+        </div>
+        
+        <div class="email-footer">hello@senshn.ru</div>
+        <!-- Email для поддержки пользователей (выделен отдельно для важности) -->
+        
+        <div class="footer-bottom">© 2026 Senshn — осознанный выбор ароматов</div>
+        <!-- Копирайт: знак охраны авторского права, год, название бренда и слоган -->
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <!-- Подключение основного JavaScript-файла (содержит функции для бургер-меню, переключения темы, showToast и т.д.) -->
+    
+    <script>
+        // Встроенный JavaScript для специфической логики этой страницы
+        
+        document.querySelectorAll('.lab-btn-buy-horizontal').forEach(btn => {
+            // Находим все кнопки покупки и для каждой добавляем обработчик клика
+            
+            btn.onclick = () => showToast(`Заказ на "${btn.dataset.name}" оформлен!`);
+            // При клике вызываем функцию showToast (из main.js) с сообщением о заказе
+            // Используем шаблонную строку для вставки названия товара из data-name
+        });
+        
+        document.querySelectorAll('.lab-btn-details-horizontal').forEach(btn => {
+            // Находим все кнопки "Подробнее" и для каждой добавляем обработчик
+            
+            btn.onclick = () => {
+                // Анонимная стрелочная функция, выполняемая при клике
+                
+                showToast(`Карточка "${btn.dataset.name}"`);
+                // Показываем всплывающее уведомление о загрузке карточки товара
+                
+                setTimeout(() => location.href = `product-card.html?id=${btn.dataset.id}`, 500);
+                // Через 500 миллисекунд (0.5 секунды) перенаправляем на страницу товара
+                // Передаём ID товара через GET-параметр id
+                // setTimeout нужен, чтобы уведомление успело отобразиться перед переходом
+            };
+        });
+        
+        document.getElementById('backToLabBtn').onclick = () => location.href = 'lab-main.html';
+        // Кнопка возврата: при клике переходим на главную страницу лаборатории
+    </script>
+</body>
+</html>
+<!-- Закрывающий тег HTML, конец документа -->

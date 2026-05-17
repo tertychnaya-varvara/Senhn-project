@@ -1,0 +1,136 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- МЕТА-ИНФОРМАЦИЯ СТРАНИЦЫ -->
+    <meta charset="UTF-8">
+    <meta name="description" content="Ингредиенты Senshn: натуральные и синтетические компоненты, используемые в создании наших ароматов.">
+ <!-- Кодировка для корректного отображения кириллицы -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#c4a484"> <!-- Адаптация под мобильные устройства (масштабирование разрешено) -->
+    <title>Senshn — Ингредиенты</title> <!-- Заголовок вкладки браузера -->
+    
+    <!-- ПОДКЛЮЧЕНИЕ СТИЛЕЙ -->
+    <link rel="stylesheet" href="../../css/style.css"> <!-- Основной файл стилей сайта -->
+    <!-- Шрифты Google Fonts: -->
+    <!-- Cormorant Garamond — антиквенный шрифт для заголовков -->
+    <!-- Inter — современный гротеск для основного текста -->
+    <!-- Caveat — рукописный шрифт для акцентов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ==================== ШАПКА САЙТА (HEADER) ==================== -->
+    <header>
+        <div class="header-content">
+            <!-- Круглая кнопка-логотип с буквой S -->
+            <!-- При клике переключает светлую/тёмную тему через JavaScript -->
+            <button class="logo-circle" id="themeToggleLogo" aria-label="Переключить тему"><img src="../../images/logo.png" alt="Senshn" class="logo-image"></button>
+            
+            <!-- Кнопка бургер-меню для мобильных устройств -->
+            <!-- При клике открывает/закрывает выдвижную панель навигации -->
+            <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Переключить тему"><div class="theme-icon-wrapper"><span class="theme-icon"></span></div></button>
+            <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню">
+                <div class="burger-icon-wrapper">
+                    <div class="burger-lines">
+                        <div class="burger-line"></div>
+                        <div class="burger-line"></div>
+                        <div class="burger-line"></div>
+                    </div>
+                </div>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== МОБИЛЬНОЕ МЕНЮ ==================== -->
+    <!-- Выдвижная панель навигации, видима только на мобильных устройствах -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="menu-items">
+            <!-- Ссылки на основные разделы сайта -->
+            <a href="../../../index.html" class="menu-item">главная</a>          <!-- Главная страница -->
+            <a href="lab-main.html" class="menu-item">лаборатория</a>        <!-- Лаборатория ароматов -->
+            <a href="../auth/login.html" class="menu-item">регистрация</a>   <!-- Страница входа/регистрации -->
+            <a href="../cart.html" class="menu-item">корзина<span class="cart-badge"></span></a>             <!-- Корзина покупок -->
+            <a href="../blog/blog-main.html" class="menu-item">блог</a>      <!-- Блог о парфюмерии -->
+            <a href="../quiz/quiz-main.html" class="menu-item">квиз</a>
+            <a href="#" class="menu-item" id="profileLink">профиль</a>       <!-- Личный кабинет (ссылка динамическая) -->
+        </div>
+    </div>
+    
+    <!-- Затемняющий фон, перекрывающий основной контент при открытом мобильном меню -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ==================== ОСНОВНОЕ СОДЕРЖИМОЕ СТРАНИЦЫ ==================== -->
+    <main>
+        <div class="container">
+            
+            <!-- БЛОК ЗАГОЛОВКА СТРАНИЦЫ -->
+            <div class="lab-category-header">
+                <h1 class="lab-category-title title-with-icon"><span class="ui-icon icon-leaf" aria-hidden="true"></span>Ингредиенты</h1> <!-- Главный заголовок с локальной SVG-иконкой листа -->
+                <p class="lab-category-subtitle">Натуральные компоненты для создания уникальных ароматов</p> <!-- Подзаголовок-описание -->
+            </div>
+            
+            <!-- ИНФОРМАЦИОННЫЙ БЛОК ОБ ИНГРЕДИЕНТАХ -->
+            <div class="info-block">
+                <div class="info-content">
+                    
+                    <!-- Раздел: Натуральные эссенции -->
+                    <h2 class="info-subtitle">Натуральные эссенции</h2>
+                    <p class="info-text">Мы используем только высококачественные натуральные ингредиенты, собранные в экологически чистых регионах мира. Каждый компонент проходит строгий контроль качества.</p>
+                    
+                    <!-- Раздел: Эфирные масла с указанием регионов происхождения -->
+                    <h2 class="info-subtitle">Эфирные масла</h2>
+                    <p class="info-text">
+                        Роза — Болгария<br>           <!-- Дамасская роза из Долины роз -->
+                        Бергамот — Калабрия, Италия<br>  <!-- Бергамот из региона Калабрия -->
+                        Сандал — Австралия<br>         <!-- Австралийский сандал -->
+                        Уд — Лаос<br>                  <!-- Древесина агарового дерева из Лаоса -->
+                        Лаванда — Прованс, Франция      <!-- Лаванда из французского Прованса -->
+                    </p>
+                </div>
+            </div>
+            
+            <!-- КНОПКА ВОЗВРАТА НА ГЛАВНУЮ СТРАНИЦУ ЛАБОРАТОРИИ -->
+            <div style="text-align: center; margin: 20px 0;">
+                <button class="lab-back-btn" id="backToLabBtn">← Назад в лабораторию</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== ПОДВАЛ САЙТА (FOOTER) ==================== -->
+    <footer>
+        <!-- Мини-логотип бренда в подвале -->
+        <div class="footer-logo-mini">Senshn</div>
+        
+        <!-- Сетка контактов: 6 иконок с подписями -->
+        <div class="contacts-grid">
+            <a class="contact-icon-wrapper" href="tel:+78005553535"><div class="contact-circle"><span class="contact-icon contact-icon-phone" aria-hidden="true"></span></div><div class="contact-label">телефон</div></a>
+            <a class="contact-icon-wrapper" href="mailto:hello@senshn.ru"><div class="contact-circle"><span class="contact-icon contact-icon-email" aria-hidden="true"></span></div><div class="contact-label">email</div></a>
+            <a class="contact-icon-wrapper" href="https://yandex.ru/maps/?text=%D0%90%D0%BB%D1%8C%D0%BC%D0%B5%D1%82%D1%8C%D0%B5%D0%B2%D1%81%D0%BA%2C+%D1%83%D0%BB.+%D0%9C%D0%B8%D1%80%D0%B0%2C+10" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-address" aria-hidden="true"></span></div><div class="contact-label">адрес</div></a>
+            <a class="contact-icon-wrapper" href="https://wa.me/78005553535" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-whatsapp" aria-hidden="true"></span></div><div class="contact-label">whatsapp</div></a>
+            <a class="contact-icon-wrapper" href="https://www.instagram.com/zxc_fghj_qwerty?igsh=MXhkeHdmMDN2NnYyYQ%3D%3D&utm_source=qr" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-instagram" aria-hidden="true"></span></div><div class="contact-label">instagram</div></a>
+            <a class="contact-icon-wrapper" href="https://t.me/senhn" target="_blank" rel="noopener"><div class="contact-circle"><span class="contact-icon contact-icon-telegram" aria-hidden="true"></span></div><div class="contact-label">telegram</div></a>
+        </div>
+        
+        <!-- Email для связи с поддержкой -->
+        <div class="email-footer">hello@senshn.ru</div>
+        
+        <!-- Авторские права и слоган компании -->
+        <div class="footer-bottom">© 2026 Senshn — осознанный выбор ароматов</div>
+    </footer>
+
+    <!-- ==================== ПОДКЛЮЧЕНИЕ СКРИПТОВ ==================== -->
+    <!-- Основной JavaScript файл, содержит логику для: -->
+    <!-- - Бургер-меню (открытие/закрытие) -->
+    <!-- - Переключения светлой/тёмной темы -->
+    <!-- - Функцию showToast для всплывающих уведомлений -->
+    <!-- - Обработку корзины и другие глобальные функции -->
+    <script src="../../js/main.js"></script>
+    
+    <!-- Примечание: на этой странице отсутствует локальный скрипт для кнопки "Назад в лабораторию" -->
+    <!-- Предполагается, что обработчик может быть добавлен в main.js или требуется добавить: -->
+    <!-- <script>document.getElementById('backToLabBtn').onclick = () => location.href = 'lab-main.html';</script> -->
+</body>
+</html>
+
